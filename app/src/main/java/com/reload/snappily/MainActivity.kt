@@ -1,0 +1,535 @@
+package com.reload.snappily
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.*
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.transition.ChangeBounds
+import android.transition.TransitionManager
+import android.util.Log
+import android.view.*
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.RecyclerView
+import android.view.animation.OvershootInterpolator
+import android.widget.FrameLayout
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.ConstraintSet
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import cn.jzvd.*
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.security.ProviderInstaller
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.iid.FirebaseInstanceId
+import com.google.firebase.messaging.FirebaseMessaging
+import com.reload.snappily.adapters.GooglePlusFragmentPageAdapter
+import com.reload.snappily.configs.AppConfig
+import com.reload.snappily.connections.RetrofitConnection
+import com.reload.snappily.fragments.*
+import com.reload.snappily.libs.FullScreenViewPager
+import com.reload.snappily.models.AppUser
+import com.reload.snappily.services.Permissions
+import com.reload.snappily.session.SessionManager
+import com.snappily.databases.DatabaseHelper
+import kotlinx.android.synthetic.main.activity_main.*
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import java.util.*
+
+
+class MainActivity : AppCompatActivity() {
+
+    companion object {
+        @SuppressLint("StaticFieldLeak")
+        lateinit var ourContext: MainActivity
+
+        @SuppressLint("StaticFieldLeak")
+        lateinit var mMainContainer: FrameLayout
+
+        lateinit var mNavigationAdapter: NavigationAdapter
+
+        @SuppressLint("StaticFieldLeak")
+        lateinit var drawer: androidx.drawerlayout.widget.DrawerLayout
+    }
+
+    private var firebaseAuth: FirebaseAuth? = null
+    lateinit var dialog: BottomSheetDialog
+    private lateinit var googlePlusFragmentPageAdapter: GooglePlusFragmentPageAdapter
+    private lateinit var viewPager: FullScreenViewPager
+
+    private var selectedView: View? = null
+
+    private var mLastClickTime: Long = 0
+    private lateinit var mRecyclerNavigation: androidx.recyclerview.widget.RecyclerView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+//        val intent1 = Intent(this@MainActivity, GalleryWishesFullScreenOnlyVideoActivity::class.java)
+//        startActivity(intent1)
+
+        /*val contentView = findViewById<View>(Window.ID_ANDROID_CONTENT)
+        contentView.setBackgroundColor(resources.getColor(R.color.blue))
+        contentView.background = ColorDrawable(resources.getColor(R.color.blue))
+//        val contentViewTop = contentView.top + contentView.paddingTop
+
+        val blankFragment1 = SplashScreenFragment.newInstance("Assistant", "", this@MainActivity)
+        val fragmentTransaction = supportFragmentManager.beginTransaction()
+//        fragmentTransaction.setCustomAnimations(R.anim.fragment_animation_enter_from_left, 0, 0, R.anim.fragment_animation_exit_to_left)
+        fragmentTransaction.add(Window.ID_ANDROID_CONTENT, blankFragment1, blankFragment1.tag)
+//        fragmentTransaction.add(R.id.uMainFragment, blankFragment1);
+//                    fragmentTransaction.replace(R.id.uMainFragment, blankFragment1, blankFragment1.tag)
+//                    supportFragmentManager.popBackStack()
+        fragmentTransaction.addToBackStack(null)
+        fragmentTransaction.commit()*/
+
+        setContentView(R.layout.activity_main)
+        viewPager = findViewById<FullScreenViewPager>(R.id.view_pager)
+
+        ourContext = this@MainActivity
+
+        var mDatabaseHelper = DatabaseHelper.getInstance(this)
+
+        googlePlusFragmentPageAdapter = GooglePlusFragmentPageAdapter(supportFragmentManager)
+        viewPager.adapter = googlePlusFragmentPageAdapter
+        viewPager.offscreenPageLimit = googlePlusFragmentPageAdapter.count - 1
+
+        setCustomBottomNavigation()
+
+        /*val blankFragment1 = AssistantFragment.newInstance("Assistant", "", this@MainActivity)
+        val fragmentTransaction = supportFragmentManager.beginTransaction()
+        fragmentTransaction.setCustomAnimations(R.anim.fragment_animation_enter_from_left, 0, 0, R.anim.fragment_animation_exit_to_left)
+//                    fragmentTransaction.add(Window.ID_ANDROID_CONTENT, blankFragment1, blankFragment1.tag)
+        fragmentTransaction.add(R.id.uMainFragment, blankFragment1);
+//                    fragmentTransaction.replace(R.id.uMainFragment, blankFragment1, blankFragment1.tag)
+//                    supportFragmentManager.popBackStack()
+        fragmentTransaction.addToBackStack(null)
+        fragmentTransaction.commit()*/
+
+        /*val uNavigation = findViewById<BottomNavigationView>(R.id.navigation)
+
+//        uNavigation.selectedItemId = R.id.navigation_home
+//        viewPager.currentItem = 1
+
+        uNavigation.menu.findItem(R.id.navigation_home).isChecked = true;
+        uNavigation.selectedItemId = R.id.navigation_home
+        viewPager.currentItem = 1
+
+        uNavigation.setOnNavigationItemSelectedListener(BottomNavigationView.OnNavigationItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.navigation_snappily_chat -> {
+
+                    val currentClickTime = SystemClock.uptimeMillis()
+                    val elapsedTime = currentClickTime - mLastClickTime
+                    mLastClickTime = currentClickTime
+
+                    if (elapsedTime <= 1500)
+                        return@OnNavigationItemSelectedListener false
+
+                    Jzvd.goOnPlayOnPause()
+                    val blankFragment1 = AssistantFragment.newInstance("Assistant", "", this@MainActivity)
+                    val fragmentTransaction = supportFragmentManager.beginTransaction()
+                    fragmentTransaction.setCustomAnimations(R.anim.fragment_animation_enter_from_left, 0, 0, R.anim.fragment_animation_exit_to_left)
+//                    fragmentTransaction.add(Window.ID_ANDROID_CONTENT, blankFragment1, blankFragment1.tag)
+                    fragmentTransaction.add(R.id.uMainFragment, blankFragment1);
+//                    fragmentTransaction.replace(R.id.uMainFragment, blankFragment1, blankFragment1.tag)
+//                    supportFragmentManager.popBackStack()
+                    fragmentTransaction.addToBackStack(null)
+                    fragmentTransaction.commit()
+
+                    return@OnNavigationItemSelectedListener false
+                }
+                R.id.navigation_downloads -> {
+                    Jzvd.goOnPlayOnPause()
+                    viewPager.currentItem = 0
+                    return@OnNavigationItemSelectedListener true
+                }
+                R.id.navigation_home -> {
+                    Jzvd.goOnPlayOnPause()
+                    viewPager.currentItem = 1
+                    return@OnNavigationItemSelectedListener true
+                }
+                R.id.navigation_full_screen_video_status -> {
+                    Jzvd.goOnPlayOnPause()
+                    viewPager.currentItem = 2
+                    return@OnNavigationItemSelectedListener true
+                }
+            }
+            false
+        })
+        uNavigation.itemIconTintList = null*/
+
+//        LocalDownloadManager().startDownload()
+//        LocalDownloadManager().startDownload()
+//        LocalDownloadManager().startDownload()
+//        AppConfig.start(MainActivity.ourContext);
+
+//        SDKUtils.onVideoExport(this@MainActivity,"/storage/emulated/0/Snappily/Media/My Creation/VIDEO_20190725_042756.mp4")
+//        SDKUtils.onPlayVideo(this@MainActivity, "/storage/emulated/0/Snappily/Media/My Creation/VIDEO_20190725_042756.mp4")
+
+        firebaseAuth = FirebaseAuth.getInstance()
+    }
+
+    private fun setCustomBottomNavigation() {
+        selectedView = null
+        viewPager.currentItem = 1
+
+        val uImgNavigationChat = findViewById<ConstraintLayout>(R.id.uImgNavigationChat1)
+        uImgNavigationChat.setOnClickListener {
+            //if (selectedView !== uImgNavigationChat) {
+
+            updateConstraints(R.layout.layout_custom_navigation_chat)
+
+            Jzvd.goOnPlayOnPause()
+
+            val blankFragment1 = AssistantFragment.newInstance("Assistant", "", this@MainActivity)
+            val fragmentTransaction = supportFragmentManager.beginTransaction()
+            fragmentTransaction.setCustomAnimations(R.anim.fragment_animation_enter_from_left, 0, 0, R.anim.fragment_animation_exit_to_left)
+//                    fragmentTransaction.add(Window.ID_ANDROID_CONTENT, blankFragment1, blankFragment1.tag)
+            fragmentTransaction.add(R.id.uMainFragment, blankFragment1);
+//                    fragmentTransaction.replace(R.id.uMainFragment, blankFragment1, blankFragment1.tag)
+//                    supportFragmentManager.popBackStack()
+            fragmentTransaction.addToBackStack(null)
+            fragmentTransaction.commit()
+
+            selectedView = uImgNavigationChat
+        }
+
+        val uImgNavigationDownload = findViewById<ConstraintLayout>(R.id.uImgNavigationDownload1)
+        uImgNavigationDownload.setOnClickListener {
+            if (selectedView !== uImgNavigationDownload) {
+                updateConstraints(R.layout.layout_custom_navigation_download)
+
+                Jzvd.goOnPlayOnPause()
+                viewPager.currentItem = 0
+
+                selectedView = uImgNavigationDownload
+            } else {
+                toDefault()
+            }
+        }
+
+        val uImgNavigationHome = findViewById<ConstraintLayout>(R.id.uImgNavigationHome1)
+        uImgNavigationHome.setOnClickListener {
+            if (selectedView !== uImgNavigationHome) {
+                updateConstraints(R.layout.layout_custom_navigation_home)
+
+                Jzvd.goOnPlayOnPause()
+                viewPager.currentItem = 1
+
+                selectedView = uImgNavigationHome
+            } else {
+                toDefault()
+            }
+        }
+
+        val uImgNavigationTileGallery = findViewById<ConstraintLayout>(R.id.uImgNavigationTileGallery1)
+        uImgNavigationTileGallery.setOnClickListener {
+            if (selectedView !== uImgNavigationTileGallery) {
+                updateConstraints(R.layout.layout_custom_navigation_tile_gallery)
+
+                Jzvd.goOnPlayOnPause()
+                viewPager.currentItem = 2
+
+                selectedView = uImgNavigationTileGallery
+            } else {
+                toDefault()
+            }
+        }
+    }
+
+    private fun updateConstraints(id: Int) {
+        val rootLayout = findViewById<ConstraintLayout>(R.id.rootNavigation)
+        val newConstraintSet = ConstraintSet()
+        newConstraintSet.clone(this, id)
+        newConstraintSet.applyTo(rootLayout)
+        val transition = ChangeBounds()
+        transition.interpolator = OvershootInterpolator()
+        TransitionManager.beginDelayedTransition(rootLayout, transition)
+    }
+
+    private fun toDefault() {
+
+    }
+
+    private fun setRecyclerNavigation() {
+        mNavigationAdapter = NavigationAdapter.getInstance(getAdapterModel(), this@MainActivity)
+
+        mRecyclerNavigation.setHasFixedSize(true)
+
+        val mLayoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
+        //mLayoutManager.orientation = androidx.recyclerview.widget.LinearLayoutManager.VERTICAL
+        mLayoutManager.orientation = RecyclerView.VERTICAL
+
+        mRecyclerNavigation.layoutManager = mLayoutManager
+        mRecyclerNavigation.adapter = mNavigationAdapter
+        mNavigationAdapter.notifyDataSetChanged()
+    }
+
+    private lateinit var appNavigation: ArrayList<AppNavigation>
+
+    private fun getAdapterModel(): ArrayList<AppNavigation>? {
+        appNavigation = ArrayList<AppNavigation>()
+        appNavigation.add(AppNavigation("Header", "imageUrl", "", 1, AppConfig.navigation_type_header))
+        appNavigation.add(AppNavigation("Home", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_home_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_home, AppConfig.navigation_type_main_content))
+        appNavigation.add(AppNavigation("Ask me!", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_assistant_drawer.gif?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_gif, AppConfig.navigation_assistant, AppConfig.navigation_type_main_content))
+        appNavigation.add(AppNavigation("Full screen status", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_full_screen_status_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_gallery_walls, AppConfig.navigation_type_main_content))
+        appNavigation.add(AppNavigation("Trending", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_trending_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_trending, AppConfig.navigation_type_main_content))
+        appNavigation.add(AppNavigation("My Download", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_downloaded_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_downloaded, AppConfig.navigation_type_main_content))
+        appNavigation.add(AppNavigation("Send feedback!", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_send_feedback_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_contact_us, AppConfig.navigation_type_main_content))
+//        appNavigation.add(AppNavigation("Send feedbac1!", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_send_feedback_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_contact_us, AppConfig.navigation_type_main_content))
+//        appNavigation.add(AppNavigation("About us", "imageUrl", "", AppConfig.navigation_about_us, AppConfig.navigation_type_main_content))
+//        appNavigation.add(AppNavigation("My Download", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_downloaded_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_trending, AppConfig.navigation_type_main_content))
+        appNavigation.add(AppNavigation("Rate this app", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_rate_this_app_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_rate_us, AppConfig.navigation_type_main_content))
+//        appNavigation.add(AppNavigation("Logout", "imageUrl", "", AppConfig.navigation_logout, AppConfig.navigation_type_main_content))
+        appNavigation.add(AppNavigation("Divider", "imageUrl", "", 1, AppConfig.navigation_type_divider))
+        appNavigation.add(AppNavigation("Sharing is caring!", "https://firebasestorage.googleapis.com/v0/b/bestwishes-e2021.appspot.com/o/upload%2FIcons%2Fimg_sharing_is_caring_drawer.jpg?alt=media&token=0ed81397-0668-43e1-ad22-4f902d29e64d", AppConfig.navigation_media_mime_type_jpg, AppConfig.navigation_share, AppConfig.navigation_type_small_main_content))
+        appNavigation.add(AppNavigation("titleName", "imageUrl", "", 1, AppConfig.navigation_type_footer))
+        return appNavigation
+    }
+
+    override fun onBackPressed() {
+        customBackPress()
+    }
+
+    override fun onStop() {
+        Jzvd.backPress()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        Jzvd.backPress()
+        super.onDestroy()
+    }
+
+    private val hashTag: String? = MainActivity::class.java.simpleName
+
+    override fun onStart() {
+        super.onStart()
+        registerReceiver()
+
+        if (Build.VERSION.SDK_INT == 19) {
+            try {
+                ProviderInstaller.installIfNeeded(this@MainActivity)
+            } catch (ex: Exception) {
+                Log.d(hashTag, ex.message + " and " + ex.toString())
+            }
+        }
+
+        Jzvd.FULLSCREEN_ORIENTATION = ActivityInfo.SCREEN_ORIENTATION_SENSOR
+        Jzvd.NORMAL_ORIENTATION = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+
+        Jzvd.releaseAllVideos()
+        Jzvd.goOnPlayOnPause()
+
+        subscribeToTopic()
+
+//        InterstitialAds.getInstance(this@MainActivity)
+    }
+
+    private fun registerReceiver() {
+        val bManager = LocalBroadcastManager.getInstance(this)
+        val intentFilter = IntentFilter()
+        intentFilter.addAction(AppConfig.post_board_download_action_intent)
+        bManager.registerReceiver(object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (intent!!.action == AppConfig.post_board_download_action_intent) {
+                    val downloadComplete = intent.getBooleanExtra("downloadComplete", false)
+                    if (downloadComplete) {
+                        Toast.makeText(applicationContext, "File download completed", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }, intentFilter)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        when (requestCode) {
+            AppConfig.request_Permission_read_external_storage -> {
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    //                    mayRequestLocation();
+                } else {
+                    Toast.makeText(MainActivity.ourContext, "Hello", Toast.LENGTH_LONG).show()
+
+                    Permissions().RequestReadExternalStorage()
+                }
+                return
+            }
+            else -> super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        }
+    }
+
+    fun customBackPress() {
+        if ((System.currentTimeMillis() - Jzvd.CLICK_QUIT_FULLSCREEN_TIME) < Jzvd.FULL_SCREEN_NORMAL_DELAY) {
+            return
+        }
+        if (JzvdMgr.getSecondFloor() != null) {
+            Jzvd.CLICK_QUIT_FULLSCREEN_TIME = System.currentTimeMillis()
+            if (JzvdMgr.getFirstFloor().jzDataSource.containsTheUrl(JZMediaManager.getDataSource().currentUrl)) {
+                val jzvd = JzvdMgr.getSecondFloor()
+                jzvd.onEvent(if (jzvd.currentScreen == JzvdStd.SCREEN_WINDOW_FULLSCREEN)
+                    JZUserAction.ON_QUIT_FULLSCREEN
+                else
+                    JZUserAction.ON_QUIT_TINYSCREEN)
+                JzvdMgr.getFirstFloor().playOnThisJzvd()
+            } else {
+                Jzvd.quitFullscreenOrTinyWindow()
+            }
+        } else if (JzvdMgr.getFirstFloor() != null && (JzvdMgr.getFirstFloor().currentScreen == Jzvd.SCREEN_WINDOW_FULLSCREEN || JzvdMgr.getFirstFloor().currentScreen == Jzvd.SCREEN_WINDOW_TINY)) {
+            Jzvd.CLICK_QUIT_FULLSCREEN_TIME = System.currentTimeMillis()
+            Jzvd.quitFullscreenOrTinyWindow()
+        } else {
+            Jzvd.goOnPlayOnPause()
+            if (Jzvd.backPress()) {
+                return
+            }
+
+            if (selectedView !== uImgNavigationHome) {
+                updateConstraints(R.layout.layout_custom_navigation_home)
+
+                Jzvd.goOnPlayOnPause()
+                viewPager.currentItem = 1
+
+                selectedView = uImgNavigationHome
+            } else {
+                AlertDialog.Builder(this@MainActivity)
+                        .setMessage("Are you sure you want to exit?")
+                        .setCancelable(true)
+                        .setPositiveButton("Yes") { dialog, id ->
+                            dialog.dismiss()
+                            super.onBackPressed()
+                        }
+                        .setNegativeButton("No", null)
+                        .show()
+            }
+        }
+    }
+
+    fun customBackPressForAssistantFragment() {
+        if (viewPager.currentItem == 0) {
+            updateConstraints(R.layout.layout_custom_navigation_download)
+
+        } else if (viewPager.currentItem == 1) {
+            updateConstraints(R.layout.layout_custom_navigation_home)
+
+        } else if (viewPager.currentItem == 2) {
+            updateConstraints(R.layout.layout_custom_navigation_tile_gallery)
+        }
+        customBackPress()
+    }
+
+    private fun subscribeToTopic() {
+        FirebaseMessaging.getInstance().isAutoInitEnabled = true
+
+        FirebaseMessaging.getInstance().subscribeToTopic("updates")
+                .addOnCompleteListener { task ->
+                    if (!task.isSuccessful) {
+                        Log.d("Hidden", "Error into subscribeToTopic")
+                    } else {
+                        Log.d("Hidden", "Done!! into subscribeToTopic")
+                    }
+                }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == AppConfig.RC_SIGN_IN_GOOGLE) {
+            val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+            try {
+                val account = task.getResult(ApiException::class.java)
+                firebaseAuthWithGoogle(account!!)
+            } catch (e: ApiException) {
+                Log.w(hashTag, "Google sign in failed", e)
+                setDataOnDatabase("Glokz developer", "developer.glokz@gmail.com", "9921880475", "asdasdasd_asdasd_11asd1_dasd", "sdasfasf_asd", "sasfsfsdfdfsd111sda", "", Date().toString(), 1)
+            }
+        } else if (requestCode == 1001 && resultCode == Activity.RESULT_OK) {
+            for (fragment in supportFragmentManager.fragments) {
+                fragment.onActivityResult(requestCode, resultCode, data)
+            }
+        } /*else if (resultCode == 1010) {
+            StartVideoEditor().startSelectMediaAndEdit(this@MainActivity, viewPager);
+        } else if (resultCode == Activity.RESULT_OK && null != data) {
+
+            Log.d("Hidden", " and "+requestCode )
+            Log.d("Hidden", " and " + resultCode + " and " + data.toString())
+            Log.d("Hidden", " and " + data.toString())
+
+            val mediaPath = data.getStringExtra(SdkEntry.EDIT_RESULT)
+            if (mediaPath != null) {
+                val destinationFile = FileUtils().getRealPathOfFile(AppConfig.post_board_download_action_my_creation, File(mediaPath).name + "", this)
+
+                if (FileUtils().copyFileFromSourceToDestination(this@MainActivity,File(mediaPath), destinationFile, true)) {
+                    SDKUtils.onVideoExport(this@MainActivity, destinationFile.toString())
+                    SDKUtils.onPlayVideo(this@MainActivity, destinationFile.toString())
+                } else {
+                    Log.d("Hidden", "Error 1")
+                }
+            } else {
+                Log.d("Hidden", "Error 2")
+            }
+        } */else {
+            super.onActivityResult(requestCode, resultCode, data)
+        }
+    }
+
+    private fun firebaseAuthWithGoogle(googleSignInAccount: GoogleSignInAccount) {
+        val mAuth = FirebaseAuth.getInstance()
+        val credential = GoogleAuthProvider.getCredential(googleSignInAccount.idToken, null)
+        mAuth.signInWithCredential(credential)
+                .addOnCompleteListener(this) { task ->
+                    if (task.isSuccessful) {
+                        Log.d("Hidden", "signInWithCredential:success")
+                        val account = mAuth.currentUser
+                        FirebaseInstanceId.getInstance().instanceId.addOnCompleteListener { taskInstanceIdResult ->
+                            if (taskInstanceIdResult.isSuccessful) {
+                                setDataOnDatabase(account!!.displayName!! + "", account.email!! + "", account.phoneNumber!! + "", taskInstanceIdResult.result!!.token + "", taskInstanceIdResult.result!!.id + "", account.uid + "", account.photoUrl!!.toString() + "", Date().toString() + "", 1)
+                            } else {
+                                setDataOnDatabase(account!!.displayName!! + "", account.email!! + "", account.phoneNumber!! + "", taskInstanceIdResult.result!!.token + "", taskInstanceIdResult.result!!.id + "", account.uid + "", account.photoUrl!!.toString() + "", Date().toString() + "", 1)
+                            }
+                        }
+
+                    } else {
+                        Log.w("Hidden", "signInWithCredential:failure", task.exception)
+                    }
+                }
+    }
+
+    private fun setDataOnDatabase(display_name: String, email_id: String, phone_number: String, firebase_token_id: String, firebase_instance_id: String, user_uid: String, photo_url: String, timestamp: String, status: Int) {
+        val appUserResult = AppUser.Result()
+        appUserResult.display_name = display_name
+        appUserResult.email_id = email_id
+        appUserResult.phone_number = phone_number
+        appUserResult.firebase_token_id = firebase_token_id
+        appUserResult.firebase_instance_id = firebase_instance_id
+        appUserResult.user_uid = user_uid
+        appUserResult.photo_url = photo_url
+        appUserResult.timestamp = timestamp
+        appUserResult.status = status
+
+        RetrofitConnection(com.snappily.configs.ApiConfig.api_server_remote_url).userCreateOrUpdate(appUserResult).enqueue(object : Callback<AppUser.Result> {
+            @SuppressLint("StaticFieldLeak")
+            override fun onResponse(call: Call<AppUser.Result>, response: Response<AppUser.Result>) {
+                object : Thread() {
+                    override fun run() {
+                        if (response.isSuccessful) {
+                            SessionManager.getInstance(GalleryWishesFullScreenOnlyVideoActivity.ourContext).createLoginSession(0, appUserResult.display_name, appUserResult.phone_number, appUserResult.email_id, appUserResult.user_uid, appUserResult.photo_url)
+                            MainActivity.ourContext.dialog.dismiss()
+                            Log.d("Hidden", "Save Data successfully")
+                        }
+                    }
+                }.start()
+            }
+
+            override fun onFailure(call: Call<AppUser.Result>, t: Throwable) {
+                Log.d("Hidden", t.message + " raj and " + t.toString() + " and " + call.toString())
+            }
+        })
+    }
+}

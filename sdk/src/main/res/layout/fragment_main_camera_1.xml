@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@color/black"
+    android:layout_height="match_parent">
+
+
+    <!--摄像头的父容器-->
+    <com.rd.lib.ui.PreviewFrameLayout_1
+        android:id="@+id/cameraPreviewLayout"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:adjustViewBounds="true">
+
+        <RelativeLayout
+            android:id="@+id/cameraParentLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </com.rd.lib.ui.PreviewFrameLayout_1>
+
+    <!--<RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.rd.lib.ui.PreviewFrameLayout
+            android:id="@+id/cameraPreviewLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true">
+
+        </com.rd.lib.ui.PreviewFrameLayout>
+    </RelativeLayout>-->
+
+    <!-- 左右切换滤镜-->
+    <com.rd.lib.ui.PreviewFrameLayout
+        android:id="@+id/focus_frame_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.rd.veuisdk.ui.GlTouchView
+            android:id="@+id/glTouch"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </com.rd.lib.ui.PreviewFrameLayout>
+
+
+    <!-- 全屏录制 -->
+    <include layout="@layout/camera_preview_screen_layout_1" />
+
+    <include layout="@layout/camera_filter_more_layout" />
+
+    <include layout="@layout/record_top_frame_layout" />
+
+</FrameLayout>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/rl_effect_menu"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="5dp"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            tools:ignore="UselessParent">
+
+            <ImageView
+                android:id="@+id/ivPlayerState"
+                android:layout_width="@dimen/add_sub_play_state_size"
+                android:layout_height="@dimen/add_sub_play_state_size"
+                android:contentDescription="@string/empty"
+                android:minWidth="28dp"
+                android:minHeight="28dp"
+                android:padding="5dp"
+                android:scaleType="center"
+                android:src="@drawable/edit_music_play" />
+
+            <com.rd.veuisdk.ui.VideoThumbNailView2
+                android:id="@+id/view_thumbnail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/rl_effect_menu"
+        android:layout_width="wrap_content"
+        android:layout_height="91.6dp"
+        android:layout_above="@+id/menuBar"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvEffectHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:paddingLeft="3dp"
+            android:text="@string/effect_hint_filter"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_13"
+            tools:ignore="RtlHardcoded,RtlSymmetry,SpUsage" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:id="@+id/ll_filter_effect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:orientation="horizontal"
+                    android:visibility="visible">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerViewFilter"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <LinearLayout
+
+                    android:id="@+id/ll_time_effect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="8dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/ll_effect_null"
+                        style="@style/effectLinearLayoutStyle">
+
+                        <com.rd.veuisdk.ui.CircleAnimationView
+                            android:id="@+id/rb_effect_null"
+                            style="@style/effectAniButtonStyle" />
+
+
+                        <TextView
+                            style="@style/effectTextStyle"
+                            android:text="@string/none" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ll_effect_slow"
+                        style="@style/effectLinearLayoutStyle"
+                        android:layout_marginLeft="1dp">
+
+                        <com.rd.veuisdk.ui.CircleAnimationView
+                            android:id="@+id/rb_effect_slow"
+                            style="@style/effectAniButtonStyle" />
+
+
+                        <TextView
+                            style="@style/effectTextStyle"
+                            android:text="@string/effect_time_slow" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ll_effect_repeat"
+                        style="@style/effectLinearLayoutStyle"
+                        android:layout_marginLeft="1dp">
+
+                        <com.rd.veuisdk.ui.CircleAnimationView
+                            android:id="@+id/rb_effect_repeat"
+                            style="@style/effectAniButtonStyle" />
+
+
+                        <TextView
+                            style="@style/effectTextStyle"
+                            android:text="@string/effect_time_repeat" />
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+            </RelativeLayout>
+
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/menuBar"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/sub_menu_bgcolor"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+
+        >
+
+        <com.rd.lib.ui.ExtButton
+            android:id="@+id/btnLeft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:background="@null"
+            android:drawableLeft="@drawable/public_menu_cancel"
+            android:gravity="center"
+            android:minWidth="80dp"
+            android:paddingLeft="8dp" />
+
+        <RadioGroup
+            android:id="@+id/rgEffect"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+
+            <RadioButton
+                android:id="@+id/btn_effect_filter"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:button="@null"
+                android:gravity="center"
+                android:text="@string/effcet_filter"
+                android:textColor="@drawable/edit_menu_color"
+                android:textSize="@dimen/text_size_13" />
+
+
+            <RadioButton
+                android:id="@+id/btn_effect_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:button="@null"
+                android:checked="true"
+                android:gravity="center"
+                android:text="@string/effcet_time"
+                android:textColor="@drawable/edit_menu_color"
+                android:textSize="@dimen/text_size_13"
+                android:visibility="gone" />
+
+        </RadioGroup>
+
+
+        <com.rd.lib.ui.ExtButton
+            android:id="@+id/btnRight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:drawableRight="@drawable/public_menu_sure"
+            android:gravity="center"
+            android:minWidth="80dp"
+            android:paddingRight="8dp" />
+
+    </LinearLayout>
+
+
+</RelativeLayout>

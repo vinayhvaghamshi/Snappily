@@ -1,0 +1,157 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <style name="AppTheme.Translucent">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.OtherNoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.StatusTranslate" parent="@android:style/Theme">
+        <item name="android:windowTranslucentStatus">true</item>
+    </style>
+
+    <style name="AppTheme.Skid_1" parent="AppTheme.StatusTranslate">
+        <item name="android:windowContentTransitions" tools:targetApi="lollipop">true</item>
+        <item name="android:windowAllowReturnTransitionOverlap" tools:targetApi="lollipop">false
+        </item>
+        <item name="android:windowAllowEnterTransitionOverlap" tools:targetApi="lollipop">false
+        </item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="StyleLiveChatSubmit">
+        <!--<item name="selectableItemBackground">@drawable/xml_selectable_item_background</item>-->
+        <!--<item name="android:selectableItemBackground">@drawable/xml_selectable_item_background-->
+        <!--</item>-->
+        <item name="android:background">@drawable/xml_selectable_item_background</item>
+    </style>
+
+    <style name="ChatCustomClickEffects">
+        <!--<item name="android:background">?attr/selectableItemBackground</item>-->
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <!--<item name="android:background">@drawable/xml_ripple_no_mask</item>-->
+        <!--<item name="android:foreground">@drawable/xml_ripple_no_mask</item>-->
+    </style>
+
+    <style name="style_ripple_effect_for_post_picture_next_and_previous">
+        <!--<item name="android:background">?attr/selectableItemBackgroundBorderless</item>-->
+        <item name="android:background">@drawable/xml_ripple_no_mask</item>
+    </style>
+
+    <style name="AboutUsClickEffects">
+        <!--<item name="android:background">?attr/selectableItemBackground</item>-->
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <!--<item name="android:background">@drawable/xml_ripple_no_mask</item>-->
+    </style>
+
+    <style name="TabLayoutTextStyle" parent="Widget.Design.TabLayout">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NewDialogTransparent" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowTitleStyle">@null</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <item name="android:windowSoftInputMode">stateUnspecified|adjustPan</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:colorBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="Style_2_1">
+        <!--<item name="android:foregroundGravity">center</item>-->
+        <!--<item name="android:gravity">center</item>-->
+        <!--<item name="android:maxWidth">250dp</item>-->
+        <!--<item name="android:textAllCaps">false</item>-->
+        <!--<item name="android:textColor">@color/colorBlack</item>-->
+        <!--<item name="android:letterSpacing" tools:ignore="NewApi">2</item>-->
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="FullscreenTheme" parent="Theme.AppCompat.NoActionBar">
+        <!--<item name="windowActionBar">false</item>-->
+        <!--<item name="windowNoTitle">true</item>-->
+        <!--<item name="android:actionBarStyle">@style/FullscreenActionBarStyle</item>-->
+        <!--<item name="android:windowActionBarOverlay">true</item>-->
+        <item name="android:windowBackground">@null</item>
+        <item name="metaButtonBarStyle">?android:attr/buttonBarStyle</item>
+
+        <item name="android:navigationBarColor" tools:ignore="NewApi">@color/colorPrimary_overlay
+        </item>
+        <item name="android:statusBarColor" tools:ignore="NewApi">@color/colorPrimary_overlay</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowContentTransitions" tools:ignore="NewApi">true</item>
+        <item name="android:windowAllowEnterTransitionOverlap" tools:ignore="NewApi">true</item>
+        <item name="android:windowAllowReturnTransitionOverlap" tools:ignore="NewApi">true</item>
+    </style>
+
+    <style name="AlertDialogCustom" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="textColorAlertDialogListItem">#FFFFFF</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFF</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:subtitleTextColor" tools:ignore="NewApi">#FFFFFF</item>
+        <item name="android:titleTextColor" tools:ignore="NewApi">#FFFFFF</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textColorSecondary">#FFFFFF</item>
+        <item name="android:textColorTertiary">#FFFFFF</item>
+        <item name="android:editTextColor">#FFFFFF</item>
+        <item name="android:fastScrollTextColor">#FFFFFF</item>
+        <item name="android:amPmTextColor" tools:ignore="NewApi">#FFFFFF</item>
+        <item name="android:calendarTextColor" tools:ignore="NewApi">#FFFFFF</item>
+        <item name="android:actionMenuTextColor">#FFFFFF</item>
+        <item name="android:numbersInnerTextColor" tools:ignore="NewApi">#FFFFFF</item>
+        <item name="android:popupBackground">#FFFFFF</item>
+        <item name="android:textColorHighlight">#FFFFFF</item>
+        <item name="android:background">#00410F0F</item>
+    </style>
+
+    <style name="SheetDialog" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:colorBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowIsFloating">true</item>
+    </style>
+
+    <style name="AppTheme.AdAttribution">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">left</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:text">Ad</item>
+        <item name="android:background">#FFCC66</item>
+    </style>
+
+    <style name="WidgetProgressBarHorizontal">
+        <item name="android:indeterminateDrawable">
+            @drawable/progress_indeterminate_horizontal_holo
+        </item>
+        <item name="android:indeterminateOnly">true</item>
+        <item name="android:indeterminateDuration">1</item>
+        <item name="android:mirrorForRtl">true</item>
+    </style>
+</resources>

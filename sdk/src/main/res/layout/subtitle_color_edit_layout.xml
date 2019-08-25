@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/subtitle_color_edit_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:visibility="gone">
+
+    <ImageView
+        android:id="@+id/ivSubtitleColorEditBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/subtitle_alpha_back"
+        tools:ignore="ContentDescription" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:gravity="center"
+        android:minWidth="45dp"
+        android:text="@string/subtitle_alpha"
+        android:textColor="@color/transparent_white"
+        android:textSize="@dimen/text_size_12" />
+
+    <SeekBar
+        android:id="@+id/sbSubtitleColorAlpha"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginLeft="-10dp"
+        android:layout_marginRight="-15dp"
+        android:layout_weight="1"
+        android:max="100"
+        android:maxWidth="3dp"
+        android:maxHeight="3dp"
+        android:minWidth="3dp"
+        android:minHeight="3dp"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:progress="50"
+        android:progressDrawable="@drawable/subtitle_size_progress"
+        android:thumb="@drawable/subtitle_size_thumb"
+        android:thumbOffset="15dp" />
+
+    <TextView
+        android:id="@+id/tvColorAlphaPercent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:gravity="center"
+        android:minWidth="45dp"
+        android:text="100%"
+        android:textColor="@color/transparent_white"
+        android:textSize="@dimen/text_size_12" />
+
+</LinearLayout>

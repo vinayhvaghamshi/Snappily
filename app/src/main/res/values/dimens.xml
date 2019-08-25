@@ -1,0 +1,15 @@
+<resources>
+    <dimen name="dimen_padding_for_gallery">5dp</dimen>
+    <dimen name="dimen_padding_top_for_gallery">16dp</dimen>
+    <dimen name="dimen_home_whats_app_status_stories_10">200dp</dimen>
+    <dimen name="dimen_home_whats_app_status_stories_5">100dp</dimen>
+    <dimen name="dimen_home_whats_app_status_stories_0">0dp</dimen>
+    <dimen name="dimen_margin_large_15dip">15dip</dimen>
+    <dimen name="search_bottom_layout_height">55dp</dimen>
+
+    <!--<dimen name="selected_navigation_item_based">100dp</dimen>-->
+    <dimen name="selected_navigation_item_derived">35dp</dimen>
+    <!--<dimen name="selected_navigation_item_not_selected_based">70dp</dimen>-->
+    <dimen name="selected_navigation_item_not_selected_derived">25dp</dimen>
+    <dimen name="selected_navigation_item_alpha">0.8</dimen>
+</resources>

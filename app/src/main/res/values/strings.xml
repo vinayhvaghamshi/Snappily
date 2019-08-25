@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">Snappily</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="askMe">Say something…</string>
+    <string name="TAB_First">BestWishes</string>
+    <string name="TAB_Second">Birthday</string>
+
+    <string name="title_activity_full_screen_picture_view">FullScreenPictureViewActivity</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
+
+    <string name="share_extra_subject">Snappily- Full Screen Video Status maker - 30 Seconds Video maker</string>
+    <string name="share_extra_title">Snappily- Magic video maker</string>
+    <string name="error_empty_message">Error</string>
+    <string name="assistant_name">My Snappily</string>
+    <string name="assistant_for_what">For your recommended</string>
+
+    <string name="ads_for_gallery_tile_facebook_h_scroll_native_ads_native_1_1">814547178917679_835703440135386</string>
+    <string name="ads_for_gallery_tile_facebook_native_ads_native_1_2">814547178917679_835704740135256</string>
+
+    <string name="ads_for_best_wishes_facebook_h_scroll_native_ads_native_2_1">814547178917679_814552118917185</string>
+
+    <string name="ads_for_best_wishes_facebook_native_ads_native_1_3">814547178917679_814549682250762</string>
+
+    <string name="ads_for_best_wishes_facebook_banner_ads_banner_1_1">814547178917679_825131551192575</string>
+
+    <string name="ads_for_best_wishes_facebook_medium_rectangle_ads_medium_rectangle_1_1">814547178917679_825131707859226</string>
+
+    <string name="adMob_app_id">ca-app-pub-5151910259060072~2071441755</string>
+    <string name="ads_unit_id_of_story_google_ads">ca-app-pub-5151910259060072/8253706722</string>
+
+    <string name="ads_unit_id_of_best_wishes_native_advanced_google_ads">ca-app-pub-5151910259060072/8821386547</string>
+
+    <string name="interstitial_ads_load_background_unit_id">ca-app-pub-5151910259060072/5365753071</string>
+    <string name="interstitial_ads_facebook_load_background_unit_id_Interstitial_3_1">814547178917679_825136457858751</string>
+
+    <string name="default_notification_channel_id" translatable="false">fcm_default_channel</string>
+
+    <string name="try_again_later">Ops!. Try again later.</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="terms_agreement">By signing up, That\'s means you have read and agree\nto the <a href='https://www.google.co.in'>Terms of Service and Privacy Policy</a>.</string>
+
+    <string name="export_asset">Export resources</string>
+
+    <string name="video_isAntiChang">This is a Tamper protection video</string>
+</resources>

@@ -1,0 +1,44 @@
+{
+  "project_info": {
+    "project_number": "579425450157",
+    "firebase_url": "https://snappily.firebaseio.com",
+    "project_id": "snappily",
+    "storage_bucket": "snappily.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:579425450157:android:71296e2520564ab5",
+        "android_client_info": {
+          "package_name": "com.reload.snappily"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "579425450157-2km7d2eqtscc2nch6bd01d9sbj9akt8o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.reload.snappily",
+            "certificate_hash": "3dbf00493371419730c2790e2816be72ea6ccd61"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiDW0TFQzmTjZWizPyJ76QTSFtf63MYic"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "579425450157-k5r41bfaf3qds5v6auubp9bd80efi1o7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

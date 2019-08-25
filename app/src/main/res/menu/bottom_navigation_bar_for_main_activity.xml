@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <item
+        android:id="@+id/navigation_snappily_chat"
+        android:icon="@drawable/multi_img_main_staggered_grid"
+        android:title="_____"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/navigation_downloads"
+        android:icon="@drawable/multi_img_main_download"
+        android:title="_____"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/multi_img_main_home"
+        android:title="_____"
+        tools:ignore="HardcodedText" />
+
+    <item
+        android:id="@+id/navigation_full_screen_video_status"
+        android:icon="@drawable/multi_img_main_staggered_grid"
+        android:title="_____"
+        tools:ignore="HardcodedText" />
+</menu>

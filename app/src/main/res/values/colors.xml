@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#c20407</color>
+    <color name="colorPrimaryDark">#c20407</color>
+    <color name="colorAccent">#43074b</color>
+
+    <color name="colorLink">#1662ac</color>
+
+    <color name="colorBlack">#000000</color>
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="colorWhiteLight">#e7e6e6</color>
+
+    <color name="colorCustomClick">#a70003</color>
+
+    <color name="colorForClickLight">#ea8082</color>
+
+    <color name="colorMessageSender">#2CBEB9</color>
+    <color name="colorMessageReceiver">#80deea</color>
+
+    <color name="blue">#0000ff</color>
+
+    <color name="colorPrimary_overlay">#8a000000</color>
+    <color name="light_red">#ff414b</color>
+
+    <color name="colorGreen">#27d367</color>
+
+    <color name="colorBlackLight">#b0000000</color>
+
+    <!--<color name="text_grey">#ff9d9e9e</color>-->
+
+    <!--FF3902B6-->
+    <color name="colorRedBackground">#27AFA9</color>
+    <color name="colorWhiteDark">#77d6c8</color>
+    <color name="colorTestMessageSuggestion">#3502b3</color>
+    <color name="colorDarkBlue">#000862</color>
+    <color name="colorTextHint">#a6a6a6</color>
+    <color name="colorPostImageWithMultiplePictureBackground">#0D000000</color>
+    <color name="colorActiveSuggestionRed">#FF4343</color>
+    <color name="colorDarkGreen">#006D03</color>
+    <color name="colorDarkRed">#83010a</color>
+
+    <color name="colorMoreVideoBackground">#1A000000</color>
+    <color name="colorTemp">#BF070719</color>
+</resources>

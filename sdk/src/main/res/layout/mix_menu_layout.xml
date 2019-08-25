@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mix_menu_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    android:background="#3C3B43"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+
+    <include layout="@layout/position_layout" />
+
+
+    <include layout="@layout/public_menu" />
+
+    <!--<LinearLayout-->
+    <!--android:id="@+id/ll_mix_rect_sure"-->
+    <!--android:layout_width="wrap_content"-->
+    <!--android:layout_height="wrap_content"-->
+
+    <!--android:layout_gravity="center"-->
+    <!--android:orientation="vertical">-->
+
+    <!--<com.rd.veuisdk.ui.ExtImageView-->
+    <!--android:id="@+id/ivRect"-->
+    <!--android:layout_width="@dimen/land_right_button_width"-->
+    <!--android:layout_height="@dimen/land_right_button_height"-->
+    <!--android:layout_gravity="center"-->
+    <!--android:gravity="center_horizontal"-->
+    <!--android:src="@drawable/add_subtitle_btn">-->
+    <!--</com.rd.veuisdk.ui.ExtImageView>-->
+
+    <!--<TextView-->
+    <!--android:id="@+id/tv_mix_rect_sure"-->
+    <!--android:layout_width="wrap_content"-->
+    <!--android:layout_height="wrap_content"-->
+    <!--android:layout_gravity="center_horizontal"-->
+    <!--android:layout_marginTop="4dp"-->
+    <!--android:gravity="center_horizontal"-->
+    <!--android:text="@string/sure"-->
+    <!--android:textColor="@color/message_text_hint"-->
+    <!--android:textSize="@dimen/text_size_9"/>-->
+    <!--</LinearLayout>-->
+
+</LinearLayout>
