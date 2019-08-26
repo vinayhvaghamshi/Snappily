@@ -835,7 +835,6 @@ public class VirtualVideo implements VisualFilterInterface {
 
                             if (!RdAuth.exportEnable()) {
                                 VirtualVideo.this.of();
-                                android.util.Log.e(VirtualVideo.thing, "onProgress: executeEx:" + RdAuth.exportFailedMsg());
                                 var3.onExportEnd(-2002);
                                 return true;
                             }

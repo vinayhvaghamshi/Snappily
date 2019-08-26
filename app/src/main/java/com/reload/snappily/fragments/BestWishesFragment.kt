@@ -138,7 +138,7 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
         super.onActivityCreated(savedInstanceState)
         mSwipeRefreshLayoutBestWishes.isRefreshing = true
 
-       // SessionManager.getInstance(MainActivity.ourContext).createSessionForWhatsAppScan(Permissions().onlyCheckReadExternalStorage())
+        // SessionManager.getInstance(MainActivity.ourContext).createSessionForWhatsAppScan(Permissions().onlyCheckReadExternalStorage())
 
         onAttachRecyclerForStories()
         setAllWishesPostIntoRecycler()
@@ -514,27 +514,11 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
 
                             for (j in mainPostBoardAdapter.bestWishesPostResults.indices) {
                                 if (mainPostBoardAdapter.bestWishesPostResults[j].type == AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE) {
-                                    if (SessionManager.getInstance(MainActivity.ourContext).sessionForMediaScan[AppConfig.whats_app_scan] == true) {
-                                        if (storyAdapter.stories.size > 0) {
-                                            mainPostBoardAdapter.bestWishesPostResults[j].stories = ArrayList<Stories>()
-                                            mainPostBoardAdapter.bestWishesPostResults[j].stories.clear()
+                                    postBoardTextWithWhatsAppStoriesType(j, AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE)
+                                }
 
-                                            for (i in storyAdapter.stories.indices) {
-                                                if (storyAdapter.stories[i].type == AppConfig.story_for_picture) {
-                                                    mainPostBoardAdapter.bestWishesPostResults[j].stories.add(Stories(storyAdapter.stories[i].media_name, storyAdapter.stories[i].media_url, storyAdapter.stories[i].media_mime_type, storyAdapter.stories[i].media_creation_date, AppConfig.best_wishes_story_for_picture))
-                                                } else if (storyAdapter.stories[i].type == AppConfig.story_for_video) {
-                                                    mainPostBoardAdapter.bestWishesPostResults[j].stories.add(Stories(storyAdapter.stories[i].media_name, storyAdapter.stories[i].media_url, storyAdapter.stories[i].media_mime_type, storyAdapter.stories[i].media_creation_date, AppConfig.best_wishes_story_for_video))
-                                                }
-                                            }
-
-                                            mainPostBoardAdapter.bestWishesPostResults[j].to_scroll = 1
-                                            mainPostBoardAdapter.bestWishesPostResults[j].type = AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE
-                                        } else {
-                                            mainPostBoardAdapter.bestWishesPostResults[j].type = AppConfig.POST_BOARD_NO_LAYOUT
-                                        }
-                                    } else {
-                                        mainPostBoardAdapter.bestWishesPostResults[j].type = AppConfig.POST_BOARD_NO_LAYOUT
-                                    }
+                                if (mainPostBoardAdapter.bestWishesPostResults[j].type == AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE) {
+                                    postBoardTextWithWhatsAppStoriesType(j, AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE)
                                 }
 
                                 addLikesInDataModelOfMainPostBoardAdapter(j)
@@ -559,6 +543,30 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                 mSwipeRefreshLayoutBestWishes.isRefreshing = false
             }
         })
+    }
+
+    private fun postBoardTextWithWhatsAppStoriesType(j: Int, type: Int) {
+        if (SessionManager.getInstance(MainActivity.ourContext).sessionForMediaScan[AppConfig.whats_app_scan] == true) {
+            if (storyAdapter.stories.size > 0) {
+                mainPostBoardAdapter.bestWishesPostResults[j].stories = ArrayList<Stories>()
+                mainPostBoardAdapter.bestWishesPostResults[j].stories.clear()
+
+                for (i in storyAdapter.stories.indices) {
+                    if (storyAdapter.stories[i].type == AppConfig.story_for_picture) {
+                        mainPostBoardAdapter.bestWishesPostResults[j].stories.add(Stories(storyAdapter.stories[i].media_name, storyAdapter.stories[i].media_url, storyAdapter.stories[i].media_mime_type, storyAdapter.stories[i].media_creation_date, AppConfig.best_wishes_story_for_picture))
+                    } else if (storyAdapter.stories[i].type == AppConfig.story_for_video) {
+                        mainPostBoardAdapter.bestWishesPostResults[j].stories.add(Stories(storyAdapter.stories[i].media_name, storyAdapter.stories[i].media_url, storyAdapter.stories[i].media_mime_type, storyAdapter.stories[i].media_creation_date, AppConfig.best_wishes_story_for_video))
+                    }
+                }
+
+                mainPostBoardAdapter.bestWishesPostResults[j].to_scroll = 1
+                mainPostBoardAdapter.bestWishesPostResults[j].type = type
+            } else {
+                mainPostBoardAdapter.bestWishesPostResults[j].type = AppConfig.POST_BOARD_NO_LAYOUT
+            }
+        } else {
+            mainPostBoardAdapter.bestWishesPostResults[j].type = AppConfig.POST_BOARD_NO_LAYOUT
+        }
     }
 
     private fun addLikesInDataModelOfMainPostBoardAdapter(j: Int) {

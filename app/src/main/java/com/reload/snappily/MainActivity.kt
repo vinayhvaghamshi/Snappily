@@ -11,11 +11,12 @@ import android.transition.ChangeBounds
 import android.transition.TransitionManager
 import android.util.Log
 import android.view.*
+import android.view.animation.Animation
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import android.view.animation.OvershootInterpolator
-import android.widget.FrameLayout
-import android.widget.Toast
+import android.view.animation.TranslateAnimation
+import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
@@ -30,9 +31,11 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.firebase.messaging.FirebaseMessaging
+import com.rd.lib.ui.RotateRelativeLayout
 import com.reload.snappily.adapters.GooglePlusFragmentPageAdapter
 import com.reload.snappily.configs.AppConfig
 import com.reload.snappily.connections.RetrofitConnection
+import com.reload.snappily.core_of_snappily.StartVideoEditor
 import com.reload.snappily.fragments.*
 import com.reload.snappily.libs.FullScreenViewPager
 import com.reload.snappily.models.AppUser
@@ -60,6 +63,14 @@ class MainActivity : AppCompatActivity() {
         @SuppressLint("StaticFieldLeak")
         lateinit var drawer: androidx.drawerlayout.widget.DrawerLayout
     }
+
+    public lateinit var mRlFilterList: RelativeLayout
+    public lateinit var fuLayout: LinearLayout
+    public lateinit var filter_parent_layout: LinearLayout
+    public lateinit var fuLayout_parent: LinearLayout
+    public lateinit var camare_filter_layout: RotateRelativeLayout
+    public lateinit var camare_filter_s: RadioGroup
+    public lateinit var mRecyclerViewFilter: RecyclerView
 
     private var firebaseAuth: FirebaseAuth? = null
     lateinit var dialog: BottomSheetDialog
@@ -176,6 +187,89 @@ class MainActivity : AppCompatActivity() {
 //        SDKUtils.onPlayVideo(this@MainActivity, "/storage/emulated/0/Snappily/Media/My Creation/VIDEO_20190725_042756.mp4")
 
         firebaseAuth = FirebaseAuth.getInstance()
+
+        setReadyForCamera()
+    }
+
+    private fun setReadyForCamera() {
+        StartVideoEditor().readyCameraAndMediaAndEdit(this@MainActivity)
+
+        val mBtncloseFilterList = findViewById<View>(com.rd.veuisdk.R.id.btncloseFilterList) as ImageView
+        mBtncloseFilterList.setOnClickListener { onFilterListCtrlClick() }
+
+        mRlFilterList = findViewById<View>(com.rd.veuisdk.R.id.rlFilterList) as RelativeLayout
+        mRecyclerViewFilter = findViewById<View>(com.rd.veuisdk.R.id.recyclerViewFilter) as RecyclerView
+        camare_filter_s = findViewById<View>(R.id.camare_filter_s) as RadioGroup
+        camare_filter_layout = findViewById<View>(R.id.camare_filter_layout) as com.rd.lib.ui.RotateRelativeLayout
+        fuLayout_parent = findViewById<View>(R.id.fuLayout_parent) as LinearLayout
+        filter_parent_layout = findViewById<View>(R.id.filter_parent_layout) as LinearLayout
+        fuLayout = findViewById<View>(R.id.fuLayout) as LinearLayout
+    }
+
+    @SuppressLint("WrongConstant")
+    fun onFilterListCtrlClick() {
+        if (null != MainCameraFragment.faceUnityHandler) {
+            MainCameraFragment.faceUnityHandler.This(MainCameraFragment.tempOrientation)
+        }
+
+        val var2 = this.mRlFilterList.layoutParams
+        if (var2.height == 0) {
+            if (MainCameraFragment.mBtnBottomLeft.visibility !== 0 || !MainCameraFragment.mBtnBottomLeft.isEnabled) {
+                return
+            }
+
+            var2.height = -2
+            this.mRlFilterList.layoutParams = var2
+            MainCameraFragment.bShowFitlerListLayout = true
+        } else {
+            MainCameraFragment.bShowFitlerListLayout = false
+        }
+
+        var var1: TranslateAnimation?
+        if (!MainCameraFragment.bShowFitlerListLayout) {
+            if (MainCameraFragment.mOrientationCompensation === 90) {
+                var1 = TranslateAnimation(1, 0.0f, 1, 1.0f, 1, 0.0f, 1, 0.0f)
+            } else if (MainCameraFragment.mOrientationCompensation === 270) {
+                var1 = TranslateAnimation(1, 0.0f, 1, -1.0f, 1, 0.0f, 1, 0.0f)
+            } else {
+                var1 = TranslateAnimation(1, 0.0f, 1, 0.0f, 1, 0.0f, 1, 1.0f)
+            }
+        } else if (MainCameraFragment.mOrientationCompensation === 90) {
+            var1 = TranslateAnimation(1, 1.0f, 1, 0.0f, 1, 0.0f, 1, 0.0f)
+        } else if (MainCameraFragment.mOrientationCompensation === 270) {
+            var1 = TranslateAnimation(1, -1.0f, 1, 0.0f, 1, 0.0f, 1, 0.0f)
+        } else {
+            var1 = TranslateAnimation(1, 0.0f, 1, 0.0f, 1, 1.0f, 1, 0.0f)
+        }
+
+        var1.setAnimationListener(object : Animation.AnimationListener {
+            override fun onAnimationStart(var1: Animation) {
+                if (MainCameraFragment.bShowFitlerListLayout) {
+                    MainCameraFragment.mCameraEffectHandler.This(MainCameraFragment.faceUnityHandler.This())
+                }
+
+            }
+
+            override fun onAnimationRepeat(var1: Animation) {}
+
+            override fun onAnimationEnd(var1: Animation) {
+                if (!MainCameraFragment.bShowFitlerListLayout) {
+                    var2.height = 0
+                    mRlFilterList.layoutParams = var2
+                }
+
+            }
+        })
+        var1.duration = 800L
+        this.mRlFilterList.clearAnimation()
+        var1.isFillEnabled = true
+        var1.fillAfter = true
+        this.mRlFilterList.startAnimation(var1)
+        if (MainCameraFragment.bShowFitlerListLayout) {
+        }
+
+        var1 = null
+        MainCameraFragment.onOrientationFilter()
     }
 
     private fun setCustomBottomNavigation() {
@@ -453,7 +547,11 @@ class MainActivity : AppCompatActivity() {
             for (fragment in supportFragmentManager.fragments) {
                 fragment.onActivityResult(requestCode, resultCode, data)
             }
-        } /*else if (resultCode == 1010) {
+        } else if (resultCode == 1010) {
+            for (fragment in supportFragmentManager.fragments) {
+                fragment.onActivityResult(requestCode, resultCode, data)
+            }
+        }/*else if (resultCode == 1010) {
             StartVideoEditor().startSelectMediaAndEdit(this@MainActivity, viewPager);
         } else if (resultCode == Activity.RESULT_OK && null != data) {
 
@@ -474,7 +572,7 @@ class MainActivity : AppCompatActivity() {
             } else {
                 Log.d("Hidden", "Error 2")
             }
-        } */else {
+        } */ else {
             super.onActivityResult(requestCode, resultCode, data)
         }
     }

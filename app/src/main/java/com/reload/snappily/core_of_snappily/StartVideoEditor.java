@@ -42,6 +42,14 @@ public class StartVideoEditor {
     private final int ALBUM_REQUEST_EXPORT_CODE = 114;
 
     @SuppressLint("NewApi")
+    public void readyCameraAndMediaAndEdit(@NotNull MainActivity ourContext) {
+        restoreConfigInstanceState();
+        SdkEntry.registerOSDBuilder(CameraWatermarkBuilder.class);
+        CameraWatermarkBuilder.setText("");// 可自定义水印显示文本
+        initCameraConfig(CameraConfiguration.ONLY_WIDE_SCREEN);
+    }
+
+    @SuppressLint("NewApi")
     public void startCameraAndMediaAndEdit(@NotNull MainActivity ourContext, @NotNull View v) {
         restoreConfigInstanceState();
         SdkEntry.registerOSDBuilder(CameraWatermarkBuilder.class);

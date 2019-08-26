@@ -1,28 +1,24 @@
-package com.snappily;
+package com.reload.snappily.camera_music;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.rd.recorder.AudioPlayer;
 import com.rd.veuisdk.R;
 import com.rd.veuisdk.RecorderActivity_1;
-import com.rd.veuisdk.dooo.gotoo;
-import com.rd.veuisdk.ui.ExpRangeSeekBar;
 import com.rd.veuisdk.utils.charr;
+import com.reload.snappily.fragments.MainCameraFragment;
+import com.snappily.MusicForMainCamera;
+import com.snappily.TempAppConfig;
 
-import java.io.IOException;
 import java.util.ArrayList;
 
 public class AdapterSelectMusicForMainCamera extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -32,12 +28,12 @@ public class AdapterSelectMusicForMainCamera extends RecyclerView.Adapter<Recycl
     private final String justName;
     private final Activity ourContext;
     private final MainCameraSelectMusicFragment mainCameraSelectMusicFragment;
-    private final RecorderActivity_1 recorderActivity_1;
+    private final MainCameraFragment recorderActivity_1;
     private final AudioPlayer audioPlayer;
     private ArrayList<MusicForMainCamera> musicForMainCameraList;
 
     @NonNull
-    public static AdapterSelectMusicForMainCamera getInstance(RecorderActivity_1 recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
+    public static AdapterSelectMusicForMainCamera getInstance(MainCameraFragment recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
         /*if (ourInstance == null) {
             synchronized (AdapterSelectMusicForMainCamera.class) {
                 ourInstance = new AdapterSelectMusicForMainCamera(mainCameraSelectMusicFragment,ourContext, justName);
@@ -46,7 +42,7 @@ public class AdapterSelectMusicForMainCamera extends RecyclerView.Adapter<Recycl
         return new AdapterSelectMusicForMainCamera(recorderActivity_1, mainCameraSelectMusicFragment, audioPlayer, ourContext, justName);
     }
 
-    private AdapterSelectMusicForMainCamera(RecorderActivity_1 recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
+    private AdapterSelectMusicForMainCamera(MainCameraFragment recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
         this.recorderActivity_1 = recorderActivity_1;
         this.mainCameraSelectMusicFragment = mainCameraSelectMusicFragment;
         this.audioPlayer = audioPlayer;
@@ -125,7 +121,7 @@ public class AdapterSelectMusicForMainCamera extends RecyclerView.Adapter<Recycl
         }
 
         @SuppressLint("SetTextI18n")
-        private void onBindView(final RecorderActivity_1 recorderActivity_1, final MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AdapterSelectMusicForMainCamera adapterSelectMusicForMainCamera, final AudioPlayer audioPlayer, final ArrayList<MusicForMainCamera> musicForMainCameraList, final MusicForMainCamera musicForMainCamera, final int position) {
+        private void onBindView(final MainCameraFragment recorderActivity_1, final MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AdapterSelectMusicForMainCamera adapterSelectMusicForMainCamera, final AudioPlayer audioPlayer, final ArrayList<MusicForMainCamera> musicForMainCameraList, final MusicForMainCamera musicForMainCamera, final int position) {
             uTxtSelectMusicDuration.setText(charr.This(musicForMainCamera.duration) + "");
             uTxtSelectMusicName.setText(musicForMainCamera.musicName + "");
 

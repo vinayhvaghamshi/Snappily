@@ -63,6 +63,9 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
             case AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE:
                 return new AllTypeOfViews.textWithWhatsAppStoriesPostBoardHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_post_board_text_with_whats_app_stories, parent, false), parent);
 
+            case AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE:
+                return new AllTypeOfViews.textWithWhatsAppStoriesWesternPostBoardHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_post_board_text_with_whats_app_stories_western, parent, false), parent);
+
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
                 return new AllTypeOfViews.textWithSingleNaiveAdsNativeFacebookPostBoardHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_post_board_text_with_single_native_ads_native_facebook, parent, false));
 
@@ -112,6 +115,10 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             case AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE:
                 ((AllTypeOfViews.textWithWhatsAppStoriesPostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
+                break;
+
+            case AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE:
+                ((AllTypeOfViews.textWithWhatsAppStoriesWesternPostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
                 break;
 
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
@@ -165,6 +172,9 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             case AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE:
                 return AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE;
+
+            case AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE:
+                return AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE;
 
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
                 return AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE;

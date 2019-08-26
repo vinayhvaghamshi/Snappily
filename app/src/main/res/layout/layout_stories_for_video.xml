@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/uConstraintLayoutStory"
     style="@style/ChatCustomClickEffects"
     android:layout_width="wrap_content"
@@ -13,6 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
+        android:background="@drawable/ic_stories_background_oval"
         android:layout_marginEnd="10dp"
         app:layout_constraintBottom_toTopOf="@+id/uTitle"
         app:layout_constraintEnd_toEndOf="parent"
@@ -23,7 +25,6 @@
             android:id="@+id/uImgWhatsAppStatus"
             android:layout_width="60dp"
             android:layout_height="60dp"
-            android:src="@drawable/img_user_picture_full_scale"
             app:civ_border_color="@color/colorWhite"
             app:civ_border_width="1.5dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -39,7 +40,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/jz_play_normal_for_story_video" />
+            app:srcCompat="@drawable/jz_play_normal_for_story_video"
+            tools:ignore="ContentDescription" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView

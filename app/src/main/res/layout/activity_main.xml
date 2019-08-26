@@ -83,7 +83,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/uImgNavigationDownload"
@@ -179,110 +179,7 @@
     </com.reload.snappily.libs.FullScreenFrameLayout>
 
     <include layout="@layout/content_main" />
+
+    <include layout="@layout/camera_filter_more_layout" />
+
 </androidx.drawerlayout.widget.DrawerLayout>
-
-
-    <!--
-    <?xml version="1.0" encoding="utf-8"?>
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:id="@+id/drawer_layout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
-        tools:openDrawer="start">
-
-        &lt;!&ndash;<androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fitsSystemWindows="true">
-
-            <com.reload.snappily.libs.CustomViewPager
-                android:id="@+id/view_pager"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:layout_behavior="@string/appbar_scrolling_view_behavior"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="100dp"
-                android:layout_gravity="bottom"
-                android:background="@drawable/drawable_shape_gradient_main_activity_bottom"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
-
-            <com.google.android.material.bottomnavigation.BottomNavigationView
-                android:id="@+id/navigation"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                app:itemIconSize="25dp"
-                app:itemTextColor="@color/colorWhite"
-                app:labelVisibilityMode="selected"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:menu="@menu/bottom_navigation_bar_for_main_activity" />
-            &lt;!&ndash;app:layout_behavior="com.reload.snappily.libs.BottomNavigationBehavior"&ndash;&gt;
-
-        </androidx.constraintlayout.widget.ConstraintLayout>&ndash;&gt;
-
-        &lt;!&ndash;<com.reload.snappily.libs.FullScreenFrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fitsSystemWindows="true">
-
-            <com.reload.snappily.libs.FullScreenViewPager
-                android:id="@+id/view_pager"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:fitsSystemWindows="true" />
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="100dp"
-                android:layout_gravity="bottom"
-                android:background="@drawable/drawable_shape_gradient_main_activity_bottom" />
-
-            <com.google.android.material.bottomnavigation.BottomNavigationView
-                android:id="@+id/navigation"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                app:itemIconSize="25dp"
-                app:itemTextColor="@color/colorWhite"
-                app:labelVisibilityMode="selected"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:menu="@menu/bottom_navigation_bar_for_main_activity" />
-
-        </com.reload.snappily.libs.FullScreenFrameLayout>&ndash;&gt;
-
-        <FrameLayout
-            android:id="@+id/uMainFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fitsSystemWindows="true" />
-
-        &lt;!&ndash;<com.google.android.material.navigation.NavigationView&ndash;&gt;
-        &lt;!&ndash;android:id="@+id/nav_view"&ndash;&gt;
-        &lt;!&ndash;android:layout_width="wrap_content"&ndash;&gt;
-        &lt;!&ndash;android:layout_height="match_parent"&ndash;&gt;
-        &lt;!&ndash;android:layout_gravity="start"&ndash;&gt;
-        &lt;!&ndash;android:fitsSystemWindows="true">&ndash;&gt;
-
-        &lt;!&ndash;<include&ndash;&gt;
-        &lt;!&ndash;layout="@layout/content_navigation"&ndash;&gt;
-        &lt;!&ndash;android:layout_width="match_parent"&ndash;&gt;
-        &lt;!&ndash;android:layout_height="match_parent" />&ndash;&gt;
-        &lt;!&ndash;</com.google.android.material.navigation.NavigationView>&ndash;&gt;
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    -->

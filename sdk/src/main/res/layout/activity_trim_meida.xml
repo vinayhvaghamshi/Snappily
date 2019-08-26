@@ -38,7 +38,8 @@
                     <com.rd.lib.ui.PreviewFrameLayout_1
                         android:id="@+id/rlPreview"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="match_parent"
+                        android:background="@color/public_menu_back_color">
 
                         <com.rd.lib.ui.PreviewFrameLayout_1
                             android:id="@+id/rlPreview_player"
@@ -46,13 +47,15 @@
                             android:layout_height="match_parent"
                             android:layout_centerHorizontal="true"
                             android:layout_centerVertical="true"
+                            android:background="@color/public_menu_back_color"
                             android:gravity="center">
 
                             <com.rd.vecore.VirtualVideoView
                                 android:id="@+id/epvPreview"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:layout_centerInParent="true" />
+                                android:layout_centerInParent="true"
+                                android:background="@color/public_menu_back_color" />
 
 
                             <com.rd.veuisdk.crop.CropView
@@ -363,7 +366,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_marginTop="4dp"
                             android:layout_marginBottom="4dp"
-                            android:background="@color/white"
+                            android:background="#A0A0A0"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"

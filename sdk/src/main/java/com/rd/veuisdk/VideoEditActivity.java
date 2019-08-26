@@ -3,13 +3,11 @@ package com.rd.veuisdk;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.BroadcastReceiver;
-import android.content.ContentValues;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.DialogInterface.OnCancelListener;
-import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Bitmap;
 import android.graphics.Point;
 import android.graphics.Rect;
@@ -18,12 +16,9 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.os.Build.VERSION;
-
 import androidx.fragment.app.FragmentTransaction;
-
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.util.SparseArray;
 import android.view.Display;
 import android.view.View;
@@ -103,16 +98,10 @@ import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.shortt;
 import com.rd.veuisdk.utils.switchh;
 import com.rd.veuisdk.utils.throwss;
-import com.snappily.CameraCallBack;
-import com.snappily.call_backs.DownloadCallBacks;
-import com.snappily.configs.AppConfig;
-import com.snappily.core_of_snappily.SDKUtils;
-import com.snappily.databases.DatabaseHelper;
 
 import java.io.File;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Timer;
@@ -1132,7 +1121,7 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
     public void method() {
         VideoEditActivity.this.G = false;
         VideoEditActivity.this.a_();
-        returnn.This(VideoEditActivity.this, VideoEditActivity.this.getString(string.isloading), false, (OnCancelListener) null).show();
+        returnn.This(VideoEditActivity.this, VideoEditActivity.this.getString(R.string.isloading), false, (OnCancelListener) null).show();
         VideoEditActivity.this.V.setVisibility(0);
         VideoEditActivity.this.smell.sendEmptyMessage(55);
     }
@@ -1194,7 +1183,6 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
         if (var1) {
             Intent var7 = new Intent();
             var7.putExtra("edit_result", var2);
-            Log.d("Hidden", " and " + " 3  3");
             VideoEditActivity.this.setResult(0, var7);
             if (null != VideoEditActivity.this.r) {
                 VideoEditActivity.this.r.release();
@@ -2001,41 +1989,6 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
                     if ((Boolean) var1.obj) {
                         Intent var2 = new Intent();
                         var2.putExtra("edit_result", VideoEditActivity.this.T);
-                        Log.d("Hidden", " and " + " 1  1");
-
-                        String mediaPath = VideoEditActivity.this.T;
-                        if (mediaPath != null) {
-                            File destinationFile = new com.snappily.utils.FileUtils().getRealPathOfFile(AppConfig.post_board_download_action_my_creation, new File(mediaPath).getName() + "", VideoEditActivity.this);
-
-                            if (new com.snappily.utils.FileUtils().copyFileFromSourceToDestination(VideoEditActivity.this, new File(mediaPath), destinationFile, true)) {
-                                SDKUtils.onVideoExport(VideoEditActivity.this, destinationFile.toString());
-                                SDKUtils.onPlayVideo(VideoEditActivity.this, destinationFile.toString());
-
-                                SQLiteDatabase uMyDatabase = DatabaseHelper.getInstance(VideoEditActivity.this).getWritableDatabase();
-                                ContentValues row = new ContentValues();
-                                row.put("publisher_name", "My Creation");
-                                row.put("publisher_for_what", "");
-                                row.put("data", mediaPath.toString());
-                                row.put("message", "");
-                                row.put("media_url",destinationFile.toString());
-                                row.put("media_mime_type", "media_mime_type");
-                                row.put("media_mime_type_int", "jpg");
-                                row.put("time_stamp", new Date().toString());
-                                row.put("width",250);
-                                row.put("height", 250);
-                                row.put("status",1);
-                                row.put("type",1113);
-                                uMyDatabase.insert("download", null, row);
-
-                                DownloadCallBacks.onDownloadedListener.onDownloaded(1);
-
-                            } else {
-                                Log.d("Hidden", "Error 1");
-                            }
-                        } else {
-                            Log.d("Hidden", "Error 2");
-                        }
-
                         VideoEditActivity.this.setResult(-1, var2);
                     } else {
                         VideoEditActivity.this.setResult(0);
@@ -2272,7 +2225,7 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
                 }
             }, VideoEditActivity.this.getString(string.sure), new android.content.DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface var1, int var2) {
-                    VideoEditActivity.this.setResult(0);
+                    VideoEditActivity.this.setResult(1010);
                     VideoEditActivity.this.finish();
                 }
             });
@@ -2471,7 +2424,6 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
                     } else {
                         Intent var2 = new Intent();
                         var2.putExtra("edit_result", VideoEditActivity.this.T);
-                        Log.d("Hidden", " and " + " 2  2");
                         VideoEditActivity.this.setResult(-1, var2);
                         VideoEditActivity.this.finish();
                     }

@@ -17,6 +17,7 @@ import com.rd.cache.ImageResizer;
 import com.rd.downfile.utils.DownLoadUtils;
 import com.rd.downfile.utils.IDownFileListener;
 import com.rd.lib.utils.CoreUtils;
+import com.rd.veuisdk.R;
 import com.rd.veuisdk.R.color;
 import com.rd.veuisdk.R.id;
 import com.rd.veuisdk.R.layout;
@@ -178,7 +179,7 @@ public class bytee extends BaseAdapter {
         bytee.forr var6;
         if (null == var2) {
             var4 = new bytee.iff();
-            var2 = bytee.this.of.inflate(layout.face_filter_list_item_jben, (ViewGroup) null);
+            var2 = bytee.this.of.inflate(R.layout.face_filter_list_item_jben, (ViewGroup) null);
             var4.darkness = (CircleImageView) var2.findViewById(id.ivItemImage);
             var4.thing = (ImageView) var2.findViewById(id.down_state);
             var4.I = (FrameLayout) var2.findViewById(id.down_item_layout);
@@ -188,12 +189,13 @@ public class bytee extends BaseAdapter {
             var4.thing.setTag(var5);
             var6 = new bytee.forr();
             var4.darkness.setOnClickListener(var6);
-            var4.darkness.setTag(var6);
+//            var4.darkness.setTag(var6);
             var2.setTag(var4);
         } else {
             var4 = (bytee.iff) var2.getTag();
             var5 = (bytee.intt) var4.thing.getTag();
-            var6 = (bytee.forr) var4.darkness.getTag();
+            var6 = new bytee.forr();
+//            var6 = (bytee.forr) var4.darkness.getTag();
         }
 
         var4.darkness.thing(bytee.this.I);
@@ -291,7 +293,11 @@ public class bytee extends BaseAdapter {
 
                             public void Finished(long var1x, String var3) {
                                 bytee.this.The = bytee.this.of(var1);
-                                bytee.this.i.remove(var1);
+                                try {
+                                    bytee.this.i.remove(var1);
+                                } catch (Exception ignored) {
+
+                                }
                                 File var4 = new File(var3);
                                 File var5 = new File(var7.getPath());
                                 var4.renameTo(var5);

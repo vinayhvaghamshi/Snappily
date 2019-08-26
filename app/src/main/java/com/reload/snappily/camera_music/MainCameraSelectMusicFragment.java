@@ -1,8 +1,6 @@
-package com.snappily;
+package com.reload.snappily.camera_music;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,7 +8,6 @@ import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,36 +16,33 @@ import com.rd.recorder.AudioPlayer;
 import com.rd.veuisdk.R;
 import com.rd.veuisdk.RecorderActivity_1;
 import com.rd.veuisdk.dooo.gotoo;
-import com.rd.veuisdk.fragment.voidd;
 import com.rd.veuisdk.ifff.casee;
 import com.rd.veuisdk.model.breakk;
 import com.rd.veuisdk.model.nativee;
 import com.rd.veuisdk.model.thisss;
-import com.rd.veuisdk.utils.charr;
+import com.reload.snappily.fragments.MainCameraFragment;
+import com.snappily.MusicForMainCamera;
+import com.snappily.TempAppConfig;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
 
 public class MainCameraSelectMusicFragment extends BottomSheetDialogFragment {
 
-    private RecorderActivity_1 recorderActivity_1;
+//    private RecorderActivity_1 recorderActivity_1;
     private MainCameraFragment mainCameraFragment;
 
-    public MainCameraSelectMusicFragment(MainCameraFragment mainCameraFragment) {
+    private MainCameraSelectMusicFragment(MainCameraFragment mainCameraFragment) {
         this.mainCameraFragment = mainCameraFragment;
     }
 
-    public static MainCameraSelectMusicFragment newInstance(RecorderActivity_1 recorderActivity_1, int itemCount) {
-        return new MainCameraSelectMusicFragment(recorderActivity_1);
-    }
+//    public static MainCameraSelectMusicFragment newInstance(RecorderActivity_1 recorderActivity_1, int itemCount) {
+//        return new MainCameraSelectMusicFragment(recorderActivity_1);
+//    }
 
-    private MainCameraSelectMusicFragment(RecorderActivity_1 recorderActivity_1) {
+    /*private MainCameraSelectMusicFragment(RecorderActivity_1 recorderActivity_1) {
         this.recorderActivity_1 = recorderActivity_1;
-    }
+    }*/
 
     public static MainCameraSelectMusicFragment newInstance(MainCameraFragment mainCameraFragment, int i) {
         return new MainCameraSelectMusicFragment(mainCameraFragment);
@@ -70,7 +64,7 @@ public class MainCameraSelectMusicFragment extends BottomSheetDialogFragment {
         int var7 = music.size();
 
         for (int var9 = 0; var9 < var7; ++var9) {
-            com.rd.veuisdk.model.thisss var4 = (com.rd.veuisdk.model.thisss) music.get(var9);
+            thisss var4 = (thisss) music.get(var9);
             File var5 = new File(var4.mine());
             if (!var5.exists()) {
                 var5.delete();
@@ -108,7 +102,7 @@ public class MainCameraSelectMusicFragment extends BottomSheetDialogFragment {
         final RecyclerView uRecyclerViewSelectMusicForMainCamera = (RecyclerView) view.findViewById(R.id.uRecyclerViewSelectMusicForMainCamera);
         uRecyclerViewSelectMusicForMainCamera.setHasFixedSize(true);
         uRecyclerViewSelectMusicForMainCamera.setLayoutManager(new GridLayoutManager(getContext(), 1));
-        AdapterSelectMusicForMainCamera adapterSelectMusicForMainCamera = AdapterSelectMusicForMainCamera.getInstance(recorderActivity_1, this, audioPlayer, getActivity(), "");
+        AdapterSelectMusicForMainCamera adapterSelectMusicForMainCamera = AdapterSelectMusicForMainCamera.getInstance(mainCameraFragment, this, audioPlayer, getActivity(), "");
         uRecyclerViewSelectMusicForMainCamera.setAdapter(adapterSelectMusicForMainCamera);
         adapterSelectMusicForMainCamera.NotifyDataSetChanged();
 

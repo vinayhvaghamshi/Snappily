@@ -100,7 +100,7 @@ public class AppConfig {
     }
 
     ///////////////////////////////////////////////////////////////////////////
-    public static final String getfaceprop = "";
+    public static final String getfaceprop = ApiConfig.api_server_remote_url + "snappily/openapi/video/editor/getfaceprop";
 //    public static final String getfaceprop = "http://dianbook.17rd.com/api/shortvideo/getfaceprop";
 
     public static void setGetfaceprop(String tag, String message) {

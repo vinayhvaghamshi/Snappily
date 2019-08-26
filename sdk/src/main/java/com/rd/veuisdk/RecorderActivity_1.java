@@ -1,7 +1,6 @@
 package com.rd.veuisdk;
 
 import android.annotation.SuppressLint;
-import android.annotation.TargetApi;
 import android.app.Dialog;
 import android.content.ContentValues;
 import android.content.Context;
@@ -36,7 +35,6 @@ import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.view.animation.TranslateAnimation;
 import android.view.animation.Animation.AnimationListener;
-import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -46,10 +44,8 @@ import android.widget.TextView;
 import android.widget.RelativeLayout.LayoutParams;
 
 import com.rd.gallery.ImageManager;
-import com.rd.lib.ui.ExtButton;
 import com.rd.lib.ui.PreviewFrameLayout;
 import com.rd.lib.ui.PreviewFrameLayout_1;
-import com.rd.lib.ui.Rotatable;
 import com.rd.lib.utils.CoreUtils;
 import com.rd.lib.utils.ThreadPoolUtils;
 import com.rd.lib.utils.ThreadPoolUtils.ThreadPoolRunnable;
@@ -78,11 +74,9 @@ import com.rd.veuisdk.R.string;
 import com.rd.veuisdk.ifff.neww;
 import com.rd.veuisdk.manager.CameraConfiguration;
 import com.rd.veuisdk.manager.FaceuInfo;
-import com.rd.veuisdk.manager.UIConfiguration;
 import com.rd.veuisdk.manager.VEOSDBuilder;
 import com.rd.veuisdk.manager.VEOSDBuilder.OSDState;
 import com.rd.veuisdk.model.AudioMusicInfo;
-import com.rd.veuisdk.model.CloudAuthorizationInfo;
 import com.rd.veuisdk.ui.GlTouchView;
 import com.rd.veuisdk.ui.ZoomControl;
 import com.rd.veuisdk.utils.bytee;
@@ -91,7 +85,6 @@ import com.rd.veuisdk.utils.publicc;
 import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.switchh;
 import com.rd.veuisdk.utils.thisss;
-import com.snappily.MainCameraSelectMusicFragment;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
 import com.snappily.TempAppConfig;
@@ -1931,9 +1924,9 @@ public class RecorderActivity_1 extends BaseActivity {
         this.mBtnAddMusic = (ConstraintLayout) this.findViewById(id.btnAddMusic);
         this.mBtnAddMusic.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
-//                RecorderActivity_1.this.onMusicYUN();
-                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(RecorderActivity_1.this, 100);
-                addPhotoBottomDialogFragment.show(getSupportFragmentManager(), "111");
+                RecorderActivity_1.this.onMusicYUN();
+//                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(RecorderActivity_1.this, 100);
+//                addPhotoBottomDialogFragment.show(getSupportFragmentManager(), "111");
             }
         });
 

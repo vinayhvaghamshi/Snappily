@@ -100,10 +100,12 @@ import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity;
 import com.reload.snappily.adapters.FullScreenActivityForAllTypeOfViewRecyclerViewAdapter;
 import com.reload.snappily.adapters.GalleryWishesFullScreenOnlyVideoAdapter;
 import com.reload.snappily.adapters.MainPostWhatsAppStoriesAdapter;
+import com.reload.snappily.adapters.MainPostWhatsAppStoriesWesternAdapter;
 import com.reload.snappily.adapters.MorePostAdapter;
 import com.reload.snappily.connections.RetrofitConnection;
 import com.reload.snappily.databases.DataProvider;
 import com.reload.snappily.libs.AdvImageView;
+import com.reload.snappily.libs.recyclerview.AdvRecyclerView;
 import com.reload.snappily.libs.recyclerview.CardSliderLayoutManager;
 import com.reload.snappily.libs.recyclerview.CardSnapHelper;
 import com.reload.snappily.models.AppFullScreenTypeOfView;
@@ -260,7 +262,7 @@ public class AllTypeOfViews {
                     appDownload.status = 1;
                     appDownload.type = AppConfig.post_board_downloaded_image;
 
-                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, appMessages.media_base_url, appMessages.media_sort_url, appMessages.media_mime_type,"", MainActivity.ourContext);
+                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, appMessages.media_base_url, appMessages.media_sort_url, appMessages.media_mime_type, "", MainActivity.ourContext);
                 }
             });
 
@@ -829,7 +831,7 @@ public class AllTypeOfViews {
                     appDownload.status = appPost.status;
                     appDownload.type = AppConfig.post_board_downloaded_image;
 
-                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, appPost.media_base_url, appPost.media_short_url, appPost.media_mime_type,appPost.message, MainActivity.ourContext);
+                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, appPost.media_base_url, appPost.media_short_url, appPost.media_mime_type, appPost.message, MainActivity.ourContext);
                 }
             });
         }
@@ -968,7 +970,7 @@ public class AllTypeOfViews {
                         appDownload.status = appPost.status;
                         appDownload.type = AppConfig.post_board_downloaded_video;
 
-                        FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentServiceForBestWishes(MainActivity.ourContext, appDownload, AppConfig.post_board_download_action_video, appPost.media_base_url, appPost.media_short_url, appPost.media_mime_type,appPost.message);
+                        FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentServiceForBestWishes(MainActivity.ourContext, appDownload, AppConfig.post_board_download_action_video, appPost.media_base_url, appPost.media_short_url, appPost.media_mime_type, appPost.message);
 
                         Toast toast = Toast.makeText(MainActivity.ourContext, "Please, Wait.. Its downloading.", Toast.LENGTH_LONG);
                         toast.setGravity(Gravity.CENTER, 0, 0);
@@ -1669,7 +1671,7 @@ public class AllTypeOfViews {
                     appDownload.status = 1;
                     appDownload.type = AppConfig.post_board_downloaded_image;
 
-                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, otherMediaUrlForMessage.media_base_url, otherMediaUrlForMessage.media_sort_url, otherMediaUrlForMessage.media_mime_type,"", MainActivity.ourContext);
+                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, otherMediaUrlForMessage.media_base_url, otherMediaUrlForMessage.media_sort_url, otherMediaUrlForMessage.media_mime_type, "", MainActivity.ourContext);
                 }
             });
 
@@ -1756,7 +1758,7 @@ public class AllTypeOfViews {
                     appDownload.status = appPost.status;
                     appDownload.type = AppConfig.post_board_downloaded_image;
 
-                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, otherMediaUrl.media_base_url, otherMediaUrl.media_sort_url, otherMediaUrl.media_mime_type,"", MainActivity.ourContext);
+                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_image, otherMediaUrl.media_base_url, otherMediaUrl.media_sort_url, otherMediaUrl.media_mime_type, "", MainActivity.ourContext);
                 }
             });
         }
@@ -2369,7 +2371,7 @@ public class AllTypeOfViews {
                     appDownload.status = appMessages.status;
                     appDownload.type = AppConfig.post_board_downloaded_video;
 
-                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_video, appMessages.media_base_url, appMessages.media_sort_url, appMessages.media_mime_type,"", MainActivity.ourContext);
+                    FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentService(appDownload, AppConfig.post_board_download_action_video, appMessages.media_base_url, appMessages.media_sort_url, appMessages.media_mime_type, "", MainActivity.ourContext);
                     Toast.makeText(MainActivity.ourContext, "30s video being downloaded", Toast.LENGTH_LONG).show();
                 }
             });
@@ -2629,8 +2631,8 @@ public class AllTypeOfViews {
                     nativeAdSocialContext.setText(nativeAd.getAdSocialContext());
                     nativeAdCallToAction.setText(nativeAd.getAdCallToAction());
                     nativeAdCallToAction.setVisibility(nativeAd.hasCallToAction() ? View.VISIBLE : View.INVISIBLE);
-                    nativeAdTitle.setEmojiText(nativeAd.getAdvertiserName(),15,16);
-                    nativeAdBody.setEmojiText(nativeAd.getAdBodyText(),14,15);
+                    nativeAdTitle.setEmojiText(nativeAd.getAdvertiserName(), 15, 16);
+                    nativeAdBody.setEmojiText(nativeAd.getAdBodyText(), 14, 15);
                     sponsoredLabel.setText(nativeAd.getSponsoredTranslation());
 
 
@@ -3728,7 +3730,7 @@ public class AllTypeOfViews {
                         appDownload.status = result.status;
                         appDownload.type = AppConfig.post_board_downloaded_video;
 
-                        FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentServiceForGalleryWishes(MainActivity.ourContext, appDownload, AppConfig.post_board_download_action_video, result.media_base_url, result.media_short_url, result.media_mime_type,result.message);
+                        FileDownloaderWithinNativeNotificationIntentService.startDownloadIntentServiceForGalleryWishes(MainActivity.ourContext, appDownload, AppConfig.post_board_download_action_video, result.media_base_url, result.media_short_url, result.media_mime_type, result.message);
 
                         Toast toast = Toast.makeText(GalleryWishesFullScreenOnlyVideoActivity.ourContext, "Please, Wait.. Its downloading.", Toast.LENGTH_LONG);
                         toast.setGravity(Gravity.CENTER, 0, 0);
@@ -4050,13 +4052,13 @@ public class AllTypeOfViews {
             adView.setStoreView(inflate.findViewById(R.id.ad_store));
             adView.setAdvertiserView(inflate.findViewById(R.id.ad_advertiser));
 
-            ((AdvTextView) adView.getHeadlineView()).setEmojiText(nativeAd.getHeadline(),15,16);
+            ((AdvTextView) adView.getHeadlineView()).setEmojiText(nativeAd.getHeadline(), 15, 16);
 
             if (nativeAd.getBody() == null) {
                 adView.getBodyView().setVisibility(View.INVISIBLE);
             } else {
                 adView.getBodyView().setVisibility(View.VISIBLE);
-                ((AdvTextView) adView.getBodyView()).setEmojiText(nativeAd.getBody(),14,15);
+                ((AdvTextView) adView.getBodyView()).setEmojiText(nativeAd.getBody(), 14, 15);
             }
 
             if (nativeAd.getCallToAction() == null) {
@@ -4078,14 +4080,14 @@ public class AllTypeOfViews {
                 adView.getPriceView().setVisibility(View.INVISIBLE);
             } else {
                 adView.getPriceView().setVisibility(View.VISIBLE);
-                ((AdvTextView) adView.getPriceView()).setEmojiText(nativeAd.getPrice(),12,12);
+                ((AdvTextView) adView.getPriceView()).setEmojiText(nativeAd.getPrice(), 12, 12);
             }
 
             if (nativeAd.getStore() == null) {
                 adView.getStoreView().setVisibility(View.INVISIBLE);
             } else {
                 adView.getStoreView().setVisibility(View.VISIBLE);
-                ((AdvTextView) adView.getStoreView()).setEmojiText(nativeAd.getStore(),12,12);
+                ((AdvTextView) adView.getStoreView()).setEmojiText(nativeAd.getStore(), 12, 12);
             }
 
             if (nativeAd.getStarRating() == null) {
@@ -4099,7 +4101,7 @@ public class AllTypeOfViews {
             if (nativeAd.getAdvertiser() == null) {
                 adView.getAdvertiserView().setVisibility(View.INVISIBLE);
             } else {
-                ((AdvTextView) adView.getAdvertiserView()).setEmojiText(nativeAd.getAdvertiser(),12,12);
+                ((AdvTextView) adView.getAdvertiserView()).setEmojiText(nativeAd.getAdvertiser(), 12, 12);
                 adView.getAdvertiserView().setVisibility(View.VISIBLE);
             }
 
@@ -4129,6 +4131,118 @@ public class AllTypeOfViews {
 
         public void onBindView(AppDownload appDownload, int position) {
 
+        }
+    }
+
+    public static class textWithWhatsAppStoriesWesternPostBoardHolder extends RecyclerView.ViewHolder {
+        private final AdvRecyclerView uRecyclerViewBestWishesPostWhatsAppStories;
+
+        public textWithWhatsAppStoriesWesternPostBoardHolder(View inflate, ViewGroup parent) {
+            super(inflate);
+            uRecyclerViewBestWishesPostWhatsAppStories = (AdvRecyclerView) inflate.findViewById(R.id.uRecyclerViewBestWishesPostWhatsAppStories);
+        }
+
+        public void onBindView(MainPostBoardAdapter mainPostBoardAdapter, ArrayList<BestWishesPost.Result> bestWishesPostResults, BestWishesPost.Result appPost, int position) {
+            MainPostWhatsAppStoriesWesternAdapter storyAdapter = new MainPostWhatsAppStoriesWesternAdapter(MainActivity.ourContext, uRecyclerViewBestWishesPostWhatsAppStories);
+            storyAdapter.stories = appPost.stories;
+
+            uRecyclerViewBestWishesPostWhatsAppStories.setHasFixedSize(true);
+
+            SkidRightLayoutManager skidRightLayoutManager = new SkidRightLayoutManager(1.5f, 0.85f);
+            uRecyclerViewBestWishesPostWhatsAppStories.setLayoutManager(skidRightLayoutManager);
+            uRecyclerViewBestWishesPostWhatsAppStories.setAdapter(storyAdapter);
+            uRecyclerViewBestWishesPostWhatsAppStories.setOnFlingListener(null);
+            storyAdapter.notifyDataSetChanged();
+            uRecyclerViewBestWishesPostWhatsAppStories.setNestedScrollingEnabled(false);
+        }
+    }
+
+    public static class storyForBestWishesWesternPictureHolder extends RecyclerView.ViewHolder {
+        private final CardView uCardViewWesternMultiplePicture;
+        private final ImageView uImgWesternMultiplePicture;
+
+        public storyForBestWishesWesternPictureHolder(View inflate, RecyclerView uRecyclerViewBestWishesPostWhatsAppStories) {
+            super(inflate);
+            uCardViewWesternMultiplePicture = (CardView) inflate.findViewById(R.id.uCardViewWesternMultiplePicture);
+            uImgWesternMultiplePicture = (ImageView) inflate.findViewById(R.id.uImgWesternMultiplePicture);
+        }
+
+        public void onBindView(ArrayList<Stories> stories, Stories story, int position) {
+            Glide.with(MainActivity.ourContext)
+                    .load(story.media_url)
+                    .into(uImgWesternMultiplePicture);
+
+            uImgWesternMultiplePicture.setOnClickListener(new OnTapListener() {
+                @Override
+                public void onTapClick(View v) {
+                    uCardViewWesternMultiplePicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+
+                    AppConfig.appFullScreenTypeOfViews.clear();
+
+                    for (int i = 0; i < stories.size(); i++) {
+                        if (stories.get(i).type == AppConfig.best_wishes_story_for_picture) {
+                            AppConfig.appFullScreenTypeOfViews.add(new AppFullScreenTypeOfView(i, stories.get(i).media_name, stories.get(i).media_url, stories.get(i).media_mime_type, stories.get(i).media_creation_date, AppConfig.full_screen_story_for_picture));
+                        } else if (stories.get(i).type == AppConfig.best_wishes_story_for_video) {
+                            AppConfig.appFullScreenTypeOfViews.add(new AppFullScreenTypeOfView(i, stories.get(i).media_name, stories.get(i).media_url, stories.get(i).media_mime_type, stories.get(i).media_creation_date, AppConfig.full_screen_story_for_video));
+                        }
+                    }
+
+                    if (Build.VERSION.SDK_INT < 21) {
+                        Intent intent = new Intent(MainActivity.ourContext, FullScreenActivityForStoryAllTypeOfView.class);
+                        intent.putExtra("position", position);
+                        MainActivity.ourContext.startActivity(intent);
+                    } else {
+                        Intent intent = new Intent(MainActivity.ourContext, FullScreenActivityForStoryAllTypeOfView.class);
+                        intent.putExtra("position", position);
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, v, MainActivity.ourContext.getString(R.string.transition_test));
+                        MainActivity.ourContext.startActivity(intent, options.toBundle());
+                    }
+                }
+            });
+        }
+    }
+
+    public static class storyForBestWishesWesternVideoHolder extends RecyclerView.ViewHolder {
+        private final CardView uCardViewWesternMultiplePicture;
+        private final ImageView uImgWesternMultiplePicture;
+
+        public storyForBestWishesWesternVideoHolder(View inflate, RecyclerView uRecyclerViewBestWishesPostWhatsAppStories) {
+            super(inflate);
+            uCardViewWesternMultiplePicture = (CardView) inflate.findViewById(R.id.uCardViewWesternMultiplePicture);
+            uImgWesternMultiplePicture = (ImageView) inflate.findViewById(R.id.uImgWesternMultiplePicture);
+        }
+
+        public void onBindView(ArrayList<Stories> stories, Stories story, int position) {
+            Glide.with(MainActivity.ourContext)
+                    .load(story.media_url)
+                    .into(uImgWesternMultiplePicture);
+
+            uImgWesternMultiplePicture.setOnClickListener(new OnTapListener() {
+                @Override
+                public void onTapClick(View v) {
+                    uCardViewWesternMultiplePicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+
+                    AppConfig.appFullScreenTypeOfViews.clear();
+
+                    for (int i = 0; i < stories.size(); i++) {
+                        if (stories.get(i).type == AppConfig.best_wishes_story_for_picture) {
+                            AppConfig.appFullScreenTypeOfViews.add(new AppFullScreenTypeOfView(i, stories.get(i).media_name, stories.get(i).media_url, stories.get(i).media_mime_type, stories.get(i).media_creation_date, AppConfig.full_screen_story_for_picture));
+                        } else if (stories.get(i).type == AppConfig.best_wishes_story_for_video) {
+                            AppConfig.appFullScreenTypeOfViews.add(new AppFullScreenTypeOfView(i, stories.get(i).media_name, stories.get(i).media_url, stories.get(i).media_mime_type, stories.get(i).media_creation_date, AppConfig.full_screen_story_for_video));
+                        }
+                    }
+
+                    if (Build.VERSION.SDK_INT < 21) {
+                        Intent intent = new Intent(MainActivity.ourContext, FullScreenActivityForStoryAllTypeOfView.class);
+                        MainActivity.ourContext.startActivity(intent);
+                    } else {
+                        Intent intent = new Intent(MainActivity.ourContext, FullScreenActivityForStoryAllTypeOfView.class);
+                        intent.putExtra("position", position);
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, v, MainActivity.ourContext.getString(R.string.transition_test));
+                        MainActivity.ourContext.startActivity(intent, options.toBundle());
+                    }
+                }
+            });
         }
     }
 }

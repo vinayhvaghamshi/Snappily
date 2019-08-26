@@ -1,21 +1,18 @@
-package com.snappily;
-
+package com.reload.snappily.fragments;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-
 import com.rd.veuisdk.MoreMusicActivity;
 import com.rd.veuisdk.R;
 
 import android.annotation.SuppressLint;
-import android.annotation.TargetApi;
 import android.app.Dialog;
 import android.content.ContentValues;
 import android.content.Context;
@@ -26,20 +23,19 @@ import android.graphics.BitmapFactory;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.os.Build.VERSION;
 import android.provider.MediaStore.Images.Media;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.recyclerview.widget.RecyclerView;
 
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.OrientationEventListener;
-import android.view.View;
 import android.view.GestureDetector.SimpleOnGestureListener;
 import android.view.View.OnClickListener;
 import android.view.View.OnSystemUiVisibilityChangeListener;
@@ -47,31 +43,23 @@ import android.view.View.OnTouchListener;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.view.animation.TranslateAnimation;
-import android.view.animation.Animation.AnimationListener;
-import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.RelativeLayout.LayoutParams;
 
 import com.rd.gallery.ImageManager;
-import com.rd.lib.ui.ExtButton;
 import com.rd.lib.ui.PreviewFrameLayout;
 import com.rd.lib.ui.PreviewFrameLayout_1;
-import com.rd.lib.ui.Rotatable;
 import com.rd.lib.utils.CoreUtils;
 import com.rd.lib.utils.ThreadPoolUtils;
 import com.rd.lib.utils.ThreadPoolUtils.ThreadPoolRunnable;
 import com.rd.recorder.AudioPlayer;
 import com.rd.recorder.ICameraZoomHandler;
-import com.rd.recorder.OSDBuilder;
 import com.rd.recorder.AudioPlayer.OnErrorListener;
 import com.rd.recorder.api.IRecorderCallBackShot;
-import com.rd.recorder.api.IRecorderPreivewCallBack;
-import com.rd.recorder.api.IRecorderTextureCallBack;
 import com.rd.recorder.api.RecorderConfig;
 import com.rd.recorder.api.RecorderCore;
 import com.rd.vecore.VirtualVideo;
@@ -87,29 +75,28 @@ import com.rd.veuisdk.R.dimen;
 import com.rd.veuisdk.R.drawable;
 import com.rd.veuisdk.R.id;
 import com.rd.veuisdk.R.string;
-import com.rd.veuisdk.RecorderActivity_1;
 import com.rd.veuisdk.RecorderConfigActivity;
 import com.rd.veuisdk.SdkEntry;
 import com.rd.veuisdk.SdkEntryHandler;
 import com.rd.veuisdk.ifff.neww;
 import com.rd.veuisdk.manager.CameraConfiguration;
 import com.rd.veuisdk.manager.FaceuInfo;
-import com.rd.veuisdk.manager.UIConfiguration;
 import com.rd.veuisdk.manager.VEOSDBuilder;
 import com.rd.veuisdk.manager.VEOSDBuilder.OSDState;
 import com.rd.veuisdk.model.AudioMusicInfo;
-import com.rd.veuisdk.model.CloudAuthorizationInfo;
 import com.rd.veuisdk.ui.GlTouchView;
-import com.rd.veuisdk.ui.ZoomControl;
 import com.rd.veuisdk.utils.bytee;
 import com.rd.veuisdk.utils.importt;
 import com.rd.veuisdk.utils.publicc;
 import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.switchh;
 import com.rd.veuisdk.utils.thisss;
-import com.snappily.MainCameraSelectMusicFragment;
+import com.reload.snappily.MainActivity;
+import com.reload.snappily.camera_music.MainCameraSelectMusicFragment;
 import com.snappily.MusicForMainCamera;
+import com.snappily.OnTapListener;
 import com.snappily.TempAppConfig;
+import com.snappily.core_of_snappily.StartVideoEditor;
 
 import java.io.File;
 import java.io.IOException;
@@ -125,10 +112,16 @@ import static com.rd.veuisdk.SdkEntry.editMedia;
  * create an instance of this fragment.
  */
 public class MainCameraFragment extends Fragment {
+    @SuppressLint("StaticFieldLeak")
+    private static MainCameraFragment ourInstance;
     private View inflaterView;
 
     public MainCameraFragment() {
         // Required empty public constructor
+    }
+
+    private MainCameraFragment(String param1, String param11) {
+
     }
 
     /**
@@ -139,8 +132,16 @@ public class MainCameraFragment extends Fragment {
      * @param param2 Parameter 2.
      * @return A new instance of fragment MainCameraFragment.
      */
+
     public static MainCameraFragment newInstance(String param1, String param2) {
-        return new MainCameraFragment();
+        if (ourInstance == null) {
+            synchronized (MainCameraFragment.class) {
+                if (ourInstance == null) {
+                    ourInstance = new MainCameraFragment(param1, param1);
+                }
+            }
+        }
+        return ourInstance;
     }
 
     @Override
@@ -151,7 +152,6 @@ public class MainCameraFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        CameraCallBack.onBottomReachedListener.onBottomReached(1);
         return inflater.inflate(R.layout.fragment_main_camera, container, false);
     }
 
@@ -160,139 +160,7 @@ public class MainCameraFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         this.inflaterView = view;
 
-        CameraCallBack.onBottomReachedListener.onBottomReached(2);
-
-        this.mCurrentEffectIndex = 0;
-        this.hasJben_MR2 = CoreUtils.hasJELLY_BEAN_MR2();
-        this.lastEnableBeauty = com.rd.veuisdk.utils.intt.thing();
-        this.iListener = new iff();
-        this.gotoEdit = true;
-        this.editResult = false;
-        this.cameraConfig = (CameraConfiguration) SdkEntry.getSdkService().This();
-        this.lastEnableBeauty = this.cameraConfig.enableBeauty;
-        this.enableFrontMirror = this.cameraConfig.enableFrontMirror;
-        RecorderCore.setPreviewCallBack((IRecorderPreivewCallBack) null);
-        RecorderCore.setTextureCallBack((IRecorderTextureCallBack) null);
-        RecorderCore.enableFaceU(true);
-        this.mVideoMaxTime = this.cameraConfig.videoMaxTime * 1000;
-        this.mVideoMinTime = this.cameraConfig.videoMinTime * 1000;
-        this.mMVMaxTime = this.cameraConfig.cameraMVMaxTime * 1000;
-        if (this.mMVMaxTime == 0) {
-            this.mMVMaxTime = 15000;
-        }
-
-        this.mMVMinTime = this.cameraConfig.cameraMVMinTime * 1000;
-        this.mUIType = this.cameraConfig.cameraUIType;
-        this.mUseMultiShoot = this.cameraConfig.useMultiShoot;
-        this.mIsSaveToAlbum = this.cameraConfig.isSaveToAlbum;
-        this.enableWatermark = this.cameraConfig.enableWatermark;
-        if (this.cameraConfig.dafaultRearCamera) {
-            this.isFrontCamera = false;
-        } else {
-            this.isFrontCamera = true;
-        }
-
-        this.osdHeader = Math.max(0, Math.min(2000, (int) (this.cameraConfig.cameraOsdHeader * 1000.0F)));
-        this.osdEnd = Math.max(0, Math.min(2000, (int) (this.cameraConfig.cameraOsdEnd * 1000.0F)));
-        this.trailerTime = this.osdEnd;
-        this.hideAlbum = !this.cameraConfig.enableAlbum;
-        this.isEncryption = this.cameraConfig.enableAntiChange;
-        this.enableFace = true;
-        byte[] var2 = this.cameraConfig.pack;
-        this.hideMV = this.cameraConfig.hideMV;
-        this.hideRec = this.cameraConfig.hideRec;
-        this.hidePhoto = this.cameraConfig.hidePhoto;
-        if (this.hideRec) {
-            this.curPosition = 0;
-            if (this.hideMV) {
-                this.curPosition = 2;
-            }
-        }
-
-        if (this.editResult) {
-            this.mUseMultiShoot = false;
-            this.hideAlbum = true;
-        }
-
-        this.mRecyclerViewFilter = (RecyclerView) inflaterView.findViewById(id.recyclerViewFilter);
-        this.mOrientationListener = new forr(getActivity());
-        if (CoreUtils.hasIceCreamSandwich()) {
-            switchh.This(getActivity()).setOnSystemUiVisibilityChangeListener(new OnSystemUiVisibilityChangeListener() {
-                @SuppressLint("WrongConstant")
-                public void onSystemUiVisibilityChange(int var1) {
-                    if (var1 != 2) {
-                        mLayoutBlackScreen.setVisibility(8);
-                    }
-                }
-            });
-        }
-
-        this.initLayouts();
-        this.mRecordOrientation = 0;
-        if (this.editResult) {
-            //this.mScreenCameraLayout.setVisibility(0);
-            this.isScreen = true;
-            if (this.mUIType == 0) {
-                this.mRecordOrientation = this.cameraConfig.orientation;
-            } else if (this.mUIType == 1) {
-                this.mRecordOrientation = this.cameraConfig.orientation;
-            } else if (this.mUIType == 3) {
-                this.mRecordOrientation = this.cameraConfig.orientation;
-            }
-        } else if (this.mUIType == 0) {
-            //this.mScreenCameraLayout.setVisibility(0);
-            this.isScreen = true;
-            this.mRecordOrientation = this.cameraConfig.orientation;
-        } else if (this.mUIType == 1) {
-            //this.mScreenCameraLayout.setVisibility(4);
-            this.isScreen = false;
-            this.mRecordOrientation = this.cameraConfig.orientation;
-        } else if (this.mUIType == 2) {
-            //this.mScreenCameraLayout.setVisibility(4);
-            this.isScreen = false;
-        } else if (this.mUIType == 3) {
-            //this.mScreenCameraLayout.setVisibility(0);
-            this.isScreen = true;
-            this.mRecordOrientation = this.cameraConfig.orientation;
-        }
-
-        if (!this.hasJben_MR2) {
-            //this.mScreenCameraLayout.setVisibility(0);
-            this.mUIType = 3;
-            this.isScreen = true;
-            this.mRecordOrientation = this.cameraConfig.orientation;
-        }
-
-        this.goPreviewByCameraSizeMode();
-        this.changeLayoutWithOrientation(0);
-        if (this.editResult) {
-            this.mGoTakePhotoMode = getActivity().getIntent().getBooleanExtra("default_open_photo_mode", false);
-            if (this.mGoTakePhotoMode) {
-                this.glListener.thing();
-            }
-        }
-
-        this.faceUnityHandler = new com.rd.veuisdk.inttt.doo(getActivity(), (RadioGroup) inflaterView.findViewById(id.camare_filter_s), this.mRecyclerViewFilter, inflaterView.findViewById(id.camare_filter_layout), this.enableFace ? var2 : null, SdkEntry.getSdkService().I(), (View) null, (LinearLayout) inflaterView.findViewById(id.fuLayout), (LinearLayout) inflaterView.findViewById(id.fuLayout_parent), (LinearLayout) inflaterView.findViewById(id.filter_parent_layout), new com.rd.veuisdk.inttt.intt() {
-            public void This(boolean var1) {
-                if (bCameraPrepared && null != mCameraEffectHandler) {
-                    if ((Boolean) mCameraEffectHandler.thing()) {
-                        mCameraEffectHandler.This(var1);
-                    } else {
-                        List var2 = RecorderCore.getSupportedColorEffects();
-                        mCameraEffectHandler.This(var1, mRecyclerViewFilter, var2, mCurrentEffectIndex);
-                    }
-                }
-
-            }
-        });
-
-        if (this.hasJben_MR2 && this.enableFace) {
-            this.faceUnityHandler.mine();
-        }
-
-        if (this.mUIType == 3 || this.mUIType == 1 || this.mUIType == 0) {
-            this.onCheckLock(this.mUIType == 1 || this.mUIType == 2);
-        }
+        onCreateCameraView();
     }
 
     private final int BUTTON_STATE_START = 0;
@@ -300,11 +168,11 @@ public class MainCameraFragment extends Fragment {
     private final int BUTTON_STATE_PAUSE = 2;
     private final int REQUEST_CODE_PERMISSIONS = 1;
     private final String LOG_TAG = "RecorderActivity_1";
-    private final String TAG = RecorderActivity_1.class.toString();
+    private final String TAG = MainCameraFragment.class.toString();
     static final String ACTION_TO_EDIT = "action_to_edit";
     private forr mOrientationListener;
-    private int mOrientationCompensation = 0;
-    //    private ImageView mBtnCancelRecord;
+    public static int mOrientationCompensation = 0;
+    private ImageView mBtnCancelRecord;
     private ImageView mBtnBeauty;
     private ImageView mBtnSwitchCamera;
     private ConstraintLayout mBtnAddMusic;
@@ -313,12 +181,13 @@ public class MainCameraFragment extends Fragment {
     private ImageView mBtnFlashModeCtrl;
     private RelativeLayout mRlFilterList;
     private RelativeLayout mTimerTv;
-    private ImageView mBtnBottomLeft;
-    private ImageView mBtnRecord;
-    private ImageView mBtncloseFilterList;
+    public static ImageView mBtnBottomLeftDelete;
+    public static ImageView mBtnBottomLeft;
+    private TextView mTxtBottomLeft;
+    private static ImageView mBtnRecord;
     private boolean enableFace = true;
     protected boolean mIsRecording;
-    private com.rd.veuisdk.doo mCameraEffectHandler;
+    public static com.rd.veuisdk.doo mCameraEffectHandler;
     private String mLocalSaveFileNameStr;
     private String mLocalSavePicNameStr;
     protected FrameLayout mLayoutBlackScreen;
@@ -343,6 +212,7 @@ public class MainCameraFragment extends Fragment {
     private int mTotalWidth = 0;
     private LinearLayout mllAddMusic;
     private ImageView m_btnBottomRight;
+    private TextView m_txtBottomRight;
     private ArrayList<MediaObject> mRecordVideoList = new ArrayList();
     private iff iListener;
     private int mVideoMaxTime = 0;
@@ -378,14 +248,13 @@ public class MainCameraFragment extends Fragment {
     private int mCurrentEffectIndex = 0;
     private boolean hasJben_MR2 = false;
     private boolean enableLockScreen = false;
-    private com.rd.veuisdk.inttt.doo faceUnityHandler;
+    public static com.rd.veuisdk.inttt.doo faceUnityHandler;
     private boolean isScreen = true;
     private PreviewFrameLayout_1 cameraPreview;
     private RelativeLayout cameraParent;
     private boolean bOnPrepred = false;
     private int mSquareTitlebarHeight = 0;
     private int mRecordOrientation = 0;
-    private RecyclerView mRecyclerViewFilter;
 
     private Runnable mRunnableEffect = new Runnable() {
         public void run() {
@@ -394,11 +263,11 @@ public class MainCameraFragment extends Fragment {
     };
 
     private intt istopImp;
-    private boolean bShowFitlerListLayout;
+    public static boolean bShowFitlerListLayout;
     private final int REQUEST_CONFIG = 265;
     private boolean isFrontCamera = true;
     private boolean canBeautiy = false;
-    private int tempOrientation = 0;
+    public static int tempOrientation = 0;
     private final int VIDEO_OUT_ORIENTAION = 0;
     private int tempVideoOrientaion = 0;
     private TextView tvTimer;
@@ -498,7 +367,6 @@ public class MainCameraFragment extends Fragment {
                             curPosition = 1;
                         }
                     }
-
                     switchRecOrPhotoItemLayout();
                     switchRecOrPhoto();
                 }
@@ -508,7 +376,7 @@ public class MainCameraFragment extends Fragment {
 
         public void This(MotionEvent var1) {
             if (null != mRlFilterList && mRlFilterList.getHeight() > 100) {
-                onFilterListCtrlClick();
+                MainActivity.ourContext.onFilterListCtrlClick();
             }
 
             RecorderCore.cameraAutoFocus();
@@ -573,6 +441,7 @@ public class MainCameraFragment extends Fragment {
             mCameraEffectHandler.thing(mTempCurrentIndex);
         }
     };
+
     private boolean bLeftToRight = false;
     private int mTempCurrentIndex = 0;
     private int mEffectRightIndex;
@@ -582,6 +451,140 @@ public class MainCameraFragment extends Fragment {
     private LayoutParams mvlp;
     private final int ALBUM_REQUEST_CODE = 11;
     private VEOSDBuilder osd = null;
+
+
+    private void onCreateCameraView() {
+        this.mCurrentEffectIndex = 0;
+        this.hasJben_MR2 = CoreUtils.hasJELLY_BEAN_MR2();
+        getActivity().getWindow().addFlags(128);
+        this.lastEnableBeauty = com.rd.veuisdk.utils.intt.thing();
+        this.iListener = new iff();
+        this.gotoEdit = false;
+        this.editResult = false;
+
+        this.cameraConfig = SdkEntry.getSdkService().This();
+        this.lastEnableBeauty = this.cameraConfig.enableBeauty;
+        this.enableFrontMirror = this.cameraConfig.enableFrontMirror;
+        RecorderCore.setPreviewCallBack(null);
+        RecorderCore.setTextureCallBack(null);
+        RecorderCore.enableFaceU(true);
+        this.mVideoMaxTime = this.cameraConfig.videoMaxTime * 1000;
+        this.mVideoMinTime = this.cameraConfig.videoMinTime * 1000;
+        this.mMVMaxTime = this.cameraConfig.cameraMVMaxTime * 1000;
+        if (this.mMVMaxTime == 0) {
+            this.mMVMaxTime = 15000;
+        }
+
+        this.mMVMinTime = this.cameraConfig.cameraMVMinTime * 1000;
+        this.mUIType = this.cameraConfig.cameraUIType;
+        this.mUseMultiShoot = this.cameraConfig.useMultiShoot;
+        this.mIsSaveToAlbum = this.cameraConfig.isSaveToAlbum;
+        this.enableWatermark = this.cameraConfig.enableWatermark;
+        this.isFrontCamera = !this.cameraConfig.dafaultRearCamera;
+
+        this.osdHeader = Math.max(0, Math.min(2000, (int) (this.cameraConfig.cameraOsdHeader * 1000.0F)));
+        this.osdEnd = Math.max(0, Math.min(2000, (int) (this.cameraConfig.cameraOsdEnd * 1000.0F)));
+        this.trailerTime = this.osdEnd;
+        this.hideAlbum = !this.cameraConfig.enableAlbum;
+        this.isEncryption = this.cameraConfig.enableAntiChange;
+        this.enableFace = true;
+        byte[] var2 = this.cameraConfig.pack;
+        this.hideMV = this.cameraConfig.hideMV;
+        this.hideRec = this.cameraConfig.hideRec;
+        this.hidePhoto = this.cameraConfig.hidePhoto;
+        if (this.hideRec) {
+            this.curPosition = 0;
+            if (this.hideMV) {
+                this.curPosition = 2;
+            }
+        }
+
+        if (this.editResult) {
+            this.mUseMultiShoot = false;
+            this.hideAlbum = true;
+        }
+
+        this.mOrientationListener = new forr(getActivity());
+        if (CoreUtils.hasIceCreamSandwich()) {
+            switchh.This(getActivity()).setOnSystemUiVisibilityChangeListener(new OnSystemUiVisibilityChangeListener() {
+                @SuppressLint("WrongConstant")
+                public void onSystemUiVisibilityChange(int var1) {
+                    if (var1 != 2) {
+                        mLayoutBlackScreen.setVisibility(8);
+                    }
+
+                }
+            });
+        }
+
+        this.initLayouts();
+        this.mRecordOrientation = 0;
+        if (this.editResult) {
+            //this.mScreenCameraLayout.setVisibility(0);
+            this.isScreen = true;
+            if (this.mUIType == 0) {
+                this.mRecordOrientation = this.cameraConfig.orientation;
+            } else if (this.mUIType == 1) {
+                this.mRecordOrientation = this.cameraConfig.orientation;
+            } else if (this.mUIType == 3) {
+                this.mRecordOrientation = this.cameraConfig.orientation;
+            }
+        } else if (this.mUIType == 0) {
+            //this.mScreenCameraLayout.setVisibility(0);
+            this.isScreen = true;
+            this.mRecordOrientation = this.cameraConfig.orientation;
+        } else if (this.mUIType == 1) {
+            //this.mScreenCameraLayout.setVisibility(4);
+            this.isScreen = false;
+            this.mRecordOrientation = this.cameraConfig.orientation;
+        } else if (this.mUIType == 2) {
+            //this.mScreenCameraLayout.setVisibility(4);
+            this.isScreen = false;
+        } else if (this.mUIType == 3) {
+            //this.mScreenCameraLayout.setVisibility(0);
+            this.isScreen = true;
+            this.mRecordOrientation = this.cameraConfig.orientation;
+        }
+
+        if (!this.hasJben_MR2) {
+            //this.mScreenCameraLayout.setVisibility(0);
+            this.mUIType = 3;
+            this.isScreen = true;
+            this.mRecordOrientation = this.cameraConfig.orientation;
+        }
+
+        this.goPreviewByCameraSizeMode();
+        this.changeLayoutWithOrientation(0);
+        if (this.editResult) {
+            this.mGoTakePhotoMode = getActivity().getIntent().getBooleanExtra("default_open_photo_mode", false);
+
+            if (this.mGoTakePhotoMode) {
+                this.glListener.thing();
+            }
+        }
+
+        faceUnityHandler = new com.rd.veuisdk.inttt.doo(getActivity(), MainActivity.ourContext.camare_filter_s, MainActivity.ourContext.mRecyclerViewFilter, MainActivity.ourContext.camare_filter_layout, this.enableFace ? var2 : null, SdkEntry.getSdkService().I(), null, MainActivity.ourContext.fuLayout, MainActivity.ourContext.fuLayout_parent, MainActivity.ourContext.filter_parent_layout, new com.rd.veuisdk.inttt.intt() {
+            public void This(boolean var1) {
+                if (bCameraPrepared && null != mCameraEffectHandler) {
+                    if (mCameraEffectHandler.thing()) {
+                        mCameraEffectHandler.This(var1);
+                    } else {
+                        List var2 = RecorderCore.getSupportedColorEffects();
+                        mCameraEffectHandler.This(var1, MainActivity.ourContext.mRecyclerViewFilter, var2, mCurrentEffectIndex);
+                    }
+                }
+
+            }
+        });
+
+        if (this.hasJben_MR2 && this.enableFace) {
+            faceUnityHandler.mine();
+        }
+
+        if (this.mUIType == 3 || this.mUIType == 1 || this.mUIType == 0) {
+            this.onCheckLock(this.mUIType == 1 || this.mUIType == 2);
+        }
+    }
 
     private void onCheckLock(boolean var1) {
         this.tempVideoOrientaion = 0;
@@ -597,21 +600,20 @@ public class MainCameraFragment extends Fragment {
 
     }
 
-   /* @SuppressLint("WrongConstant")
+    @SuppressLint("WrongConstant")
     public void setRequestedOrientation(int var1) {
-        super.setRequestedOrientation(1);
-    }*/
+        getActivity().setRequestedOrientation(1);
+    }
 
     private void initCameraLayout() {
-        CameraCallBack.onBottomReachedListener.onBottomReached(3);
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.This(true);
+        if (null != faceUnityHandler) {
+            faceUnityHandler.This(true);
         }
 
         if (null == this.cameraParent) {
-            this.cameraParent = (RelativeLayout) inflaterView.findViewById(id.cameraParentLayout);
-            this.cameraPreview = (PreviewFrameLayout_1) inflaterView.findViewById(R.id.cameraPreviewLayout);
-            this.mFocusFrameLayout = (PreviewFrameLayout) inflaterView.findViewById(id.focus_frame_layout);
+            this.cameraParent = inflaterView.findViewById(id.cameraParentLayout);
+            this.cameraPreview = inflaterView.findViewById(id.cameraPreviewLayout);
+            this.mFocusFrameLayout = inflaterView.findViewById(id.focus_frame_layout);
             this.mFocusFrameLayout.setAspectRatio(1.2000000476837158D);
             this.mSquareTitlebarHeight = this.getResources().getDimensionPixelSize(dimen.record_titlebar_height);
         }
@@ -645,8 +647,8 @@ public class MainCameraFragment extends Fragment {
             RecorderCore.setMute(this.cameraConfig.audioMute);
         }
 
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.This(false);
+        if (null != faceUnityHandler) {
+            faceUnityHandler.This(false);
         }
 
     }
@@ -655,7 +657,7 @@ public class MainCameraFragment extends Fragment {
         this.switchRecOrPhotoItemLayout();
         this.switchRecOrPhoto();
         if (RecorderCore.isRegistedOsd()) {
-            RecorderCore.registerOSD((OSDBuilder) null);
+            RecorderCore.registerOSD(null);
         }
 
         this.isScreen = true;
@@ -664,7 +666,7 @@ public class MainCameraFragment extends Fragment {
 
     private void onRegisterOsd() {
         if (RecorderCore.isRegistedOsd()) {
-            RecorderCore.registerOSD((OSDBuilder) null);
+            RecorderCore.registerOSD(null);
         }
 
         if (this.enableWatermark) {
@@ -691,7 +693,7 @@ public class MainCameraFragment extends Fragment {
     private void onInitializeSquareRecorder() {
         this.switchRecOrPhotoItemLayout();
         this.switchRecOrPhoto();
-        RecorderCore.registerOSD((OSDBuilder) null);
+        RecorderCore.registerOSD(null);
         this.isScreen = false;
         this.initCameraLayout();
     }
@@ -703,9 +705,9 @@ public class MainCameraFragment extends Fragment {
                 for (int var4 = 0; var4 < var2.length; ++var4) {
                     if (var3[var4] != 0) {
                         if (var2[var4] == "android.permission.CAMERA") {
-                            this.onAutoToast((String) null, this.getString(string.permission_camera_error));
+                            this.onAutoToast(null, this.getString(string.permission_camera_error));
                         } else {
-                            this.onAutoToast((String) null, this.getString(string.permission_audio_error));
+                            this.onAutoToast(null, this.getString(string.permission_audio_error));
                         }
 
                         //this.finish();
@@ -722,9 +724,9 @@ public class MainCameraFragment extends Fragment {
         if (!ImageManager.hasStorage()) {
             Dialog var1 = returnn.This(getActivity(), string.app_name, string.record_no_external_storage, 17039360, new android.content.DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface var1, int var2) {
-                   // finish();
+                    //RecorderActivity_1.//this.finish();
                 }
-            }, -1, (android.content.DialogInterface.OnClickListener) null);
+            }, -1, null);
             var1.setCancelable(false);
             var1.setCanceledOnTouchOutside(false);
         }
@@ -733,8 +735,8 @@ public class MainCameraFragment extends Fragment {
 
     @SuppressLint("WrongConstant")
     public void onResume() {
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.This(false);
+        if (null != faceUnityHandler) {
+            faceUnityHandler.This(false);
         }
 
         try {
@@ -767,8 +769,8 @@ public class MainCameraFragment extends Fragment {
         }
 
         super.onPause();
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.I();
+        if (null != faceUnityHandler) {
+            faceUnityHandler.I();
         }
 
         if (null != this.mHandler && null != this.m_runnableWaiting) {
@@ -812,15 +814,15 @@ public class MainCameraFragment extends Fragment {
         this.m_hlrCameraZoom = null;
         this.glListener = null;
         this.mOrientationListener = null;
-        if (null != this.mCameraEffectHandler) {
-            this.mCameraEffectHandler.This();
-            this.mCameraEffectHandler = null;
+        if (null != mCameraEffectHandler) {
+            mCameraEffectHandler.This();
+            mCameraEffectHandler = null;
         }
 
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.From();
-            this.faceUnityHandler.acknowledge();
-            this.faceUnityHandler = null;
+        if (null != faceUnityHandler) {
+            faceUnityHandler.From();
+            faceUnityHandler.acknowledge();
+            faceUnityHandler = null;
         }
 
         this.osd = null;
@@ -861,7 +863,7 @@ public class MainCameraFragment extends Fragment {
                     switchh.This(mLocalSaveFileNameStr);
                 }
             });
-            //this.finish();
+            //getActivity().finish();
         }
     }
 
@@ -1013,6 +1015,13 @@ public class MainCameraFragment extends Fragment {
             this.mIvOpenCamAnimTop.startAnimation(var3);
             this.mIvOpenCamAnimBottom.startAnimation(var4);
         }
+
+        this.mIvOpenCamAnimBottom.postDelayed(new Runnable() {
+            public void run() {
+                //getActivity().finish();
+//                overridePendingTransition(0, 0);
+            }
+        }, 300L);
     }
 
     synchronized void startLiveOrRecordStream() {
@@ -1045,18 +1054,18 @@ public class MainCameraFragment extends Fragment {
         String var1;
         if (this.curPosition == 1) {
             if (!this.bSelectPhoto && this.isInMin()) {
-                var1 = this.getString(string.camera_min_limit_text, new Object[]{String.valueOf(this.mVideoMinTime / 1000)});
+                var1 = this.getString(string.camera_min_limit_text, String.valueOf(this.mVideoMinTime / 1000));
                 this.onAutoToast("", var1);
                 return;
             }
         } else if (this.curPosition == 0 && this.isInMin()) {
-            var1 = this.getString(string.camera_min_limit_text, new Object[]{String.valueOf(this.mMVMinTime / 1000)});
+            var1 = this.getString(string.camera_min_limit_text, String.valueOf(this.mMVMinTime / 1000));
             this.onAutoToast("", var1);
             return;
         }
 
         if ((this.curPosition == 1 || this.curPosition == 0) && this.curTotal < 800) {
-            var1 = this.getString(string.camera_min_limit_text, new Object[]{String.valueOf(0.8D)});
+            var1 = this.getString(string.camera_min_limit_text, String.valueOf(0.8D));
             this.onAutoToast("", var1);
         } else {
             if (this.enableWatermark) {
@@ -1069,7 +1078,7 @@ public class MainCameraFragment extends Fragment {
                             this.osd.setOSDState(OSDState.end);
                         }
 
-                        returnn.This(getActivity(), (String) null);
+                        returnn.This(getActivity(), null);
                         this.mLocalSaveFileNameStr = importt.thisss();
                         RecorderCore.setOrientation(this.tempVideoOrientaion);
 
@@ -1107,7 +1116,7 @@ public class MainCameraFragment extends Fragment {
 
     private void doSaveAndGoEdit() {
         if (this.mRecordVideoList.size() == 1) {
-            this.gotoEdit((MediaObject) this.mRecordVideoList.get(0));
+            this.gotoEdit(this.mRecordVideoList.get(0));
         } else {
             this.mLocalSaveFileNameStr = importt.thisss();
             this.fastSave(new doo() {
@@ -1121,7 +1130,7 @@ public class MainCameraFragment extends Fragment {
                             var3.printStackTrace();
                         }
                     } else {
-                        gotoEdit((MediaObject) mRecordVideoList.get(0));
+                        gotoEdit(mRecordVideoList.get(0));
                     }
 
                 }
@@ -1145,7 +1154,7 @@ public class MainCameraFragment extends Fragment {
 
     private void saveMediaMultiShoot() {
         if (this.mRecordVideoList.size() == 1) {
-            this.mLocalSaveFileNameStr = ((MediaObject) this.mRecordVideoList.get(0)).getMediaPath();
+            this.mLocalSaveFileNameStr = this.mRecordVideoList.get(0).getMediaPath();
             if (!TextUtils.isEmpty(this.mLocalSaveFileNameStr)) {
                 try {
                     this.onCheckRDEncypt(this.mLocalSaveFileNameStr);
@@ -1176,7 +1185,6 @@ public class MainCameraFragment extends Fragment {
         } else {
             this.onSingleVideoSavedEndGoResultSize0();
         }
-
     }
 
     private void onMultiShootVideoSave() {
@@ -1224,7 +1232,6 @@ public class MainCameraFragment extends Fragment {
         if (!TextUtils.isEmpty(this.mLocalSaveFileNameStr)) {
             this.onSaveSuccessed();
         }
-
     }
 
     private void onSingleVideoSavedEndGoResultMore() {
@@ -1280,10 +1287,32 @@ public class MainCameraFragment extends Fragment {
                 this.doSaveAlbum(this.mLocalSaveFileNameStr);
             }
 
-            this.onActivityResult1(getActivity(), -1, var1);
-            //this.finish();
+            openEditVideoActivity(var1);
+
+            //this.onActivityResult1(getActivity(), -1, var1);
+            ////this.finish();
         } else {
             SdkEntryHandler.This().This(getActivity(), this.mLocalSaveFileNameStr);
+        }
+    }
+
+    private void openEditVideoActivity(Intent data) {
+        FaceuInfo info = data.getParcelableExtra(SdkEntry.INTENT_KEY_FACEU);
+
+        // 拍摄后返回的媒体路径
+        ArrayList<String> arrMediaListPath = new ArrayList<String>();
+        String videoPath = data.getStringExtra(SdkEntry.INTENT_KEY_VIDEO_PATH);
+        String picPath = data
+                .getStringExtra(SdkEntry.INTENT_KEY_PICTURE_PATH);
+        arrMediaListPath.add(videoPath);
+        arrMediaListPath.add(picPath);
+        String logInfo = String.format("Video path：%s,Picture path：%s", videoPath, picPath);
+
+        try {
+            editMedia(getActivity(), arrMediaListPath, 102);
+
+        } catch (InvalidArgumentException e) {
+            e.printStackTrace();
         }
     }
 
@@ -1325,10 +1354,14 @@ public class MainCameraFragment extends Fragment {
         } else if (!this.mUseMultiShoot) {
             Intent var1 = new Intent();
             var1.putExtra("intent_key_picture_path", this.mLocalSavePicNameStr);
-            var1.putExtra("intent_key_video_path", ((MediaObject) this.mRecordVideoList.get(0)).getMediaPath());
+            var1.putExtra("intent_key_video_path", this.mRecordVideoList.get(0).getMediaPath());
             this.backUseMvEdit(var1);
             this.backBeauty(var1);
-            getActivity().setResult(-1, var1);
+//            getActivity().setResult(-1, var1);
+
+            openEditVideoActivity(var1);
+
+            Log.d("Hidddenne", "onSingleVideoSavedEndGoResultSizeBiggerFailed a  a ");
             //this.finish();
         } else {
             //this.onBackPressed();
@@ -1388,7 +1421,7 @@ public class MainCameraFragment extends Fragment {
 
     private synchronized void setLiveStreamStatus(final Boolean var1) {
         getActivity().runOnUiThread(new Runnable() {
-            @SuppressLint("WrongConstant")
+            @SuppressLint({"WrongConstant", "SetTextI18n"})
             public void run() {
                 mIsRecording = var1;
                 if (!startTrailer) {
@@ -1411,19 +1444,27 @@ public class MainCameraFragment extends Fragment {
                     List var1x;
                     if (mIsRecording) {
                         buttonState = 1;
-                        m_btnBottomRight.setBackgroundResource(drawable.camera_sure_button);
-                        mBtnBottomLeft.setBackgroundResource(drawable.camera_face_button);
+                        m_btnBottomRight.setBackgroundResource(R.drawable.camera_sure_button);
+                        m_txtBottomRight.setText("");
+                        mBtnBottomLeftDelete.setVisibility(ImageView.GONE);
+                        /*mBtnBottomLeft.setBackgroundResource(R.drawable.camera_face_button);
+                        mTxtBottomLeft.setText("Effects");*/
+                        onRecordingVideo(true);
                     } else {
                         buttonState = 2;
-                        m_btnBottomRight.setBackgroundResource(drawable.camera_sure_button);
-                        mBtnBottomLeft.setBackgroundResource(drawable.camera_delete_button);
+                        m_btnBottomRight.setBackgroundResource(R.drawable.camera_sure_button);
+                        m_txtBottomRight.setText("");
+                        mBtnBottomLeftDelete.setVisibility(ImageView.VISIBLE);
+                        mBtnBottomLeftDelete.setBackgroundResource(R.drawable.ic_backspace_white);
+//                        mTxtBottomLeft.setText("");
+                        onRecordingVideo(true);
                     }
 
                     m_btnBottomRight.setVisibility(0);
                     if (mIsRecording) {
-                        mBtnRecord.setBackgroundResource(drawable.btn_record_n);
+                        mBtnRecord.setBackgroundResource(R.drawable.btn_record_n);
                     } else {
-                        mBtnRecord.setBackgroundResource(drawable.btn_shutter_stop_record);
+                        mBtnRecord.setBackgroundResource(R.drawable.btn_shutter_stop_record);
                     }
 
                     mBtnRecord.setEnabled(true);
@@ -1431,7 +1472,7 @@ public class MainCameraFragment extends Fragment {
                         var1x = RecorderCore.getSupportedColorEffects();
                         mBtnBottomLeft.setEnabled(mUseMediaRecorder && var1x != null && var1x.size() >= 2);
                         if (!mBtnBottomLeft.isEnabled()) {
-                            onFilterListCtrlClick();
+                            MainActivity.ourContext.onFilterListCtrlClick();
                         }
                     } else {
                         mBtnBottomLeft.setEnabled(true);
@@ -1443,6 +1484,14 @@ public class MainCameraFragment extends Fragment {
                 }
             }
         });
+    }
+
+    private void onRecordingVideo(boolean isRecording) {
+        if (isRecording) {
+            mBtnCancelRecord.setVisibility(ImageView.VISIBLE);
+        } else {
+            mBtnCancelRecord.setVisibility(ImageView.GONE);
+        }
     }
 
     private void checkFlashMode() {
@@ -1459,8 +1508,8 @@ public class MainCameraFragment extends Fragment {
     }
 
     private void initCameraFilterListItems() {
-        if (null == this.mCameraEffectHandler) {
-            this.mCameraEffectHandler = new com.rd.veuisdk.doo(getActivity(), this.cameraConfig.fitlerUrl, new com.rd.veuisdk.doo.dooo() {
+        if (null == mCameraEffectHandler) {
+            mCameraEffectHandler = new com.rd.veuisdk.doo(getActivity(), this.cameraConfig.fitlerUrl, new com.rd.veuisdk.doo.dooo() {
                 public void This(int var1, boolean var2) {
                     mCurrentEffectIndex = var1;
                     onCheckEffect();
@@ -1468,17 +1517,17 @@ public class MainCameraFragment extends Fragment {
             });
         }
 
-        if (this.mCameraEffectHandler.thing()) {
-            this.mCameraEffectHandler.This(this.faceUnityHandler.This(), this.mRecyclerViewFilter, (List) null, this.mCurrentEffectIndex);
+        if (mCameraEffectHandler.thing()) {
+            mCameraEffectHandler.This(faceUnityHandler.This(), MainActivity.ourContext.mRecyclerViewFilter, null, this.mCurrentEffectIndex);
         } else {
             List var1 = RecorderCore.getSupportedColorEffects();
-            this.mCameraEffectHandler.This(this.faceUnityHandler.This(), this.mRecyclerViewFilter, var1, this.mCurrentEffectIndex);
+            mCameraEffectHandler.This(faceUnityHandler.This(), MainActivity.ourContext.mRecyclerViewFilter, var1, this.mCurrentEffectIndex);
         }
     }
 
     private void onCheckEffect() {
-        if (null != this.mCameraEffectHandler) {
-            String var1 = this.mCameraEffectHandler.This(this.mCurrentEffectIndex);
+        if (null != mCameraEffectHandler) {
+            String var1 = mCameraEffectHandler.This(this.mCurrentEffectIndex);
             if (var1.startsWith("/")) {
                 RecorderCore.setLookFilter(var1);
             } else {
@@ -1489,75 +1538,8 @@ public class MainCameraFragment extends Fragment {
     }
 
     @SuppressLint("WrongConstant")
-    protected void onFilterListCtrlClick() {
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.This(this.tempOrientation);
-        }
-
-        final android.view.ViewGroup.LayoutParams var2 = this.mRlFilterList.getLayoutParams();
-        if (var2.height == 0) {
-            if (this.mBtnBottomLeft.getVisibility() != 0 || !this.mBtnBottomLeft.isEnabled()) {
-                return;
-            }
-
-            var2.height = -2;
-            this.mRlFilterList.setLayoutParams(var2);
-            this.bShowFitlerListLayout = true;
-        } else {
-            this.bShowFitlerListLayout = false;
-        }
-
-        TranslateAnimation var1;
-        if (!this.bShowFitlerListLayout) {
-            if (this.mOrientationCompensation == 90) {
-                var1 = new TranslateAnimation(1, 0.0F, 1, 1.0F, 1, 0.0F, 1, 0.0F);
-            } else if (this.mOrientationCompensation == 270) {
-                var1 = new TranslateAnimation(1, 0.0F, 1, -1.0F, 1, 0.0F, 1, 0.0F);
-            } else {
-                var1 = new TranslateAnimation(1, 0.0F, 1, 0.0F, 1, 0.0F, 1, 1.0F);
-            }
-        } else if (this.mOrientationCompensation == 90) {
-            var1 = new TranslateAnimation(1, 1.0F, 1, 0.0F, 1, 0.0F, 1, 0.0F);
-        } else if (this.mOrientationCompensation == 270) {
-            var1 = new TranslateAnimation(1, -1.0F, 1, 0.0F, 1, 0.0F, 1, 0.0F);
-        } else {
-            var1 = new TranslateAnimation(1, 0.0F, 1, 0.0F, 1, 1.0F, 1, 0.0F);
-        }
-
-        var1.setAnimationListener(new AnimationListener() {
-            public void onAnimationStart(Animation var1) {
-                if (bShowFitlerListLayout) {
-                    mCameraEffectHandler.This(faceUnityHandler.This());
-                }
-
-            }
-
-            public void onAnimationRepeat(Animation var1) {
-            }
-
-            public void onAnimationEnd(Animation var1) {
-                if (!bShowFitlerListLayout) {
-                    var2.height = 0;
-                    mRlFilterList.setLayoutParams(var2);
-                }
-
-            }
-        });
-        var1.setDuration(800L);
-        this.mRlFilterList.clearAnimation();
-        var1.setFillEnabled(true);
-        var1.setFillAfter(true);
-        this.mRlFilterList.startAnimation(var1);
-        if (this.bShowFitlerListLayout) {
-        }
-
-        var1 = null;
-        this.onOrientationFilter();
-    }
-
-    @SuppressLint("WrongConstant")
-    protected void onRecordButtonClick() {
-        this.mBtnRecord.setEnabled(false);
+    private void onRecordButtonClick() {
+        mBtnRecord.setEnabled(false);
         if (!bytee.thing(publicc.This())) {
             this.onAutoToast("", this.getString(string.sd_not_enough_record));
         } else {
@@ -1569,7 +1551,6 @@ public class MainCameraFragment extends Fragment {
                         } else {
                             stopLiveOrRecordStream(false);
                         }
-
                     }
                 }
             });
@@ -1577,13 +1558,13 @@ public class MainCameraFragment extends Fragment {
     }
 
     private void onSwitchCameraButtonClick() {
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.of();
+        if (null != faceUnityHandler) {
+            faceUnityHandler.of();
         }
 
         RecorderCore.switchCamera();
-        if (null != this.faceUnityHandler) {
-            this.faceUnityHandler.darkness();
+        if (null != faceUnityHandler) {
+            faceUnityHandler.darkness();
         }
 
         this.checkFlashMode();
@@ -1601,15 +1582,15 @@ public class MainCameraFragment extends Fragment {
         this.startActivityForResult(new Intent(getActivity(), RecorderConfigActivity.class), 265);
     }
 
-    protected void goPreviewByCameraSizeMode() {
+    private void goPreviewByCameraSizeMode() {
         this.mTotalWidth = 0;
         this.totalTime = 0;
         this.even = 0;
         this.mRecordVideoList.clear();
         this.mIsRecording = false;
         this.canBeautiy = RecorderCore.isBeautifyEnabled();
-        if (null != this.faceUnityHandler && this.hasJben_MR2 && this.enableFace) {
-            this.faceUnityHandler.thing(true);
+        if (null != faceUnityHandler && this.hasJben_MR2 && this.enableFace) {
+            faceUnityHandler.thing(true);
             this.canBeautiy = false;
         }
 
@@ -1645,15 +1626,15 @@ public class MainCameraFragment extends Fragment {
         if (this.mScreenCameraLayout.getVisibility() == 0) {
             this.mScreenCameraLayout.setVisibility(4);
             this.isScreen = false;
-            this.mOrientationCompensation = 0;
+            mOrientationCompensation = 0;
             this.onCheckLock(true);
         }
         this.goPreviewByCameraSizeMode();
     }
 
-    protected void onVerOHor(boolean var1) {
+    private void onVerOHor(boolean var1) {
         this.setOrientationIndicator(var1 ? 0 : 270);
-        this.onOrientationFilter();
+        onOrientationFilter();
     }
 
     private void ctlTimerCounter(final Boolean var1) {
@@ -1670,29 +1651,29 @@ public class MainCameraFragment extends Fragment {
     }
 
     @SuppressLint("WrongConstant")
-    protected void onQualityOrBlackScreen() {
+    private void onQualityOrBlackScreen() {
         if (this.mIsRecording) {
             this.mLayoutBlackScreen.setVisibility(0);
             if (CoreUtils.hasIceCreamSandwich()) {
                 switchh.This(getActivity()).setSystemUiVisibility(2);
             }
 
-            this.onAutoToast((String) null, this.getString(string.exit_black_screen));
+            this.onAutoToast(null, this.getString(string.exit_black_screen));
         }
 
     }
 
-    protected void onCloseOrPauseRecordClick() {
+    private void onCloseOrPauseRecordClick() {
         if (this.mIsRecording) {
             String var1;
             if (this.curPosition == 1) {
                 if (!this.bSelectPhoto && this.isInMin()) {
-                    var1 = this.getString(string.camera_min_limit_text, new Object[]{String.valueOf(this.mVideoMinTime / 1000)});
+                    var1 = this.getString(string.camera_min_limit_text, String.valueOf(this.mVideoMinTime / 1000));
                     this.onAutoToast("", var1);
                     return;
                 }
             } else if (this.curPosition == 0 && this.isInMin()) {
-                var1 = this.getString(string.camera_min_limit_text, new Object[]{String.valueOf(this.mMVMinTime / 1000)});
+                var1 = this.getString(string.camera_min_limit_text, String.valueOf(this.mMVMinTime / 1000));
                 this.onAutoToast("", var1);
                 return;
             }
@@ -1728,11 +1709,11 @@ public class MainCameraFragment extends Fragment {
 
     /*public void finish() {
         RecorderCore.unRegisterReceiver();
-        *//*if (this.finishWithoutGate) {
+        if (this.finishWithoutGate) {
             super.finish();
         } else {
             this.finishCamGate();
-        }*//*
+        }
     }*/
 
     @SuppressLint("SetTextI18n")
@@ -1763,7 +1744,7 @@ public class MainCameraFragment extends Fragment {
             if (var1 != 0 && this.even % 2 != 0) {
             } else {
                 if (this.mRecordVideoList.size() > 0) {
-                    var2 = (MediaObject) this.mRecordVideoList.remove(this.mRecordVideoList.size() - 1);
+                    var2 = this.mRecordVideoList.remove(this.mRecordVideoList.size() - 1);
                     this.totalTime -= switchh.This(var2.getDuration());
                     importt.This(var2.getMediaPath());
                 }
@@ -1778,7 +1759,7 @@ public class MainCameraFragment extends Fragment {
             if (var1 != 0 && this.even % 2 != 0) {
             } else {
                 if (this.mRecordVideoList.size() > 0) {
-                    var2 = (MediaObject) this.mRecordVideoList.remove(this.mRecordVideoList.size() - 1);
+                    var2 = this.mRecordVideoList.remove(this.mRecordVideoList.size() - 1);
                     this.totalTime -= switchh.This(var2.getDuration());
                     if (var1 != 0) {
                         this.initScreenDuration(switchh.This((long) this.totalTime, false, true));
@@ -1793,20 +1774,28 @@ public class MainCameraFragment extends Fragment {
 
                 this.mTotalWidth = var5;
                 this.m_btnBottomRight.postDelayed(new Runnable() {
-                    @SuppressLint("WrongConstant")
+                    @SuppressLint({"WrongConstant", "SetTextI18n"})
                     public void run() {
                         if (mRecordVideoList.size() > 0) {
                             buttonState = 2;
-                            m_btnBottomRight.setBackgroundResource(drawable.camera_sure_button);
-                            mBtnBottomLeft.setBackgroundResource(drawable.camera_delete_button);
+                            m_btnBottomRight.setBackgroundResource(R.drawable.camera_sure_button);
+                            m_txtBottomRight.setText("");
+                            mBtnBottomLeftDelete.setVisibility(ImageView.VISIBLE);
+                            mBtnBottomLeftDelete.setBackgroundResource(R.drawable.ic_backspace_white);
+//                            mTxtBottomLeft.setText("");
+                            onRecordingVideo(true);
                         } else {
                             if (hideAlbum) {
                                 m_btnBottomRight.setVisibility(8);
                             }
 
-                            m_btnBottomRight.setBackgroundResource(drawable.camera_album_button);
-                            mBtnBottomLeft.setBackgroundResource(drawable.camera_face_button);
+                            m_btnBottomRight.setBackgroundResource(R.drawable.camera_album_button);
+                            m_txtBottomRight.setText("Upload");
+                            mBtnBottomLeftDelete.setVisibility(ImageView.GONE);
+                            /*mBtnBottomLeft.setBackgroundResource(R.drawable.camera_face_button);
+                            mTxtBottomLeft.setText("Effects");*/
                             buttonState = 0;
+                            onRecordingVideo(false);
                         }
 
                     }
@@ -1820,27 +1809,51 @@ public class MainCameraFragment extends Fragment {
     }
 
     @SuppressLint("WrongConstant")
+    private void resetVideo1() {
+        if (mIsRecording) {
+            stopLiveOrRecordStream(false);
+
+        }else {
+            mBtnRecord.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    resetVideo();
+                }
+            }, 100);
+        }
+    }
+
+    @SuppressLint("WrongConstant")
     private void resetVideo() {
         this.mLocalSaveFileNameStr = "";
         this.mRecordVideoList.clear();
         this.totalTime = 0;
+        this.tvTimer.setVisibility(8);
         this.tvTimer.setText(switchh.This((long) this.totalTime, false, true));
         this.mTotalWidth = 0;
         this.m_btnBottomRight.postDelayed(new Runnable() {
-            @SuppressLint("WrongConstant")
+            @SuppressLint({"WrongConstant", "SetTextI18n"})
             public void run() {
                 if (mRecordVideoList.size() > 0) {
                     buttonState = 2;
                     m_btnBottomRight.setBackgroundResource(drawable.camera_sure_button);
-                    mBtnBottomLeft.setBackgroundResource(drawable.camera_delete_button);
+                    m_txtBottomRight.setText("");
+                    mBtnBottomLeftDelete.setVisibility(ImageView.VISIBLE);
+                    mBtnBottomLeftDelete.setBackgroundResource(drawable.ic_backspace_white);
+//                    mTxtBottomLeft.setText("");
+                    onRecordingVideo(true);
                 } else {
                     if (hideAlbum) {
                         m_btnBottomRight.setVisibility(8);
                     }
 
                     m_btnBottomRight.setBackgroundResource(drawable.camera_album_button);
-                    mBtnBottomLeft.setBackgroundResource(drawable.camera_face_button);
+                    m_txtBottomRight.setText("Upload");
+                    mBtnBottomLeftDelete.setVisibility(ImageView.GONE);
+                    /*mBtnBottomLeft.setBackgroundResource(drawable.camera_face_button);
+                    mTxtBottomLeft.setText("Effects");*/
                     buttonState = 0;
+                    onRecordingVideo(false);
                 }
             }
         }, 100L);
@@ -1893,11 +1906,11 @@ public class MainCameraFragment extends Fragment {
 
     @SuppressLint({"ClickableViewAccessibility", "WrongConstant"})
     private void initLayouts() {
-        String var1 = this.getString(string.m_short_mv_no_line, new Object[]{this.mMVMaxTime / 1000});
-        this.mIvOpenCamAnimTop = (ImageView) inflaterView.findViewById(id.ivOpenCamAnimTop);
-        this.mIvOpenCamAnimBottom = (ImageView) inflaterView.findViewById(id.ivOpenCamAnimBottom);
-        this.mBtnRecord = (ImageView) inflaterView.findViewById(R.id.btnRecord);
-        this.mBtnRecord.setOnTouchListener(new OnTouchListener() {
+        String var1 = this.getString(string.m_short_mv_no_line, this.mMVMaxTime / 1000);
+        this.mIvOpenCamAnimTop = inflaterView.findViewById(id.ivOpenCamAnimTop);
+        this.mIvOpenCamAnimBottom = inflaterView.findViewById(id.ivOpenCamAnimBottom);
+        mBtnRecord = inflaterView.findViewById(id.btnRecord);
+        mBtnRecord.setOnTouchListener(new OnTouchListener() {
             private long thing;
 
             public boolean onTouch(View var1, MotionEvent var2) {
@@ -1923,37 +1936,34 @@ public class MainCameraFragment extends Fragment {
                 return false;
             }
         });
-        this.mBtnFlashModeCtrl = (ImageView) inflaterView.findViewById(id.btnFlashModeCtrl);
+        this.mBtnFlashModeCtrl = inflaterView.findViewById(id.btnFlashModeCtrl);
         this.mBtnFlashModeCtrl.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 onFlashModeClick();
             }
         });
-        this.mBtnConfig = (ImageView) inflaterView.findViewById(id.btnConfig);
+        this.mBtnConfig = inflaterView.findViewById(id.btnConfig);
         this.mBtnConfig.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 onConfigClick();
             }
         });
 
-        this.mRlFilterList = (RelativeLayout) inflaterView.findViewById(id.rlFilterList);
+        this.mRlFilterList = inflaterView.findViewById(id.rlFilterList);
 
-        this.mllAddMusic = (LinearLayout) inflaterView.findViewById(id.llAddMusic);
-        this.mTvMusicNameScreen = (TextView) inflaterView.findViewById(id.edit_text_music_name);
-        this.mBtnDelMusic = (ImageView) inflaterView.findViewById(id.btn_edit_text_music_del);
+        this.mllAddMusic = inflaterView.findViewById(id.llAddMusic);
+        this.mTvMusicNameScreen = inflaterView.findViewById(id.edit_text_music_name);
+        this.mBtnDelMusic = inflaterView.findViewById(id.btn_edit_text_music_del);
         this.mBtnDelMusic.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 deleteSelectMusic();
             }
         });
 
-        this.mBtnAddMusic = (ConstraintLayout) inflaterView.findViewById(id.btnAddMusic);
+        this.mBtnAddMusic = inflaterView.findViewById(id.btnAddMusic);
         this.mBtnAddMusic.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
 //                onMusicYUN();
-
-
-                CameraCallBack.onBottomReachedListener.onBottomReached(10);
                 MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(MainCameraFragment.this, 100);
                 addPhotoBottomDialogFragment.show(getActivity().getSupportFragmentManager(), "111");
             }
@@ -1962,37 +1972,53 @@ public class MainCameraFragment extends Fragment {
         this.initPlayer();
         this.mllAddMusic.setVisibility(8);
         this.mBtnAddMusic.setVisibility(0);
-        this.mTimerTv = (RelativeLayout) inflaterView.findViewById(R.id.rrltvTimer);
-        this.mBtnSwitchCamera = (ImageView) inflaterView.findViewById(id.btnSwitchCamera5);
+        this.mTimerTv = inflaterView.findViewById(id.rrltvTimer);
+        this.mBtnSwitchCamera = inflaterView.findViewById(id.btnSwitchCamera5);
         this.mBtnSwitchCamera.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 onSwitchCameraButtonClick();
             }
         });
 
-        this.mBtnBottomLeft = (ImageView) inflaterView.findViewById(R.id.btnBottomLeft);
+        mBtnBottomLeftDelete = inflaterView.findViewById(R.id.btnBottomLeftDelete);
+        mBtnBottomLeftDelete.setVisibility(ImageView.GONE);
+        mBtnBottomLeftDelete.setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View v) {
+                if (buttonState == 2) {
+                    AlertDialog alertDialog = new AlertDialog.Builder(getActivity(), R.style.AlertDialogCustom).create();
+                    alertDialog.setTitle("Delete last video clip?");
+                    alertDialog.setButton(AlertDialog.BUTTON_POSITIVE, "Delete",
+                            new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface dialog, int which) {
+                                    deleteVideo();
+                                }
+                            });
+                    alertDialog.setButton(AlertDialog.BUTTON_NEGATIVE, "Cancel",
+                            new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface dialog, int which) {
+                                    dialog.dismiss();
+                                }
+                            });
+                    alertDialog.show();
+                }
+            }
+        });
+
+        mBtnBottomLeft = inflaterView.findViewById(id.btnBottomLeft);
+        this.mTxtBottomLeft = inflaterView.findViewById(id.txtBottomLeft);
 //        this.mBtnBottomLeft.setRepeatClickIntervalTime(30);
-        this.mBtnBottomLeft.setOnClickListener(new OnClickListener() {
+        mBtnBottomLeft.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 if (buttonState == 0) {
-                    onFilterListCtrlClick();
+                    MainActivity.ourContext.onFilterListCtrlClick();
                 } else if (buttonState == 1) {
-                    onFilterListCtrlClick();
-                } else if (buttonState == 2) {
-                    deleteVideo();
+                    MainActivity.ourContext.onFilterListCtrlClick();
                 }
-
             }
         });
 
-        this.mBtncloseFilterList = (ImageView) inflaterView.findViewById(id.btncloseFilterList);
-        this.mBtncloseFilterList.setOnClickListener(new OnClickListener() {
-            public void onClick(View var1) {
-                onFilterListCtrlClick();
-            }
-        });
-
-        this.mLayoutBlackScreen = (FrameLayout) inflaterView.findViewById(id.flBlackScreen);
+        this.mLayoutBlackScreen = inflaterView.findViewById(id.flBlackScreen);
         this.mGdBlackScreen = new GestureDetector(getActivity(), new SimpleOnGestureListener() {
             public boolean onDoubleTap(MotionEvent var1) {
                 mLayoutBlackScreen.setVisibility(8);
@@ -2006,7 +2032,7 @@ public class MainCameraFragment extends Fragment {
             }
         });
 
-        this.tvTimer = (TextView) inflaterView.findViewById(id.tvTimer);
+        this.tvTimer = inflaterView.findViewById(id.tvTimer);
         if (!switchh.thing()) {
             this.mUseMediaRecorder = true;
             switchh.This(false);
@@ -2014,56 +2040,53 @@ public class MainCameraFragment extends Fragment {
             switchh.This(true);
         }
 
-        this.mBtnBeauty = (ImageView) inflaterView.findViewById(id.btnbeauty);
+        this.mBtnBeauty = inflaterView.findViewById(id.btnbeauty);
         this.mBtnBeauty.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 onBeautifyClick();
             }
         });
 
-        this.mGlTouchView = (GlTouchView) inflaterView.findViewById(id.glTouch);
+        this.mGlTouchView = inflaterView.findViewById(id.glTouch);
         this.mGlTouchView.This(this.glListener);
-        this.m_hlrCameraZoom = new com.rd.veuisdk.forr(getActivity(), (ZoomControl) null);
+        this.m_hlrCameraZoom = new com.rd.veuisdk.forr(getActivity(), null);
         this.mGlTouchView.This(this.m_hlrCameraZoom);
 
-        /*this.mBtnCancelRecord = (ImageView) inflaterView.findViewById(id.btnCancelRecord);
+        this.mBtnCancelRecord = inflaterView.findViewById(id.btnCancelRecord);
+        mBtnCancelRecord.setVisibility(ImageView.GONE);
         this.mBtnCancelRecord.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
-                onBackPressed();
+                //onBackPressed();
+                resetVideo1();
             }
-        });*/
+        });
 
-        this.mScreenCameraLayout = (RelativeLayout) inflaterView.findViewById(R.id.rl_fullscreen_camera);
+        this.mScreenCameraLayout = inflaterView.findViewById(id.rl_fullscreen_camera);
 
         this.m_DisplayWidth = CoreUtils.getMetrics().widthPixels;
         this.handler.postDelayed(this.runnable, 0L);
-        this.m_btnBottomRight = (ImageView) inflaterView.findViewById(R.id.btnBottomRight);
+        this.m_btnBottomRight = inflaterView.findViewById(id.btnBottomRight);
+        this.m_txtBottomRight = inflaterView.findViewById(id.txtBottomRight);
         if (this.hideAlbum) {
             this.m_btnBottomRight.setVisibility(8);
         }
 
 //        this.m_btnBottomRight.setRepeatClickIntervalTime(10);
-        this.m_btnBottomRight.setOnClickListener(new OnClickListener() {
-            public void onClick(View var1) {
-                if (buttonState == 0) {
-                    goToAlbum();
-                } else if (buttonState == 1) {
-                    onCloseOrPauseRecordClick();
-                } else if (buttonState == 2) {
-                    onCloseOrPauseRecordClick();
-                }
+        this.m_btnBottomRight.setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View var1) {
 
             }
         });
 
-        this.mBtnBlackScreen270 = (ImageView) inflaterView.findViewById(id.btnMenuBlackScreen270);
+        this.mBtnBlackScreen270 = inflaterView.findViewById(id.btnMenuBlackScreen270);
         this.mBtnBlackScreen270.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 onQualityOrBlackScreen();
             }
         });
 
-        this.mBtnWating270 = (ImageView) inflaterView.findViewById(R.id.btnWating270);
+        this.mBtnWating270 = inflaterView.findViewById(id.btnWating270);
         this.mBtnWating270.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 startWaitingRecord(5);
@@ -2099,14 +2122,30 @@ public class MainCameraFragment extends Fragment {
     }
 
     @SuppressLint("WrongConstant")
-    protected void startWaitingRecord(int var1) {
+    private void startWaitingRecord(int var1) {
         if (!this.m_bIsWaiting && !this.mIsRecording) {
             this.mBtnConfig.setEnabled(false);
             this.m_bIsWaiting = true;
-            this.mBtnRecord.setEnabled(false);
-            this.setViewVisibility(id.waiting_text, true);
+            mBtnRecord.setEnabled(false);
+            setViewVisibility(id.waiting_text, true);
             this.step = var1;
             this.mHandler.post(this.m_runnableWaiting);
+        }
+    }
+
+    private void setViewVisibility(int var1, boolean var2) {
+        this.setViewVisibility(var1, var2 ? 0 : 8, 0);
+    }
+
+    private void setViewVisibility(int var1, int var2, int var3) {
+        View var4 = inflaterView.findViewById(var1);
+        if (null != var4) {
+            var4.clearAnimation();
+            if (var3 > 0 && var4.getVisibility() != var2) {
+                var4.setAnimation(AnimationUtils.loadAnimation(getActivity(), var3));
+            }
+
+            var4.setVisibility(var2);
         }
     }
 
@@ -2117,30 +2156,13 @@ public class MainCameraFragment extends Fragment {
     @SuppressLint("WrongConstant")
     private void finishWaitingRecord() {
         this.m_bIsWaiting = false;
-        this.mBtnRecord.setEnabled(true);
+        mBtnRecord.setEnabled(true);
         this.setViewVisibility(id.waiting_text, false);
         this.mHandler.removeCallbacks(this.m_runnableWaiting);
     }
 
-    public void setViewVisibility(int var1, boolean var2) {
-        this.setViewVisibility(var1, var2 ? 0 : 8, 0);
-    }
-
-    protected void setViewVisibility(int var1, int var2, int var3) {
-        View var4 = inflaterView.findViewById(var1);
-        if (null != var4) {
-            var4.clearAnimation();
-            if (var3 > 0 && var4.getVisibility() != var2) {
-                var4.setAnimation(AnimationUtils.loadAnimation(getActivity(), var3));
-            }
-
-            var4.setVisibility(var2);
-        }
-
-    }
-
     private void onToast(int var1) {
-        this.setText(id.waiting_text, var1 + "");
+        setText(id.waiting_text, var1 + "");
     }
 
     protected void setText(int var1, String var2) {
@@ -2148,9 +2170,9 @@ public class MainCameraFragment extends Fragment {
     }
 
     private void onSureBg() {
-        this.mTempCurrentIndex = this.mCameraEffectHandler.darkness();
-        if (null != this.mCameraEffectHandler) {
-            int var1 = this.mCameraEffectHandler.of();
+        this.mTempCurrentIndex = mCameraEffectHandler.darkness();
+        if (null != mCameraEffectHandler) {
+            int var1 = mCameraEffectHandler.of();
             this.mEffectLeftIndex = 0;
             if ((this.mEffectLeftIndex = this.mTempCurrentIndex - 1) < 0) {
                 this.mEffectLeftIndex = var1 - 1;
@@ -2225,12 +2247,12 @@ public class MainCameraFragment extends Fragment {
     private void switchRecOrPhoto() {
         if (this.curPosition == 2) {
             this.bSelectPhoto = true;
-            this.mBtnRecord.setBackgroundResource(drawable.btn_photo_n);
+            mBtnRecord.setBackgroundResource(drawable.btn_photo_n);
             this.tvTimer.setVisibility(4);
             this.goneMusicLayout();
         } else if (this.curPosition == 0) {
             this.bSelectPhoto = false;
-            this.mBtnRecord.setBackgroundResource(drawable.btn_shutter_stop_record);
+            mBtnRecord.setBackgroundResource(drawable.btn_shutter_stop_record);
             if (SdkEntry.getSdkService().This().enablePlayMusic) {
                 this.showMusicLayout();
             } else {
@@ -2238,7 +2260,7 @@ public class MainCameraFragment extends Fragment {
             }
         } else if (this.curPosition == 1) {
             this.bSelectPhoto = false;
-            this.mBtnRecord.setBackgroundResource(drawable.btn_shutter_stop_record);
+            mBtnRecord.setBackgroundResource(drawable.btn_shutter_stop_record);
             if (SdkEntry.getSdkService().This().enablePlayMusic) {
                 this.showMusicLayout();
             } else {
@@ -2246,14 +2268,14 @@ public class MainCameraFragment extends Fragment {
             }
         }
 
-        this.changeLayoutWithOrientation(this.mOrientationCompensation);
+        this.changeLayoutWithOrientation(mOrientationCompensation);
     }
 
     @SuppressLint("WrongConstant")
     private void checkBeauty() {
         boolean var1 = true;
         if (this.hasJben_MR2 && this.enableFace) {
-            var1 = null != this.faceUnityHandler ? this.faceUnityHandler.The() : false;
+            var1 = null != faceUnityHandler && faceUnityHandler.The();
         } else {
             var1 = RecorderCore.isBeautifyEnabled();
         }
@@ -2301,9 +2323,11 @@ public class MainCameraFragment extends Fragment {
         }
     }
 
-    private void goToAlbum() {
-        getActivity().setResult(10);
-        //this.finish();
+    private void goToAlbum(View var1) {
+//        this.setResult(10);
+        new StartVideoEditor().startSelectMediaAndEdit(var1, getActivity());
+//        SdkEntry.selectMedia1(RecorderActivity_1.this, var1, 102);
+        //getActivity().finish();
     }
 
     private void initPlayer() {
@@ -2347,7 +2371,18 @@ public class MainCameraFragment extends Fragment {
         }
     }
 
-    @SuppressLint("WrongConstant")
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (resultCode == 1010) {
+            resetVideo();
+            resetVideo();
+
+        } else {
+            super.onActivityResult(requestCode, resultCode, data);
+        }
+    }
+
+    /*@SuppressLint("WrongConstant")
     public void onActivityResult(int var1, int var2, Intent var3) {
         super.onActivityResult(var1, var2, var3);
         if (var2 == -1) {
@@ -2359,7 +2394,7 @@ public class MainCameraFragment extends Fragment {
                 this.finishWithoutGate = true;
                 //this.finish();
             } else if (var1 == 1000 && null != var3) {
-                this.mAudioMusic = (AudioMusicInfo) var3.getParcelableExtra("musicinfo.....");
+                this.mAudioMusic = var3.getParcelableExtra("musicinfo.....");
                 if (this.mAudioPlayer != null && this.mAudioMusic != null) {
                     this.mAudioPlayer.stop();
 
@@ -2382,7 +2417,7 @@ public class MainCameraFragment extends Fragment {
             //this.finish();
         }
 
-    }
+    }*/
 
     private void onError() {
         Intent var1 = new Intent();
@@ -2395,11 +2430,11 @@ public class MainCameraFragment extends Fragment {
         });*/
     }
 
-    private void onOrientationFilter() {
-        if (this.mOrientationCompensation == 0 && this.bShowFitlerListLayout) {
-            this.mBtnRecord.setEnabled(false);
+    public static void onOrientationFilter() {
+        if (mOrientationCompensation == 0 && bShowFitlerListLayout) {
+            mBtnRecord.setEnabled(false);
         } else {
-            this.mBtnRecord.setEnabled(true);
+            mBtnRecord.setEnabled(true);
         }
 
     }
@@ -2408,7 +2443,7 @@ public class MainCameraFragment extends Fragment {
         if (RecorderCore.isSupportBeautify()) {
             if (this.hasJben_MR2 && this.enableFace) {
                 com.rd.veuisdk.utils.intt.This(this.lastEnableBeauty);
-                this.faceUnityHandler.thing(this.lastEnableBeauty);
+                faceUnityHandler.thing(this.lastEnableBeauty);
             } else {
                 com.rd.veuisdk.utils.intt.This(this.lastEnableBeauty);
                 RecorderCore.enableBeautify(this.lastEnableBeauty);
@@ -2424,10 +2459,10 @@ public class MainCameraFragment extends Fragment {
         if (RecorderCore.isSupportBeautify()) {
             boolean var1;
             if (this.hasJben_MR2 && this.enableFace) {
-                var1 = !this.faceUnityHandler.The();
+                var1 = !faceUnityHandler.The();
                 com.rd.veuisdk.utils.intt.This(var1);
                 this.lastEnableBeauty = var1;
-                this.faceUnityHandler.thing(var1);
+                faceUnityHandler.thing(var1);
             } else {
                 var1 = !RecorderCore.isBeautifyEnabled();
                 com.rd.veuisdk.utils.intt.This(var1);
@@ -2440,8 +2475,8 @@ public class MainCameraFragment extends Fragment {
     }
 
     private void backBeauty(Intent var1) {
-        if (this.enableFace && null != this.faceUnityHandler) {
-            this.faceUnityHandler.This(var1);
+        if (this.enableFace && null != faceUnityHandler) {
+            faceUnityHandler.This(var1);
         }
 
     }
@@ -2465,7 +2500,7 @@ public class MainCameraFragment extends Fragment {
     private void fastSave(final doo var1) {
         ExportUtils.fastSave(getActivity(), this.mRecordVideoList, this.mLocalSaveFileNameStr, new ExportListener() {
             public void onExportStart() {
-                returnn.This(getActivity(), (String) null);
+                returnn.This(getActivity(), null);
             }
 
             public boolean onExporting(int var1x, int var2) {
@@ -2560,7 +2595,7 @@ public class MainCameraFragment extends Fragment {
                 if (var1 == -3) {
                     onAutoToast(getString(string.dialog_tips), getString(string.permission_audio_error_p_allow));
                 } else if (var1 == -16) {
-                    onAutoToast(getString(string.dialog_tips), getString(string.error_code, new Object[]{var1}));
+                    onAutoToast(getString(string.dialog_tips), getString(string.error_code, var1));
                 }
 
                 mIsRecording = false;
@@ -2748,7 +2783,7 @@ public class MainCameraFragment extends Fragment {
 
                     mDlgCameraFailed = returnn.This(getActivity(), getString(string.dialog_tips), getString(string.permission_camera_error_p_allow), getString(string.exit), new android.content.DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface var1, int var2) {
-                            //finish();
+                            // RecorderActivity_1.//this.finish();
                         }
                     }, getString(string.setting), new android.content.DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface var1, int var2) {
@@ -2767,7 +2802,7 @@ public class MainCameraFragment extends Fragment {
 
                 mDlgCameraFailed = returnn.This(getActivity(), getString(string.dialog_tips), getString(string.permission_camera_error_p_allow), getString(string.exit), new android.content.DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface var1, int var2) {
-                        //finish();
+                        // RecorderActivity_1.//this.finish();
                     }
                 }, getString(string.setting), new android.content.DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface var1, int var2) {

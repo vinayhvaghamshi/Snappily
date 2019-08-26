@@ -101,8 +101,9 @@ public class App extends Application {
 //        SdkEntry.initialize(App.this, mStrCustomPath, APP_KEY, APP_SECRET,  new SdkHandler().getCallBack());
 
         // 自定义Crash handler,实际项目可不加入
-//        MyCrashHandler.getInstance().init(this);
-//        FaceHandler.initialize(this);
+        MyCrashHandler.getInstance().init(this);
+        FaceHandler.initialize(this);
+//        ApiConfig.getInstance("http://192.168.15.231:8080/");
     }
 
     private File getExternalFilesDirEx(Context context, String type) {

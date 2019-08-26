@@ -8,6 +8,7 @@ import com.reload.snappily.MainActivity;
 import com.reload.snappily.fragments.BestWishesFragment;
 import com.reload.snappily.fragments.DownloadedFragment;
 import com.reload.snappily.fragments.GalleryFragment;
+import com.reload.snappily.fragments.MainCameraFragment;
 
 public class GooglePlusFragmentPageAdapter extends FragmentPagerAdapter {
 
@@ -23,9 +24,12 @@ public class GooglePlusFragmentPageAdapter extends FragmentPagerAdapter {
                 return DownloadedFragment.newInstance("", "", MainActivity.ourContext);
 
             case 1:
-                return BestWishesFragment.newInstance("", 11, MainActivity.ourContext);
+                return MainCameraFragment.newInstance("", "11");
 
             case 2:
+                return BestWishesFragment.newInstance("", 11, MainActivity.ourContext);
+
+            case 3:
                 return GalleryFragment.newInstance("", "", MainActivity.ourContext);
         }
         return null;
