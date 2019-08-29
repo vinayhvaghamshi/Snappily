@@ -1,8 +1,8 @@
 package com.snappily.configs;
 
 public class ApiConfig {
-//    public static final String api_server_remote_url = "http://3.19.27.201:9090/";
-        public static final String api_server_remote_url = "http://192.168.15.231:8080/";
+    //    public static final String api_server_remote_url = "http://3.19.27.201:9090/";
+    public static final String api_server_remote_url = "http://192.168.15.231:8080/";
 
 
     /*static ApiConfig ourInstance;

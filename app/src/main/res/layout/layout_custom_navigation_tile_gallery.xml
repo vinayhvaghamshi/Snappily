@@ -9,12 +9,11 @@
     tools:layout_editor_absoluteY="89dp">
 
     <ImageView
-        android:id="@+id/uImgNavigationChat"
+        android:id="@+id/uImgNavigationChgDownload"
         android:layout_width="@dimen/selected_navigation_item_not_selected_derived"
         android:layout_height="@dimen/selected_navigation_item_not_selected_derived"
         android:alpha="@dimen/selected_navigation_item_alpha"
-        android:background="@drawable/img_home_active"
-        android:visibility="gone"
+        android:background="@drawable/img_main_download_active"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/leftGuideline"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,10 +21,9 @@
         tools:ignore="ContentDescription" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/uImgNavigationChat1"
+        android:id="@+id/uImgNavigationChgDownload1"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/leftGuideline"
         app:layout_constraintStart_toStartOf="parent"
@@ -36,14 +34,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:visibility="gone" />
+        app:layout_constraintGuide_percent="0.20" />
 
     <ImageView
-        android:id="@+id/uImgNavigationDownload"
+        android:id="@+id/uImgNavigationChgHome"
         android:layout_width="@dimen/selected_navigation_item_not_selected_derived"
         android:layout_height="@dimen/selected_navigation_item_not_selected_derived"
         android:alpha="@dimen/selected_navigation_item_alpha"
-        android:background="@drawable/img_main_download_active"
+        android:background="@drawable/img_home_active"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/downloadGuideline"
         app:layout_constraintStart_toStartOf="@+id/leftGuideline"
@@ -51,7 +49,7 @@
         tools:ignore="ContentDescription" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/uImgNavigationDownload1"
+        android:id="@+id/uImgNavigationChgHome1"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -64,14 +62,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.30" />
+        app:layout_constraintGuide_percent="0.40" />
 
     <ImageView
-        android:id="@+id/uImgNavigationHome"
+        android:id="@+id/uImgNavigationChgCamera"
         android:layout_width="@dimen/selected_navigation_item_not_selected_derived"
         android:layout_height="@dimen/selected_navigation_item_not_selected_derived"
         android:alpha="@dimen/selected_navigation_item_alpha"
-        android:background="@drawable/img_home_active"
+        android:background="@drawable/img_camera_active"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/rightGuideline"
         app:layout_constraintStart_toStartOf="@+id/downloadGuideline"
@@ -79,7 +77,7 @@
         tools:ignore="ContentDescription" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/uImgNavigationHome1"
+        android:id="@+id/uImgNavigationChgCamera1"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -95,7 +93,7 @@
         app:layout_constraintGuide_percent="0.60" />
 
     <ImageView
-        android:id="@+id/uImgNavigationTileGallery"
+        android:id="@+id/uImgNavigationChgTileGallery"
         android:layout_width="@dimen/selected_navigation_item_derived"
         android:layout_height="@dimen/selected_navigation_item_derived"
         android:alpha="1"
@@ -108,7 +106,7 @@
         tools:ignore="ContentDescription" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/uImgNavigationTileGallery1"
+        android:id="@+id/uImgNavigationChgTileGallery1"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"

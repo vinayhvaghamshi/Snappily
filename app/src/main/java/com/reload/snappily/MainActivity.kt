@@ -64,6 +64,9 @@ class MainActivity : AppCompatActivity() {
         lateinit var drawer: androidx.drawerlayout.widget.DrawerLayout
     }
 
+    private lateinit var uRootLayout: ConstraintLayout
+    private lateinit var uRootNavigationDarkNess: RelativeLayout
+
     public lateinit var mRlFilterList: RelativeLayout
     public lateinit var fuLayout: LinearLayout
     public lateinit var filter_parent_layout: LinearLayout
@@ -274,33 +277,16 @@ class MainActivity : AppCompatActivity() {
 
     private fun setCustomBottomNavigation() {
         selectedView = null
-        viewPager.currentItem = 1
 
-        val uImgNavigationChat = findViewById<ConstraintLayout>(R.id.uImgNavigationChat1)
-        uImgNavigationChat.setOnClickListener {
-            //if (selectedView !== uImgNavigationChat) {
+        updateConstraints(R.layout.layout_custom_navigation_home)
 
-            updateConstraints(R.layout.layout_custom_navigation_chat)
+        Jzvd.goOnPlayOnPause()
+        viewPager.currentItem = 2
 
-            Jzvd.goOnPlayOnPause()
-
-            val blankFragment1 = AssistantFragment.newInstance("Assistant", "", this@MainActivity)
-            val fragmentTransaction = supportFragmentManager.beginTransaction()
-            fragmentTransaction.setCustomAnimations(R.anim.fragment_animation_enter_from_left, 0, 0, R.anim.fragment_animation_exit_to_left)
-//                    fragmentTransaction.add(Window.ID_ANDROID_CONTENT, blankFragment1, blankFragment1.tag)
-            fragmentTransaction.add(R.id.uMainFragment, blankFragment1);
-//                    fragmentTransaction.replace(R.id.uMainFragment, blankFragment1, blankFragment1.tag)
-//                    supportFragmentManager.popBackStack()
-            fragmentTransaction.addToBackStack(null)
-            fragmentTransaction.commit()
-
-            selectedView = uImgNavigationChat
-        }
-
-        val uImgNavigationDownload = findViewById<ConstraintLayout>(R.id.uImgNavigationDownload1)
+        val uImgNavigationDownload = findViewById<ConstraintLayout>(R.id.uImgNavigationChgDownload1)
         uImgNavigationDownload.setOnClickListener {
             if (selectedView !== uImgNavigationDownload) {
-                updateConstraints(R.layout.layout_custom_navigation_download)
+                updateConstraints(R.layout.layout_custom_navigation_chat)
 
                 Jzvd.goOnPlayOnPause()
                 viewPager.currentItem = 0
@@ -311,10 +297,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val uImgNavigationHome = findViewById<ConstraintLayout>(R.id.uImgNavigationHome1)
+        val uImgNavigationHome = findViewById<ConstraintLayout>(R.id.uImgNavigationChgHome1)
         uImgNavigationHome.setOnClickListener {
             if (selectedView !== uImgNavigationHome) {
-                updateConstraints(R.layout.layout_custom_navigation_home)
+                updateConstraints(R.layout.layout_custom_navigation_download)
 
                 Jzvd.goOnPlayOnPause()
                 viewPager.currentItem = 1
@@ -325,13 +311,27 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val uImgNavigationTileGallery = findViewById<ConstraintLayout>(R.id.uImgNavigationTileGallery1)
+        val uImgNavigationCamera = findViewById<ConstraintLayout>(R.id.uImgNavigationChgCamera1)
+        uImgNavigationCamera.setOnClickListener {
+            if (selectedView !== uImgNavigationCamera) {
+                updateConstraints(R.layout.layout_custom_navigation_home)
+
+                Jzvd.goOnPlayOnPause()
+                viewPager.currentItem = 2
+
+                selectedView = uImgNavigationCamera
+            } else {
+                toDefault()
+            }
+        }
+
+        val uImgNavigationTileGallery = findViewById<ConstraintLayout>(R.id.uImgNavigationChgTileGallery1)
         uImgNavigationTileGallery.setOnClickListener {
             if (selectedView !== uImgNavigationTileGallery) {
                 updateConstraints(R.layout.layout_custom_navigation_tile_gallery)
 
                 Jzvd.goOnPlayOnPause()
-                viewPager.currentItem = 2
+                viewPager.currentItem = 3
 
                 selectedView = uImgNavigationTileGallery
             } else {
@@ -341,13 +341,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateConstraints(id: Int) {
-        val rootLayout = findViewById<ConstraintLayout>(R.id.rootNavigation)
+        val uImgNavigationChgCamera = findViewById<ImageView>(R.id.uImgNavigationChgCamera)
+
+         uRootNavigationDarkNess = findViewById<RelativeLayout>(R.id.rootNavigationDarkNess)
+         uRootLayout = findViewById<ConstraintLayout>(R.id.rootNavigation)
         val newConstraintSet = ConstraintSet()
         newConstraintSet.clone(this, id)
-        newConstraintSet.applyTo(rootLayout)
+        newConstraintSet.applyTo(uRootLayout)
         val transition = ChangeBounds()
         transition.interpolator = OvershootInterpolator()
-        TransitionManager.beginDelayedTransition(rootLayout, transition)
+        TransitionManager.beginDelayedTransition(uRootLayout, transition)
+
+        if(R.layout.layout_custom_navigation_home==id){
+            uImgNavigationChgCamera.visibility=ImageView.GONE
+        }else{
+            uImgNavigationChgCamera.visibility=ImageView.VISIBLE
+        }
     }
 
     private fun toDefault() {
@@ -486,13 +495,13 @@ class MainActivity : AppCompatActivity() {
                 return
             }
 
-            if (selectedView !== uImgNavigationHome) {
+            if (selectedView !== uImgNavigationChgCamera) {
                 updateConstraints(R.layout.layout_custom_navigation_home)
 
                 Jzvd.goOnPlayOnPause()
                 viewPager.currentItem = 1
 
-                selectedView = uImgNavigationHome
+                selectedView = uImgNavigationChgCamera
             } else {
                 AlertDialog.Builder(this@MainActivity)
                         .setMessage("Are you sure you want to exit?")
@@ -629,5 +638,15 @@ class MainActivity : AppCompatActivity() {
                 Log.d("Hidden", t.message + " raj and " + t.toString() + " and " + call.toString())
             }
         })
+    }
+
+    fun ActivateAllBottomNavigationItems() {
+        uRootLayout.visibility=ConstraintLayout.VISIBLE
+        uRootNavigationDarkNess.visibility=RelativeLayout.VISIBLE
+    }
+
+    fun DeactivateAllBottomNavigationItems() {
+        uRootLayout.visibility=ConstraintLayout.GONE
+        uRootNavigationDarkNess.visibility=RelativeLayout.GONE
     }
 }

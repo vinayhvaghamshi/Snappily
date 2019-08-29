@@ -43,7 +43,7 @@
             android:layout_height="match_parent" />
     </com.rd.lib.ui.PreviewFrameLayout>
 
-    <include layout="@layout/camera_preview_screen_layout_1" />
+    <include layout="@layout/camera_preview_screen_layout_2" />
 
     <!--<include layout="@layout/camera_filter_more_layout" />-->
 

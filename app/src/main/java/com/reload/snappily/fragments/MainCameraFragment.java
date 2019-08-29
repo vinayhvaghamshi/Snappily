@@ -98,6 +98,8 @@ import com.snappily.OnTapListener;
 import com.snappily.TempAppConfig;
 import com.snappily.core_of_snappily.StartVideoEditor;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -150,7 +152,7 @@ public class MainCameraFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NotNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_main_camera, container, false);
     }
@@ -1489,8 +1491,10 @@ public class MainCameraFragment extends Fragment {
     private void onRecordingVideo(boolean isRecording) {
         if (isRecording) {
             mBtnCancelRecord.setVisibility(ImageView.VISIBLE);
+            MainActivity.ourContext.DeactivateAllBottomNavigationItems();
         } else {
             mBtnCancelRecord.setVisibility(ImageView.GONE);
+            MainActivity.ourContext.ActivateAllBottomNavigationItems();
         }
     }
 
@@ -1813,7 +1817,7 @@ public class MainCameraFragment extends Fragment {
         if (mIsRecording) {
             stopLiveOrRecordStream(false);
 
-        }else {
+        } else {
             mBtnRecord.postDelayed(new Runnable() {
                 @Override
                 public void run() {
@@ -1986,7 +1990,19 @@ public class MainCameraFragment extends Fragment {
             @Override
             public void onTapClick(View v) {
                 if (buttonState == 2) {
-                    AlertDialog alertDialog = new AlertDialog.Builder(getActivity(), R.style.AlertDialogCustom).create();
+
+                    returnn.This(getActivity(), "", "Delete last video clip?                   ", "Cancel", new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface var1, int var2) {
+                            var1.dismiss();
+                        }
+                    }, "Delete", new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface var1, int var2) {
+                            deleteVideo();
+                            var1.dismiss();
+                        }
+                    });
+
+                    /*AlertDialog alertDialog = new AlertDialog.Builder(getActivity(), R.style.AlertDialogCustom).create();
                     alertDialog.setTitle("Delete last video clip?");
                     alertDialog.setButton(AlertDialog.BUTTON_POSITIVE, "Delete",
                             new DialogInterface.OnClickListener() {
@@ -2000,7 +2016,7 @@ public class MainCameraFragment extends Fragment {
                                     dialog.dismiss();
                                 }
                             });
-                    alertDialog.show();
+                    alertDialog.show();*/
                 }
             }
         });
@@ -2075,7 +2091,13 @@ public class MainCameraFragment extends Fragment {
         this.m_btnBottomRight.setOnClickListener(new OnTapListener() {
             @Override
             public void onTapClick(View var1) {
-
+                if (buttonState == 0) {
+                    goToAlbum(var1);
+                } else if (buttonState == 1) {
+                    onCloseOrPauseRecordClick();
+                } else if (buttonState == 2) {
+                    onCloseOrPauseRecordClick();
+                }
             }
         });
 
@@ -2374,7 +2396,6 @@ public class MainCameraFragment extends Fragment {
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (resultCode == 1010) {
-            resetVideo();
             resetVideo();
 
         } else {

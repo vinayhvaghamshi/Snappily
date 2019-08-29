@@ -24,10 +24,10 @@ public class GooglePlusFragmentPageAdapter extends FragmentPagerAdapter {
                 return DownloadedFragment.newInstance("", "", MainActivity.ourContext);
 
             case 1:
-                return MainCameraFragment.newInstance("", "11");
+                return BestWishesFragment.newInstance("", 11, MainActivity.ourContext);
 
             case 2:
-                return BestWishesFragment.newInstance("", 11, MainActivity.ourContext);
+                return MainCameraFragment.newInstance("", "11");
 
             case 3:
                 return GalleryFragment.newInstance("", "", MainActivity.ourContext);
@@ -37,6 +37,6 @@ public class GooglePlusFragmentPageAdapter extends FragmentPagerAdapter {
 
     @Override
     public int getCount() {
-        return 3;
+        return 4;
     }
 }
