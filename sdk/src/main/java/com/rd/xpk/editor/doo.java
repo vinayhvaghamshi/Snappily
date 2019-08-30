@@ -5,15 +5,15 @@ import com.rd.xpk.editor.modal.M;
 import com.rd.xpk.editor.modal.iff;
 
 public interface doo {
-        boolean addDataSource(M var1);
+    boolean addDataSource(final M p0);
 
-        boolean addAudioSource(AudioObject var1, boolean var2);
+    boolean addAudioSource(final AudioObject p0, final boolean p1);
 
-        void reset();
+    void reset();
 
-        boolean setAudioNsLevel(int var1);
+    boolean setAudioNsLevel(final int p0);
 
-        int getAudioNsLevel();
+    int getAudioNsLevel();
 
-        int registerCustomFilter(iff var1);
-        }
+    int registerCustomFilter(final iff p0);
+}
