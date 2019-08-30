@@ -1,9 +1,10 @@
 package com.reload.snappily
 
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity
 import android.os.Bundle
+import androidx.fragment.app.FragmentActivity
 
-class SplashScreenActivity : AppCompatActivity() {
+class SplashScreenActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

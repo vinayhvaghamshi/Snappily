@@ -28,11 +28,11 @@ import com.rd.vecore.VirtualVideoView;
 import com.rd.vecore.models.EffectInfo;
 import com.rd.vecore.models.EffectType;
 import com.rd.vecore.models.MediaObject;
+import com.rd.veuisdk.R;
 import com.rd.veuisdk.neww;
 import com.rd.veuisdk.R.dimen;
 import com.rd.veuisdk.R.drawable;
 import com.rd.veuisdk.R.id;
-import com.rd.veuisdk.R.layout;
 import com.rd.veuisdk.R.string;
 import com.rd.veuisdk.model.iff;
 import com.rd.veuisdk.model.throww;
@@ -50,14 +50,14 @@ import java.util.List;
 public class tryy extends forr {
     private String acknowledge;
     private neww mine;
-    private ArrayList<com.rd.veuisdk.model.forr> From = new ArrayList();
+    private ArrayList<com.rd.veuisdk.model.forr> From = new ArrayList<>();
     private ArrayList<EffectInfo> The;
     private throww Tempest;
     private float V;
     private float i;
     private float Though;
     private float thiss;
-    private List<EffectInfo> be = new ArrayList();
+    private List<EffectInfo> be = new ArrayList<>();
     private RadioGroup madness;
     private LinearLayout yet;
     private LinearLayout there;
@@ -196,8 +196,9 @@ public class tryy extends forr {
         tryy.this.mine.thing();
     }
 
+    @SuppressLint("WrongConstant")
     private void Tempest() {
-        tryy.this.name = (RecyclerView) tryy.this.This(id.recyclerViewFilter);
+        tryy.this.name = (RecyclerView) tryy.this.This(R.id.recyclerViewFilter);
         tryy.this.name.setLayoutManager(new LinearLayoutManager(tryy.this.getContext(), 0, false));
         tryy.this.name.setItemAnimator(new DefaultItemAnimator());
         tryy.this.That = new com.rd.veuisdk.dooo.tryy(tryy.this.getContext());
@@ -317,7 +318,7 @@ public class tryy extends forr {
         tryy.this.in = (CircleAnimationView) tryy.this.This(id.rb_effect_null);
         tryy.this.t = (CircleAnimationView) tryy.this.This(id.rb_effect_slow);
         tryy.this.Hamlet = (CircleAnimationView) tryy.this.This(id.rb_effect_repeat);
-        tryy.this.II = (LinearLayout) tryy.this.This(id.ll_effect_null);
+        tryy.this.II = (LinearLayout) tryy.this.This(R.id.ll_effect_null);
         tryy.this.ii = (LinearLayout) tryy.this.This(id.ll_effect_slow);
         tryy.this.What = (LinearLayout) tryy.this.This(id.ll_effect_repeat);
     }
@@ -354,7 +355,7 @@ public class tryy extends forr {
     @SuppressLint("WrongConstant")
     @Nullable
     public View onCreateView(LayoutInflater var1, @Nullable ViewGroup var2, Bundle var3) {
-        tryy.this.of = var1.inflate(layout.fragment_effect, var2, false);
+        tryy.this.of = var1.inflate(R.layout.fragment_effect, var2, false);
         tryy.this.any = false;
         tryy.this.Tempest();
         tryy.this.V();

@@ -20,6 +20,13 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+    <uses-feature android:name="android.hardware.camera.autofocus" />
+
 
     <application
         android:name=".configs.App"
@@ -69,10 +76,12 @@
             </intent-filter>
         </service>
 
-        <activity android:name="com.snappily.VideoPlayerActivity"
-            android:theme="@style/AppTheme.Translucent"/>
+        <activity
+            android:name="com.snappily.VideoPlayerActivity"
+            android:theme="@style/AppTheme.Translucent" />
 
-        <activity android:name=".SplashScreenActivity" />
+        <activity android:name=".SplashScreenActivity"
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".GalleryWishesFullScreenOnlyVideoActivity"
             android:theme="@style/AppTheme.Translucent" />

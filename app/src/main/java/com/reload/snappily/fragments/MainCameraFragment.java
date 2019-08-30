@@ -1470,7 +1470,8 @@ public class MainCameraFragment extends Fragment {
                     }
 
                     mBtnRecord.setEnabled(true);
-                    if (mIsRecording) {
+                    mBtnBottomLeft.setEnabled(true);
+                    /*if (mIsRecording) {
                         var1x = RecorderCore.getSupportedColorEffects();
                         mBtnBottomLeft.setEnabled(mUseMediaRecorder && var1x != null && var1x.size() >= 2);
                         if (!mBtnBottomLeft.isEnabled()) {
@@ -1478,7 +1479,7 @@ public class MainCameraFragment extends Fragment {
                         }
                     } else {
                         mBtnBottomLeft.setEnabled(true);
-                    }
+                    }*/
 
                     checkFlashMode();
                     InitBtnBlack();
@@ -1967,9 +1968,9 @@ public class MainCameraFragment extends Fragment {
         this.mBtnAddMusic = inflaterView.findViewById(id.btnAddMusic);
         this.mBtnAddMusic.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
-//                onMusicYUN();
-                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(MainCameraFragment.this, 100);
-                addPhotoBottomDialogFragment.show(getActivity().getSupportFragmentManager(), "111");
+                onMusicYUN();
+//                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(MainCameraFragment.this, 100);
+//                addPhotoBottomDialogFragment.show(getActivity().getSupportFragmentManager(), "111");
             }
         });
 
@@ -2360,7 +2361,7 @@ public class MainCameraFragment extends Fragment {
                 this.mAudioPlayer = new AudioPlayer();
                 this.mAudioPlayer.setOnErrorListener(new OnErrorListener() {
                     public boolean onError(AudioPlayer var1, int var2, int var3) {
-                        onAutoToast("", "不支持该音乐");
+                        onAutoToast("", "This music is not supported");
                         return false;
                     }
                 });
@@ -2393,12 +2394,31 @@ public class MainCameraFragment extends Fragment {
         }
     }
 
+    @SuppressLint("WrongConstant")
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (resultCode == 1010) {
             resetVideo();
 
-        } else {
+        } else if (requestCode == 1000 && null != data) {
+            this.mAudioMusic = (AudioMusicInfo) data.getParcelableExtra("musicinfo.....");
+            if (this.mAudioPlayer != null && this.mAudioMusic != null) {
+                this.mAudioPlayer.stop();
+
+                try {
+                    this.mAudioPlayer.setDataSource(this.mAudioMusic.This());
+                    this.mAudioPlayer.setAutoRepeat(true);
+                    this.mAudioPlayer.setTimeRange(this.mAudioMusic.of(), this.mAudioMusic.darkness());
+                    this.mAudioPlayer.prepareAsync();
+                } catch (IOException var5) {
+                    var5.printStackTrace();
+                }
+
+                this.mllAddMusic.setVisibility(0);
+                this.mBtnAddMusic.setVisibility(8);
+                this.mTvMusicNameScreen.setText(this.mAudioMusic.thing());
+            }
+        }else {
             super.onActivityResult(requestCode, resultCode, data);
         }
     }
@@ -2441,9 +2461,9 @@ public class MainCameraFragment extends Fragment {
     }*/
 
     private void onError() {
-        Intent var1 = new Intent();
-        var1.setAction("RecorderActivity_1");
-        getActivity().sendBroadcast(var1);
+        //Intent var1 = new Intent();
+        //var1.setAction("RecorderActivity_1");
+        //getActivity().sendBroadcast(var1);
         /*this.runOnUiThread(new Runnable() {
             public void run() {
                 onBackPressed();
@@ -2472,8 +2492,6 @@ public class MainCameraFragment extends Fragment {
         }
 
         this.checkBeauty();
-
-        onBeautifyClick();
     }
 
     private void onBeautifyClick() {
@@ -2508,7 +2526,7 @@ public class MainCameraFragment extends Fragment {
                 VideoConfig var2 = new VideoConfig();
                 int var3 = switchh.This(VirtualVideo.getMediaInfo(var1, var2));
                 switchh.This(getActivity(), var1, var3, var2.getVideoWidth(), var2.getVideoHeight());
-            } catch (Exception var4) {
+            } catch (Exception ignored) {
             }
         }
 

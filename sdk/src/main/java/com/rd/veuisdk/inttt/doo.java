@@ -88,7 +88,6 @@ public class doo implements IRecorderPreivewCallBack, IRecorderTextureCallBack {
         doo.this.t = new Runnable() {
             public void run() {
                 doo.this.V = 0;
-
                 try {
                     InputStream var1 = doo.this.Though.open("faceu/face_beautification.mp3");
                     if (null != var1) {
@@ -99,7 +98,7 @@ public class doo implements IRecorderPreivewCallBack, IRecorderTextureCallBack {
                     }
                 } catch (IOException var6) {
                     var6.printStackTrace();
-                    Log.e(doo.this.mine, "IOException: " + var6);
+//                    Log.e(doo.this.mine, "IOException: " + var6);
                 } finally {
                     doo.this.Tempest[0] = doo.this.V;
                 }

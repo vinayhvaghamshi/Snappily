@@ -697,19 +697,17 @@ public final class EnhanceVideoEditor implements com.rd.xpk.editor.doo {
         return var3;
     }
 
-    public static int registerCustomFilterGlobal(com.rd.xpk.editor.modal.iff var0) {
-        if (var0 instanceof com.rd.xpk.dooo.dooo.doo) {
-            com.rd.xpk.dooo.dooo.doo var1 = (com.rd.xpk.dooo.dooo.doo) var0;
-            if (var1.getId() == -1) {
-                var1.This(512 + madness.size());
-                madness.put(var1.getId(), var1);
-                return var1.getId();
-            } else {
-                return var1.getId();
-            }
-        } else {
+    public static int registerCustomFilterGlobal(final com.rd.xpk.editor.modal.iff if1) {
+        if (!(if1 instanceof com.rd.xpk.dooo.dooo.doo)) {
             return -1;
         }
+        final com.rd.xpk.dooo.dooo.doo do1 = (com.rd.xpk.dooo.dooo.doo) if1;
+        if (do1.getId() == -1) {
+            do1.This(512 + EnhanceVideoEditor.madness.size());
+            EnhanceVideoEditor.madness.put(do1.getId(), (com.rd.xpk.dooo.dooo.doo) do1);
+            return do1.getId();
+        }
+        return do1.getId();
     }
 
     public static boolean unregisterCustomFilter(int var0) {

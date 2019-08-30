@@ -1,399 +1,423 @@
 package com.rd.veuisdk.dooo;
 
+import com.rd.vecore.VirtualVideoView;
+
 import android.annotation.SuppressLint;
-import android.content.Context;
-import android.content.res.Resources;
-import android.os.Handler;
-import android.os.Message;
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView.Adapter;
-import androidx.recyclerview.widget.RecyclerView.ViewHolder;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.MotionEvent;
-import android.view.View;
 import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.view.View.OnClickListener;
-import android.view.View.OnTouchListener;
+import android.view.MotionEvent;
+
+import com.rd.veuisdk.utils.voidd;
+import com.rd.veuisdk.ui.ExtCircleSimpleDraweeView;
+
 import android.widget.TextView;
 
-import com.rd.downfile.utils.DownLoadUtils;
-import com.rd.downfile.utils.IDownListener;
-import com.rd.http.MD5;
-import com.rd.lib.utils.FileUtils;
-import com.rd.vecore.VirtualVideoView;
-import com.rd.veuisdk.R.color;
-import com.rd.veuisdk.R.drawable;
-import com.rd.veuisdk.R.id;
-import com.rd.veuisdk.R.layout;
-import com.rd.veuisdk.R.string;
-import com.rd.veuisdk.ui.ExtCircleSimpleDraweeView;
-import com.rd.veuisdk.ui.casee;
-import com.rd.veuisdk.utils.elsee;
-import com.rd.veuisdk.utils.importt;
-import com.rd.veuisdk.utils.switchh;
-import com.rd.veuisdk.utils.voidd;
+import com.rd.downfile.utils.IDownFileListener;
+
+import android.util.Log;
 
 import java.io.IOException;
+
+import com.rd.veuisdk.utils.elsee;
+import com.rd.lib.utils.FileUtils;
+import com.rd.downfile.utils.IDownListener;
+import com.rd.http.MD5;
+import com.rd.veuisdk.utils.importt;
+import com.rd.veuisdk.utils.switchh;
+import com.rd.veuisdk.ui.casee;
+
+import android.view.View;
+import android.view.ViewGroup;
+import android.content.res.Resources;
+
 import java.util.ArrayList;
+
+import com.rd.veuisdk.R;
+
+import android.os.Message;
+import android.os.Handler;
+
+import com.rd.downfile.utils.DownLoadUtils;
+
 import java.util.HashMap;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
 import java.util.List;
 
-public class tryy extends Adapter<tryy.neww> {
+public class tryy extends RecyclerView.Adapter<tryy.neww> {
     private List<com.rd.veuisdk.model.iff> This;
-    private String thing = "EffectFilterAdapter";
+    private String thing;
     private LayoutInflater of;
-    private int darkness = -1;
+    private int darkness;
     private int I;
     private int acknowledge;
-    private tryy.iff mine;
+    private iff mine;
     private Context From;
-    private boolean The = false;
-    private int Tempest = 100;
-    private tryy.neww V;
-    private HashMap<Long, DownLoadUtils> i = null;
-    private boolean Though = false;
-    private boolean thiss = false;
-    private boolean be = false;
-    private tryy.doo madness;
+    private boolean The;
+    private int Tempest;
+    private neww V;
+    private HashMap<Long, DownLoadUtils> i;
+    private boolean Though;
+    private boolean thiss;
+    private boolean be;
+    private doo madness;
     private final int yet = 650;
     private Handler there;
 
     @SuppressLint("HandlerLeak")
-    public tryy(Context var1) {
-        tryy.this.there = new Handler() {
-            public void handleMessage(Message var1) {
-                super.handleMessage(var1);
-                switch (var1.what) {
-                    case 650:
+    public tryy(final Context from) {
+        this.thing = "EffectFilterAdapter";
+        this.darkness = -1;
+        this.The = false;
+        this.Tempest = 100;
+        this.i = null;
+        this.Though = false;
+        this.thiss = false;
+        this.be = false;
+        this.there = new Handler() {
+            public void handleMessage(final Message message) {
+                super.handleMessage(message);
+                switch (message.what) {
+                    case 650: {
                         tryy.this.notifyDataSetChanged();
-                    default:
+                        break;
+                    }
                 }
             }
         };
-        tryy.this.From = var1;
-        Resources var2 = var1.getResources();
-        tryy.this.I = var2.getColor(color.borderline_color);
-        tryy.this.acknowledge = var2.getColor(color.main_orange);
-        tryy.this.This = new ArrayList();
+        this.From = from;
+        final Resources resources = from.getResources();
+        this.I = resources.getColor(R.color.borderline_color);
+        this.acknowledge = resources.getColor(R.color.main_orange);
+        this.This = new ArrayList<com.rd.veuisdk.model.iff>();
     }
 
-    public void This(boolean var1, tryy.iff var2) {
-        tryy.this.The = var1;
-        tryy.this.mine = var2;
+    public void This(final boolean the, final iff mine) {
+        this.The = the;
+        this.mine = mine;
     }
 
-    public void This(List<com.rd.veuisdk.model.iff> var1, int var2) {
-        tryy.this.This.clear();
-        if (null != var1 && var1.size() > 0) {
-            tryy.this.This.addAll(var1);
+    public void This(final List<com.rd.veuisdk.model.iff> list, final int darkness) {
+        this.This.clear();
+        if (null != list && list.size() > 0) {
+            this.This.addAll(list);
         }
-
-        if (tryy.this.The) {
-            tryy.this.darkness = -100;
+        if (this.The) {
+            this.darkness = -100;
         } else {
-            tryy.this.darkness = var2;
+            this.darkness = darkness;
         }
-
-        tryy.this.Tempest = 100;
-        tryy.this.notifyDataSetChanged();
+        this.Tempest = 100;
+        this.notifyDataSetChanged();
     }
 
     @NonNull
     @Override
-    public neww onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
-        return This(viewGroup, i);
+    public neww onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        return This(parent, viewType);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull neww neww, int i) {
-        This(neww, i);
+    public void onBindViewHolder(@NonNull neww holder, int position) {
+        This(holder, position);
     }
 
-    public int getItemViewType(int var1) {
-        return var1 >= 1 ? 1 : 0;
-    }
-
-    public tryy.neww This(ViewGroup var1, int var2) {
-        if (null == tryy.this.of) {
-            tryy.this.of = LayoutInflater.from(var1.getContext());
+    public int getItemViewType(final int n) {
+        if (n >= 1) {
+            return 1;
         }
+        return 0;
+    }
 
-        View var3 = tryy.this.of.inflate(layout.effect_list_item, var1, false);
-        tryy.intt var5;
-        if (tryy.this.The) {
-            if (var2 == 1) {
-                tryy.forr var4 = new tryy.forr();
-                var3.setOnTouchListener(var4);
-                var3.setTag(var4);
+    public neww This(final ViewGroup viewGroup, final int n) {
+        if (null == this.of) {
+            this.of = LayoutInflater.from(viewGroup.getContext());
+        }
+        final View inflate = this.of.inflate(R.layout.effect_list_item, viewGroup, false);
+        if (this.The) {
+            if (n == 1) {
+                final forr for1 = new forr();
+                inflate.setOnTouchListener((View.OnTouchListener) for1);
+                inflate.setTag((Object) for1);
             } else {
-                var5 = new tryy.intt();
-                var3.setOnClickListener(var5);
-                var3.setTag(var5);
+                final intt int1 = new intt();
+                inflate.setOnClickListener((View.OnClickListener) int1);
+                inflate.setTag((Object) int1);
             }
         } else {
-            var5 = new tryy.intt();
-            var3.setOnClickListener(var5);
-            var3.setTag(var5);
+            final intt int2 = new intt();
+            inflate.setOnClickListener((View.OnClickListener) int2);
+            inflate.setTag((Object) int2);
         }
-
-        return new tryy.neww(var3);
+        return new neww(inflate);
     }
 
-    public void This(tryy.neww var1, int var2) {
-        tryy.intt var3;
-        com.rd.veuisdk.model.iff var4;
-        if (tryy.this.The) {
-            var1.thing.setChecked(false);
-            var1.This.setTextColor(tryy.this.I);
-            if (var2 == 0) {
-                casee.This(var1.thing, drawable.effect_revoke);
-                var1.This.setText(string.effect_filter_revoke);
-                var3 = (tryy.intt) var1.itemView.getTag();
-                var3.This(var2);
+    public void This(final neww new1, final int n) {
+        if (this.The) {
+            new1.thing.setChecked(false);
+            new1.This.setTextColor(this.I);
+            if (n == 0) {
+                casee.This(new1.thing, R.drawable.effect_revoke);
+                new1.This.setText(R.string.effect_filter_revoke);
+                ((intt) new1.itemView.getTag()).This(n);
+            } else if (n == 1) {
+                casee.This(new1.thing, R.drawable.effect_eraser);
+                new1.This.setText(R.string.effect_filter_eraser);
+                ((forr) new1.itemView.getTag()).This(n, new1);
             } else {
-                tryy.forr var6;
-                if (var2 == 1) {
-                    casee.This(var1.thing, drawable.effect_eraser);
-                    var1.This.setText(string.effect_filter_eraser);
-                    var6 = (tryy.forr) var1.itemView.getTag();
-                    var6.This(var2, var1);
-                } else {
-                    var6 = (tryy.forr) var1.itemView.getTag();
-                    var6.This(var2, var1);
-                    var4 = (com.rd.veuisdk.model.iff) tryy.this.This.get(var2 - 2);
-                    casee.This(var1.thing, var4.acknowledge());
-                    var1.thing.setChecked(false);
-                    var1.This.setTextColor(tryy.this.I);
-                    var1.This.setText(var4.darkness());
-                }
+                ((forr) new1.itemView.getTag()).This(n, new1);
+                final com.rd.veuisdk.model.iff if1 = this.This.get(n - 2);
+                casee.This(new1.thing, if1.acknowledge());
+                new1.thing.setChecked(false);
+                new1.This.setTextColor(this.I);
+                new1.This.setText((CharSequence) if1.darkness());
             }
         } else {
-            if (var2 == tryy.this.darkness) {
-                var1.thing.This(tryy.this.Tempest);
-                var1.thing.setChecked(true);
-                var1.This.setTextColor(tryy.this.acknowledge);
+            if (n == this.darkness) {
+                new1.thing.This(this.Tempest);
+                new1.thing.setChecked(true);
+                new1.This.setTextColor(this.acknowledge);
             } else {
-                var1.thing.This(100);
-                var1.thing.setChecked(false);
-                var1.This.setTextColor(tryy.this.I);
+                new1.thing.This(100);
+                new1.thing.setChecked(false);
+                new1.This.setTextColor(this.I);
             }
-
-            var3 = (tryy.intt) var1.itemView.getTag();
-            var3.This(var2);
-            if (var2 == 0) {
-                casee.This(var1.thing, drawable.effect_time_none);
-                var1.This.setText(string.none);
+            ((intt) new1.itemView.getTag()).This(n);
+            if (n == 0) {
+                casee.This(new1.thing, R.drawable.effect_time_none);
+                new1.This.setText(R.string.none);
             } else {
-                var4 = tryy.this.This(var2);
-                String var5 = var4.acknowledge();
-                casee.This(var1.thing, var5);
-                var1.This.setText(var4.darkness());
+                final com.rd.veuisdk.model.iff this2 = this.This(n);
+                casee.This(new1.thing, this2.acknowledge());
+                new1.This.setText((CharSequence) this2.darkness());
             }
         }
-
     }
 
-    private void This(int var1, int var2) {
-        tryy.this.darkness = var1;
-        tryy.this.Tempest = var2;
-        if (!tryy.this.The) {
-            tryy.this.notifyItemChanged(var1);
-        } else if (null != tryy.this.V) {
-            tryy.this.V.thing.This(var2);
-            tryy.this.V.thing.setChecked(true);
+    private void This(final int darkness, final int tempest) {
+        this.darkness = darkness;
+        this.Tempest = tempest;
+        if (!this.The) {
+            this.notifyItemChanged(darkness);
+        } else if (null != this.V) {
+            this.V.thing.This(tempest);
+            this.V.thing.setChecked(true);
         }
-
     }
 
-    private void thing(int var1) {
-        tryy.this.darkness = var1;
-        tryy.this.Tempest = 100;
-        if (!tryy.this.The) {
-            tryy.this.notifyDataSetChanged();
-        } else if (null != tryy.this.V) {
-            tryy.this.V.thing.This(100);
-            tryy.this.V.thing.setChecked(true);
+    private void thing(final int darkness) {
+        this.darkness = darkness;
+        this.Tempest = 100;
+        if (!this.The) {
+            this.notifyDataSetChanged();
+        } else if (null != this.V) {
+            this.V.thing.This(100);
+            this.V.thing.setChecked(true);
         }
-
     }
 
-    private void of(int var1) {
-        tryy.this.darkness = var1;
-        tryy.this.Tempest = 0;
-        if (!tryy.this.The) {
-            tryy.this.notifyDataSetChanged();
+    private void of(final int darkness) {
+        this.darkness = darkness;
+        this.Tempest = 0;
+        if (!this.The) {
+            this.notifyDataSetChanged();
         }
-
-        switchh.This(tryy.this.From, string.please_check_network);
+        switchh.This(this.From, R.string.please_check_network);
     }
 
     public int getItemCount() {
-        return tryy.this.The ? tryy.this.This.size() + 2 : tryy.this.This.size() + 1;
+        if (this.The) {
+            return this.This.size() + 2;
+        }
+        return this.This.size() + 1;
     }
 
-    public com.rd.veuisdk.model.iff This(int var1) {
-        if (0 <= var1 && var1 <= tryy.this.getItemCount() - 1) {
-            boolean var2 = false;
-            int var3;
-            if (tryy.this.The) {
-                var3 = var1 - 2;
+    public com.rd.veuisdk.model.iff This(final int n) {
+        if (0 <= n && n <= this.getItemCount() - 1) {
+            int n2;
+            if (this.The) {
+                n2 = n - 2;
             } else {
-                var3 = var1 - 1;
+                n2 = n - 1;
             }
-
-            if (var3 >= 0) {
-                return (com.rd.veuisdk.model.iff) tryy.this.This.get(var3);
+            if (n2 >= 0) {
+                return this.This.get(n2);
             }
         }
-
         return null;
     }
 
-    public void This(boolean var1) {
-        tryy.this.Though = var1;
+    public void This(final boolean though) {
+        this.Though = though;
     }
 
-    private String This(String var1) {
-        return importt.i() + "/" + MD5.getMD5(var1);
+    private String This(final String s) {
+        return importt.i() + "/" + MD5.getMD5(s);
     }
 
-    private void This(final Context var1, int var2, com.rd.veuisdk.model.iff var3, final boolean var4) {
-        if (null == tryy.this.i) {
-            tryy.this.i = new HashMap();
+    @SuppressLint("UseSparseArrays")
+    private void This(final Context context, final int n, final com.rd.veuisdk.model.iff if1, final boolean b) {
+        if (null == this.i) {
+            this.i = new HashMap<Long, DownLoadUtils>();
         }
-
-        if (!tryy.this.i.containsKey((long) var2)) {
-            DownLoadUtils var5 = new DownLoadUtils(var1, (long) var2, var3.I(), tryy.this.This(var3.I()));
-            var5.setConfig(0L, 50, 100);
-            var5.DownFile(new IDownListener() {
-                public void onFailed(long var1x, int var3) {
+        if (!this.i.containsKey((long) n)) {
+            final DownLoadUtils value = new DownLoadUtils(context, (long) n, if1.I(), this.This(if1.I()));
+            value.setConfig(0L, 50, 100);
+            value.DownFile((IDownFileListener) new IDownListener() {
+                public void onFailed(final long l, final int n) {
                     if (tryy.this.Though) {
-                        int var4x = (int) var1x;
-                        tryy.this.of(var4x);
-                        if (var3 == -1) {
-                            switchh.This(var1, string.please_check_network);
+                        tryy.this.of((int) l);
+                        if (n == -1) {
+                            switchh.This(context, R.string.please_check_network);
                         }
                     }
-
                     if (null != tryy.this.i) {
-                        tryy.this.i.remove(var1x);
+                        tryy.this.i.remove(l);
                     }
-
                 }
 
-                public void onProgress(long var1x, int var3) {
+                public void onProgress(final long n, final int n2) {
                     if (tryy.this.Though) {
-                        tryy.this.This((int) var1x, var3);
+                        tryy.this.This((int) n, n2);
                     }
-
                 }
 
-                public void Finished(long var1x, String var3) {
+                public void Finished(final long l, final String s) {
                     if (tryy.this.Though) {
                         try {
-                            String var4x = FileUtils.unzip(var3, importt.i());
-                            int var5 = (int) var1x;
-                            tryy.this.i.remove(var1x);
-                            com.rd.veuisdk.model.iff var6 = tryy.this.This(var5);
-                            var6.of(var4x);
-                            elsee.This().This(var1, var6, tryy.this.mine.This());
-                            elsee.This().This(var6.I(), var6.This());
-                            com.rd.veuisdk.ifff.forr.This().This(var6);
+                            final String unzip = FileUtils.unzip(s, importt.i());
+                            final int n = (int) l;
+                            tryy.this.i.remove(l);
+                            final com.rd.veuisdk.model.iff this2 = tryy.this.This(n);
+                            this2.of(unzip);
+                            elsee.This().This(context, this2, tryy.this.mine.This());
+                            elsee.This().This(this2.I(), this2.This());
+                            com.rd.veuisdk.ifff.forr.This().This(this2);
                             elsee.This().This(tryy.this.This);
-                            tryy.this.thing(var5);
-                            if (var4) {
-                                tryy.this.This(var6);
+                            tryy.this.thing(n);
+                            if (b) {
+                                tryy.this.This(this2);
                             } else {
-                                tryy.this.mine.This(var5);
+                                tryy.this.mine.This(n);
                             }
-                        } catch (IOException var7) {
-                            var7.printStackTrace();
+                        } catch (IOException ex) {
+                            ex.printStackTrace();
                         }
                     }
-
                 }
 
-                public void Canceled(long var1x) {
-                    Log.e(tryy.this.thing, "Canceled: xxx" + var1x);
+                public void Canceled(final long n) {
+                    Log.e(tryy.this.thing, "Canceled: xxx" + n);
                     if (tryy.this.Though) {
-                        int var3 = (int) var1x;
-                        tryy.this.of(var3);
+                        tryy.this.of((int) n);
                     }
-
                     if (null != tryy.this.i) {
-                        tryy.this.i.remove(var1x);
+                        tryy.this.i.remove(n);
                     }
-
                 }
             });
-            if (tryy.this.Though) {
-                tryy.this.i.put((long) var2, var5);
+            if (this.Though) {
+                this.i.put((long) n, value);
             }
         } else {
-            Log.e(tryy.this.thing, "download " + var3.I() + "  is mDownloading");
+            Log.e(this.thing, "download " + if1.I() + "  is mDownloading");
         }
-
     }
 
-    private void This(com.rd.veuisdk.model.iff var1) {
-        tryy.this.darkness = -100;
-        tryy.this.be = true;
-        tryy.this.mine.This(var1);
+    private void This(final com.rd.veuisdk.model.iff if1) {
+        this.darkness = -100;
+        this.be = true;
+        this.mine.This(if1);
     }
 
-    public interface iff {
-        VirtualVideoView This();
+    class neww extends RecyclerView.ViewHolder {
+        TextView This;
+        ExtCircleSimpleDraweeView thing;
 
-        void This(int var1);
-
-        void This(com.rd.veuisdk.model.iff var1);
-
-        void thing();
-
-        void of();
-
-        void darkness();
-
-        void I();
+        neww(final View view) {
+            super(view);
+            this.This = (TextView) view.findViewById(R.id.tvItemCaption);
+            this.thing = (ExtCircleSimpleDraweeView) view.findViewById(R.id.ivItemImage);
+        }
     }
 
-    class forr implements OnTouchListener {
+    class intt implements View.OnClickListener {
         private int thing;
-        private tryy.neww of;
 
-        forr() {
+        public void This(final int thing) {
+            this.thing = thing;
         }
 
-        public void This(int var1, tryy.neww var2) {
-            this.thing = var1;
-            this.of = var2;
-        }
-
-        public boolean onTouch(View var1, MotionEvent var2) {
-            int var3 = var2.getAction();
-            if (var3 == 0) {
-                if (tryy.this.thiss) {
-                    return false;
-                } else {
-                    tryy.this.be = false;
-                    tryy.this.thiss = true;
-                    if (null != tryy.this.madness) {
-                        tryy.this.there.removeCallbacks(tryy.this.madness);
+        public void onClick(final View view) {
+            if (tryy.this.The) {
+                tryy.this.mine.I();
+            } else if (tryy.this.darkness != this.thing) {
+                tryy.this.darkness = this.thing;
+                if (this.thing > 0) {
+                    final com.rd.veuisdk.model.iff this2 = tryy.this.This(this.thing);
+                    if (voidd.isExist(this2.From())) {
+                        tryy.this.notifyDataSetChanged();
+                        tryy.this.mine.This(this.thing);
                     } else {
-                        tryy.this.madness = tryy.this.new doo();
+                        tryy.this.This(view.getContext(), this.thing, this2, false);
                     }
-
-                    if (this.thing >= 1) {
-                        tryy.this.madness.This(this.thing, this.of);
-                        tryy.this.there.postDelayed(tryy.this.madness, (long) ViewConfiguration.getLongPressTimeout());
-                    }
-
-                    return true;
+                } else {
+                    tryy.this.notifyDataSetChanged();
+                    tryy.this.mine.This(this.thing);
                 }
-            } else {
-                if (var3 == 1 || var3 == 3) {
+            }
+        }
+    }
+
+    private class doo implements Runnable {
+        public int This;
+        private neww of;
+
+        private doo() {
+            this.This = 0;
+        }
+
+        public void This(final int this2, final neww of) {
+            this.This = this2;
+            this.of = of;
+        }
+
+        @Override
+        public void run() {
+            tryy.this.darkness = this.This;
+            if (this.This >= 2) {
+                final com.rd.veuisdk.model.iff this2 = tryy.this.This(this.This);
+                if (voidd.isExist(this2.From())) {
+                    tryy.this.This(this2);
+                } else {
+                    tryy.this.V = this.of;
+                    tryy.this.This(tryy.this.From, this.This, this2, true);
+                }
+            } else if (this.This == 1) {
+                tryy.this.be = true;
+                tryy.this.mine.of();
+            }
+        }
+    }
+
+    class forr implements View.OnTouchListener {
+        private int thing;
+        private neww of;
+
+        public void This(final int thing, final neww of) {
+            this.thing = thing;
+            this.of = of;
+        }
+
+        @SuppressLint("ClickableViewAccessibility")
+        public boolean onTouch(final View view, final MotionEvent motionEvent) {
+            final int action = motionEvent.getAction();
+            if (action != 0) {
+                if (action == 1 || action == 3) {
                     tryy.this.thiss = false;
                     tryy.this.darkness = -100;
                     if (tryy.this.be) {
@@ -406,88 +430,43 @@ public class tryy extends Adapter<tryy.neww> {
                             tryy.this.mine.I();
                         }
                     } else if (null != tryy.this.madness) {
-                        tryy.this.there.removeCallbacks(tryy.this.madness);
+                        tryy.this.there.removeCallbacks((Runnable) tryy.this.madness);
                     }
-
                     tryy.this.there.sendEmptyMessage(650);
                 }
-
                 return false;
             }
-        }
-    }
-
-    private class doo implements Runnable {
-        public int This;
-        private tryy.neww of;
-
-        private doo() {
-            this.This = 0;
-        }
-
-        public void This(int var1, tryy.neww var2) {
-            this.This = var1;
-            this.of = var2;
-        }
-
-        public void run() {
-            tryy.this.darkness = this.This;
-            if (this.This >= 2) {
-                com.rd.veuisdk.model.iff var1 = tryy.this.This(this.This);
-                if (voidd.isExist(var1.From())) {
-                    tryy.this.This(var1);
-                } else {
-                    tryy.this.V = this.of;
-                    tryy.this.This(tryy.this.From, this.This, var1, true);
-                }
-            } else if (this.This == 1) {
-                tryy.this.be = true;
-                tryy.this.mine.of();
+            if (tryy.this.thiss) {
+                return false;
             }
-
-        }
-    }
-
-    class intt implements OnClickListener {
-        private int thing;
-
-        intt() {
-        }
-
-        public void This(int var1) {
-            this.thing = var1;
-        }
-
-        public void onClick(View var1) {
-            if (tryy.this.The) {
-                tryy.this.mine.I();
-            } else if (tryy.this.darkness != this.thing) {
-                tryy.this.darkness = this.thing;
-                if (this.thing > 0) {
-                    com.rd.veuisdk.model.iff var2 = tryy.this.This(this.thing);
-                    if (voidd.isExist(var2.From())) {
-                        tryy.this.notifyDataSetChanged();
-                        tryy.this.mine.This(this.thing);
-                    } else {
-                        tryy.this.This(var1.getContext(), this.thing, var2, false);
-                    }
-                } else {
-                    tryy.this.notifyDataSetChanged();
-                    tryy.this.mine.This(this.thing);
-                }
+            tryy.this.be = false;
+            tryy.this.thiss = true;
+            if (null != tryy.this.madness) {
+                tryy.this.there.removeCallbacks((Runnable) tryy.this.madness);
+            } else {
+                tryy.this.madness = new doo();
             }
-
+            if (this.thing >= 1) {
+                tryy.this.madness.This(this.thing, this.of);
+                tryy.this.there.postDelayed((Runnable) tryy.this.madness, (long) ViewConfiguration.getLongPressTimeout());
+            }
+            return true;
         }
     }
 
-    class neww extends ViewHolder {
-        TextView This;
-        ExtCircleSimpleDraweeView thing;
+    public interface iff {
+        VirtualVideoView This();
 
-        neww(View var2) {
-            super(var2);
-            this.This = (TextView) var2.findViewById(id.tvItemCaption);
-            this.thing = (ExtCircleSimpleDraweeView) var2.findViewById(id.ivItemImage);
-        }
+        void This(final int p0);
+
+        void This(final com.rd.veuisdk.model.iff p0);
+
+        void thing();
+
+        void of();
+
+        void darkness();
+
+        void I();
     }
 }

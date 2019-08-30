@@ -87,6 +87,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+//        startActivity(Intent(this@MainActivity, SplashScreenActivity::class.java))
+
 //        val intent1 = Intent(this@MainActivity, GalleryWishesFullScreenOnlyVideoActivity::class.java)
 //        startActivity(intent1)
 

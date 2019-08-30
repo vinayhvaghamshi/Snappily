@@ -1,121 +1,125 @@
 package com.rd.veuisdk.utils;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.text.TextUtils;
-//import android.util.//LogUtil
+import org.json.JSONObject;
 
-import com.rd.net.JSONObjectEx;
+import android.os.AsyncTask;
+import android.os.Handler;
+import android.util.Log;
+
 import com.rd.vecore.RdVECore;
-import com.rd.vecore.VirtualVideoView;
 import com.rd.vecore.customFilter.TextureResource;
 import com.rd.vecore.customFilter.UniformValue;
-import com.rd.vecore.customFilter.TextureResource.TextureWarpMode;
-import com.rd.vecore.models.EffectInfo;
-import com.rd.vecore.models.MediaObject;
+
+import android.text.TextUtils;
+
 import com.rd.vecore.models.VisualCustomFilter;
-import com.rd.veuisdk.ifff.forr;
-import com.rd.veuisdk.model.iff;
+import com.rd.net.JSONObjectEx;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-import java.util.Map.Entry;
+
+import org.json.JSONException;
+
+import android.graphics.Color;
 
 import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+
+import com.rd.vecore.models.EffectInfo;
+import com.rd.vecore.models.MediaObject;
+import com.rd.vecore.VirtualVideoView;
+import com.rd.veuisdk.ifff.forr;
+
+import android.content.Context;
+
+import java.util.Iterator;
+import java.util.Set;
+import java.util.Map;
+import java.util.ArrayList;
+
+import com.rd.veuisdk.model.iff;
+
+import java.util.List;
+import java.util.HashMap;
 
 public class elsee {
     private final String This = "EffectManager";
     private static volatile elsee thing;
-    private HashMap<String, Integer> of = new HashMap();
-    private List<iff> darkness = new ArrayList();
+    private HashMap<String, Integer> of;
+    private List<iff> darkness;
 
     private elsee() {
+        this.of = new HashMap<String, Integer>();
+        this.darkness = new ArrayList<iff>();
     }
 
     public static elsee This() {
-        if (null == thing) {
-            Class var0 = elsee.class;
+        if (null == elsee.thing) {
             synchronized (elsee.class) {
-                if (null == thing) {
-                    thing = new elsee();
+                if (null == elsee.thing) {
+                    elsee.thing = new elsee();
                 }
             }
         }
-
-        return thing;
+        return elsee.thing;
     }
 
-    public void This(String var1, int var2) {
-        this.of.put(var1, var2);
+    public void This(final String key, final int i) {
+        this.of.put(key, i);
     }
 
-    public int This(String var1) {
-        Integer var2 = (Integer) this.of.get(var1);
-        return null == var2 ? 0 : var2;
+    public int This(final String key) {
+        final Integer n = this.of.get(key);
+        if (null == n) {
+            return 0;
+        }
+        return n;
     }
 
-    public String This(int var1) {
-        String var2 = null;
-        Set var3 = this.of.entrySet();
-        if (null != var3) {
-            Iterator var4 = var3.iterator();
-
-            while (var4.hasNext()) {
-                Entry var5 = (Entry) var4.next();
-                if ((Integer) var5.getValue() == var1) {
-                    var2 = (String) var5.getKey();
+    public String This(final int n) {
+        String s = null;
+        final Set<Map.Entry<String, Integer>> entrySet = this.of.entrySet();
+        if (null != entrySet) {
+            for (final Map.Entry<String, Integer> entry : entrySet) {
+                if (entry.getValue() == n) {
+                    s = entry.getKey();
                     break;
                 }
             }
         }
-
-        return var2;
+        return s;
     }
 
-    public int thing(String var1) {
-        int var2 = 0;
-        Set var3 = this.of.entrySet();
-        if (null != var3) {
-            Iterator var4 = var3.iterator();
-
-            while (var4.hasNext()) {
-                Entry var5 = (Entry) var4.next();
-                if (((String) var5.getKey()).equals(var1)) {
-                    Integer var6 = (Integer) var5.getValue();
-                    if (null != var6) {
-                        var2 = var6;
+    public int thing(final String anObject) {
+        int intValue = 0;
+        final Set<Map.Entry<String, Integer>> entrySet = this.of.entrySet();
+        if (null != entrySet) {
+            for (final Map.Entry<String, Integer> entry : entrySet) {
+                if (entry.getKey().equals(anObject)) {
+                    final Integer n = entry.getValue();
+                    if (null != n) {
+                        intValue = n;
+                        break;
                     }
                     break;
                 }
             }
         }
-
-        return var2;
+        return intValue;
     }
 
-    public int thing(int var1) {
-        int var2 = -65536;
-        int var3 = this.darkness.size();
-
-        for (int var4 = 0; var4 < var3; ++var4) {
-            iff var5 = (iff) this.darkness.get(var4);
-            if (var5.This() == var1) {
-                var2 = var5.thing();
+    public int thing(final int n) {
+        int thing = -65536;
+        for (int size = this.darkness.size(), i = 0; i < size; ++i) {
+            final iff if1 = this.darkness.get(i);
+            if (if1.This() == n) {
+                thing = if1.thing();
                 break;
             }
         }
-
-        return var2;
+        return thing;
     }
 
-    public synchronized void This(List<iff> var1) {
-        this.darkness = var1;
+    public synchronized void This(final List<iff> darkness) {
+        this.darkness = darkness;
     }
 
     private void thing() {
@@ -123,162 +127,154 @@ public class elsee {
         this.darkness.clear();
     }
 
-    public void This(Context var1) {
+    public void This(final Context context) {
         this.thing();
-        forr.This().This(var1);
-        List var2 = forr.This().thing();
-        if (null != var2 && var2.size() > 0) {
-            int var3 = var2.size();
-
-            for (int var4 = 0; var4 < var3; ++var4) {
-                iff var5 = (iff) var2.get(var4);
-                this.This(var1, var5, (VirtualVideoView) null);
-                this.This(var5.I(), var5.This());
+        forr.This().This(context);
+        final List<iff> thing = forr.This().thing();
+        if (null != thing && thing.size() > 0) {
+            for (int size = thing.size(), i = 0; i < size; ++i) {
+                final iff if1 = thing.get(i);
+                this.This(context, if1, null);
+                this.This(if1.I(), if1.This());
             }
-
-            this.This(var2);
+            this.This(thing);
         }
-
     }
 
-    public static void This(MediaObject var0, ArrayList<EffectInfo> var1) {
-        if (null != var1 && var1.size() > 0) {
-            for (int var2 = 0; var2 < var1.size(); ++var2) {
-                EffectInfo var3 = (EffectInfo) var1.get(var2);
-                if (var3.getFilterId() == -1) {
-                    var1.remove(var3);
+    public static void This(final MediaObject mediaObject, final ArrayList<EffectInfo> effectInfos) {
+        if (null != effectInfos && effectInfos.size() > 0) {
+            for (int i = 0; i < effectInfos.size(); ++i) {
+                final EffectInfo o = effectInfos.get(i);
+                if (o.getFilterId() == -1) {
+                    effectInfos.remove(o);
                 }
             }
-
-            if (var1.size() > 0) {
-                var0.setEffectInfos(var1);
+            if (effectInfos.size() > 0) {
+                mediaObject.setEffectInfos((ArrayList) effectInfos);
             }
         }
-
     }
 
-    private int This(JSONArray var1) {
-        if (null != var1 && var1.length() == 4) {
+    private int This(final JSONArray jsonArray) {
+        if (null != jsonArray && jsonArray.length() == 4) {
             try {
-                return Color.argb((int) (var1.getDouble(3) * 255.0D), (int) var1.getDouble(0), (int) var1.getDouble(1), (int) var1.getDouble(2));
-            } catch (JSONException var3) {
-                var3.printStackTrace();
+                return Color.argb((int) (jsonArray.getDouble(3) * 255.0), (int) jsonArray.getDouble(0), (int) jsonArray.getDouble(1), (int) jsonArray.getDouble(2));
+            } catch (JSONException ex) {
+                ex.printStackTrace();
             }
         }
-
         return 0;
     }
 
-    private float[] thing(JSONArray var1) throws JSONException {
-        float[] var2 = null;
-        if (null != var1) {
-            int var3 = var1.length();
-            var2 = new float[var3];
-
-            for (int var4 = 0; var4 < var3; ++var4) {
-                var2[var4] = (float) var1.getDouble(var4);
+    private float[] thing(final JSONArray jsonArray) throws JSONException {
+        float[] array = null;
+        if (null != jsonArray) {
+            final int length = jsonArray.length();
+            array = new float[length];
+            for (int i = 0; i < length; ++i) {
+                array[i] = (float) jsonArray.getDouble(i);
             }
         }
-
-        return var2;
+        return array;
     }
 
-    public void This(Context var1, iff var2, VirtualVideoView var3) {
-        String var4 = var2.From();
-        if (voidd.isExist(var4)) {
-            String var5 = voidd.readTxtFile((new File(var4, "config.json")).getAbsolutePath());
+    public void This(final Context context, final iff if1, final VirtualVideoView virtualVideoView) {
+       /* new Handler().post(new Runnable() {
+            @Override
+            public void run() {
+                This1(context, if1, virtualVideoView);
+            }
+        });*/
 
+        /*new Thread(new Runnable() {
+            @Override
+            public void run() {
+                This1(context, if1, virtualVideoView);
+            }
+        }).start();*/
+
+        This1(context, if1, virtualVideoView);
+    }
+
+    private void This1(final Context context, final iff if1, final VirtualVideoView virtualVideoView) {
+        final String from = if1.From();
+        if (voidd.isExist(from)) {
+            final String txtFile = voidd.readTxtFile(new File(from, "config.json").getAbsolutePath());
             try {
-                JSONObjectEx var6 = new JSONObjectEx(var5);
-                JSONArray var7 = var6.optJSONArray("color");
-                if (null != var7 && var7.length() == 4) {
-                    var2.thing(this.This(var7));
+                final JSONObjectEx jsonObjectEx = new JSONObjectEx(txtFile);
+                final JSONArray optJSONArray = jsonObjectEx.optJSONArray("color");
+                if (null != optJSONArray && optJSONArray.length() == 4) {
+                    if1.thing(this.This(optJSONArray));
                 }
-
-                String var8 = var6.optString("builtIn", "");
-                if (var8.equals("illusion")) {
-                    var2.This(65557);
+                if (jsonObjectEx.optString("builtIn", "").equals("illusion")) {
+                    if1.This(65557);
                 } else {
-                    VisualCustomFilter var9 = new VisualCustomFilter();
-                    String var10 = var6.optString("fragShader");
-                    if (!TextUtils.isEmpty(var10)) {
-                        var10 = voidd.readTxtFile((new File(var4, var10)).getAbsolutePath());
+                    final VisualCustomFilter visualCustomFilter = new VisualCustomFilter();
+                    String s = jsonObjectEx.optString("fragShader");
+                    if (!TextUtils.isEmpty((CharSequence) s)) {
+                        s = voidd.readTxtFile(new File(from, s).getAbsolutePath());
                     }
-
-                    if (!TextUtils.isEmpty(var10)) {
-                        var9.setFragmentShader(var10);
+                    if (!TextUtils.isEmpty((CharSequence) s)) {
+                        visualCustomFilter.setFragmentShader(s);
                     }
-
-                    var9.setTextureNames(new String[]{"inputImageTexture"});
-                    var7 = var6.optJSONArray("uniformParams");
-                    String var14;
-                    if (null != var7 && var7.length() > 0) {
-                        int var11 = var7.length();
-
-                        for (int var12 = 0; var12 < var11; ++var12) {
-                            JSONObject var13 = var7.getJSONObject(var12);
-                            var14 = var13.optString("paramName");
-                            String var15 = var13.optString("type");
-                            boolean var16 = var13.optInt("repeat", 0) == 1;
-                            JSONArray var17 = var13.getJSONArray("frameArray");
-                            if (null != var17 && var17.length() > 0) {
-                                int var18 = var17.length();
-                                UniformValue[] var19 = new UniformValue[var18 - 1];
-                                int var20 = 0;
-
-                                for (int var21 = 1; var21 < var18; ++var21) {
-                                    JSONObject var22 = var17.getJSONObject(var21);
-                                    JSONArray var23 = var22.getJSONArray("value");
-                                    int var24 = switchh.This((float) var22.getDouble("time"));
-                                    if ("floatArray".equals(var15)) {
-                                        if (null != var23) {
-                                            float[] var25 = this.thing(var23);
-                                            if (null != var25) {
-                                                var19[var21 - 1] = new UniformValue(var20, var24, var25);
+                    visualCustomFilter.setTextureNames(new String[]{"inputImageTexture"});
+                    final JSONArray optJSONArray2 = jsonObjectEx.optJSONArray("uniformParams");
+                    if (null != optJSONArray2 && optJSONArray2.length() > 0) {
+                        for (int length = optJSONArray2.length(), i = 0; i < length; ++i) {
+                            final JSONObject jsonObject = optJSONArray2.getJSONObject(i);
+                            final String optString = jsonObject.optString("paramName");
+                            final String optString2 = jsonObject.optString("type");
+                            final boolean b = jsonObject.optInt("repeat", 0) == 1;
+                            final JSONArray jsonArray = jsonObject.getJSONArray("frameArray");
+                            if (null != jsonArray && jsonArray.length() > 0) {
+                                final int length2 = jsonArray.length();
+                                final UniformValue[] array = new UniformValue[length2 - 1];
+                                int n = 0;
+                                for (int j = 1; j < length2; ++j) {
+                                    final JSONObject jsonObject2 = jsonArray.getJSONObject(j);
+                                    final JSONArray jsonArray2 = jsonObject2.getJSONArray("value");
+                                    final int this2 = switchh.This((float) jsonObject2.getDouble("time"));
+                                    if ("floatArray".equals(optString2)) {
+                                        if (null != jsonArray2) {
+                                            final float[] thing = this.thing(jsonArray2);
+                                            if (null != thing) {
+                                                array[j - 1] = new UniformValue(n, this2, thing);
                                             }
                                         }
-
-                                        var20 = var24;
-                                    } else if ("Matrix4x4".equals(var15)) {
+                                        n = this2;
+                                    } else if ("Matrix4x4".equals(optString2)) {
                                     }
                                 }
-
-                                var9.setUniform(var14, var19, var16);
+                                visualCustomFilter.setUniform(optString, array, b);
                             }
                         }
                     }
-
-                    var7 = var6.optJSONArray("textureParams");
-                    if (null != var7 && var7.length() > 0) {
-                        JSONObject var27 = var7.getJSONObject(0);
-                        String var28 = var27.optString("paramName", "");
-                        String var29 = var27.optString("warpMode", "");
-                        var14 = (new File(var4, var27.optString("source", ""))).getAbsolutePath();
-                        if (voidd.isExist(var14)) {
-                            TextureWarpMode var30 = TextureWarpMode.Repeat;
-                            if ("ClampToEdge".toLowerCase().equals(var29.toLowerCase())) {
-                                var30 = TextureWarpMode.ClampToEdge;
-                            } else if ("MirroredRepeat".toLowerCase().equals(var29.toLowerCase())) {
-                                var30 = TextureWarpMode.MirroredRepeat;
+                    final JSONArray optJSONArray3 = jsonObjectEx.optJSONArray("textureParams");
+                    if (null != optJSONArray3 && optJSONArray3.length() > 0) {
+                        final JSONObject jsonObject3 = optJSONArray3.getJSONObject(0);
+                        final String optString3 = jsonObject3.optString("paramName", "");
+                        final String optString4 = jsonObject3.optString("warpMode", "");
+                        final String absolutePath = new File(from, jsonObject3.optString("source", "")).getAbsolutePath();
+                        if (voidd.isExist(absolutePath)) {
+                            TextureResource.TextureWarpMode textureWarpMode = TextureResource.TextureWarpMode.Repeat;
+                            if ("ClampToEdge".toLowerCase().equals(optString4.toLowerCase())) {
+                                textureWarpMode = TextureResource.TextureWarpMode.ClampToEdge;
+                            } else if ("MirroredRepeat".toLowerCase().equals(optString4.toLowerCase())) {
+                                textureWarpMode = TextureResource.TextureWarpMode.MirroredRepeat;
                             }
-
-                            TextureResource[] var31 = new TextureResource[]{new TextureResource("inputImageTexture"), new TextureResource(var28, 2, var14, var30)};
-                            var9.setTextureResources(var31);
+                            visualCustomFilter.setTextureResources(new TextureResource[]{new TextureResource("inputImageTexture"), new TextureResource(optString3, 2, absolutePath, textureWarpMode)});
                         }
                     }
-
-                    if (null != var3) {
-                        var2.This(var3.registerCustomFilter(var9));
+                    if (null != virtualVideoView) {
+                        if1.This(virtualVideoView.registerCustomFilter(visualCustomFilter));
                     } else {
-                        var2.This(RdVECore.registerCustomFilter(var1, var9));
+//                        if1.This(RdVECore.registerCustomFilter(context, visualCustomFilter));
                     }
-
-                    //LogUtild("EffectManager", "path:" + var4 + ",id: " + var2.This());
+                    Log.d("EffectManager", "path:" + from + ",id: " + if1.This());
                 }
-            } catch (JSONException var26) {
-                var26.printStackTrace();
+            } catch (JSONException ex) {
+                ex.printStackTrace();
             }
         }
-
     }
 }

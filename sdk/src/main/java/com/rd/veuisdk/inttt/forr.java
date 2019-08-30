@@ -206,11 +206,11 @@ class forr {
                 forr.this.II.setVisibility(0);
             }
         };
-        forr.this.word = new ArrayList();
+        forr.this.word = new ArrayList<>();
         forr.this.would = 1;
         forr.this.smell = 8;
         forr.this.Romeo = 0;
-        forr.this.and = new ArrayList();
+        forr.this.and = new ArrayList<>();
         forr.this.c = 4.0F;
         forr.this.d = 1.0F;
         forr.this.e = 2.0F;
@@ -262,7 +262,7 @@ class forr {
 
             }
         };
-        forr.this.v = new ArrayList();
+        forr.this.v = new ArrayList<>();
         forr.this.ii = var11;
         forr.this.Hamlet = LayoutInflater.from(var1.getContext());
         forr.this.II = var10;
@@ -384,7 +384,7 @@ class forr {
             forr.this.be = (SeekBar) forr.this.a.findViewById(id.sbFuColorbar);
             forr.this.of = (RadioGroup) forr.this.a.findViewById(id.fu_blue_level);
             forr.this.mine = (RadioButton) forr.this.of.findViewById(id.fu_blue_1);
-            forr.this.From = (RadioButton) forr.this.of.findViewById(id.fu_blue_2);
+            forr.this.From = (RadioButton) forr.this.of.findViewById(R.id.fu_blue_2);
             forr.this.The = (RadioButton) forr.this.of.findViewById(id.fu_blue_3);
             forr.this.Tempest = (RadioButton) forr.this.of.findViewById(id.fu_blue_4);
             forr.this.V = (RadioButton) forr.this.of.findViewById(id.fu_blue_5);
@@ -448,7 +448,7 @@ class forr {
         }
 
         if (null == var2) {
-            var2 = new ArrayList();
+            var2 = new ArrayList<>();
         }
 
         forr.this.and.addAll(var2);
@@ -458,9 +458,9 @@ class forr {
         Context var2 = forr.this.t.getContext().getApplicationContext();
         forr.this.This(var2, var1);
         forr.this.Juliet.removeAllViews();
-        forr.this.as = new ArrayList();
+        forr.this.as = new ArrayList<>();
         forr.this.would = (int) Math.ceil((double) forr.this.and.size() * 1.0D / (double) forr.this.smell);
-        forr.this.as = new ArrayList();
+        forr.this.as = new ArrayList<>();
 
         int var3;
         for (var3 = 0; var3 < forr.this.would; ++var3) {
@@ -657,7 +657,7 @@ class forr {
                 JSONArray var4 = var3.optJSONArray("bundles");
                 if (null != var4) {
                     int var5 = var4.length();
-                    ArrayList var7 = new ArrayList();
+                    ArrayList<FaceInfo> var7 = new ArrayList<>();
 
                     for (int var8 = 0; var8 < var5; ++var8) {
                         JSONObject var6 = var4.getJSONObject(var8);
