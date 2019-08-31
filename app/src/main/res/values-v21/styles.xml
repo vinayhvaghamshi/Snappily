@@ -13,7 +13,7 @@
         <!--<item name="android:windowDisablePreview">true</item>-->
     </style>
 
-    <style name="SplashTheme" parent="AppTheme.NoActionBar">
+    <style name="Theme.snappily.main" parent="AppTheme.NoActionBar">
         <item name="android:windowBackground">@drawable/xml_background_splash</item>
     </style>
 
