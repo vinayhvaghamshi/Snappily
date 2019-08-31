@@ -265,11 +265,16 @@ public class elsee {
                             visualCustomFilter.setTextureResources(new TextureResource[]{new TextureResource("inputImageTexture"), new TextureResource(optString3, 2, absolutePath, textureWarpMode)});
                         }
                     }
-                    if (null != virtualVideoView) {
-                        if1.This(virtualVideoView.registerCustomFilter(visualCustomFilter));
-                    } else {
-//                        if1.This(RdVECore.registerCustomFilter(context, visualCustomFilter));
+                    try {
+                        if (null != virtualVideoView) {
+                            if1.This(virtualVideoView.registerCustomFilter(visualCustomFilter));
+                        } else {
+                            if1.This(RdVECore.registerCustomFilter(context, visualCustomFilter));
+                        }
+                    } catch (Exception ex) {
+                        Log.d("EffectManager", ex.getMessage() + " and " + ex.toString());
                     }
+
                     Log.d("EffectManager", "path:" + from + ",id: " + if1.This());
                 }
             } catch (JSONException ex) {

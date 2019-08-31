@@ -1,106 +1,104 @@
 package com.rd.vecore;
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.FrameLayout.LayoutParams;
-import com.rd.lib.ui.PreviewFrameLayout;
-import com.rd.lib.utils.CoreUtils;
-import com.rd.vecore.VirtualVideo.OnInfoListener;
-import com.rd.vecore.exception.InvalidStateException;
-import com.rd.vecore.models.AspectRatioFitMode;
 import com.rd.vecore.models.VisualCustomFilter;
-import com.rd.vecore.models.caption.CaptionObject;
-//import com.rd.vecore.utils.//Log;
-import com.rd.xpk.editor.EnhancePlaybackView;
-import com.rd.xpk.editor.EnhanceVideoEditor;
-import com.rd.xpk.editor.EnhancePlaybackView.doo;
-import com.rd.xpk.editor.EnhanceVideoEditor.forr;
-import com.rd.xpk.editor.modal.AudioObject;
-import com.rd.xpk.editor.modal.M;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 import java.util.Locale;
+import com.rd.xpk.editor.EnhanceVideoEditor;
+import com.rd.lib.utils.CoreUtils;
+import com.rd.vecore.utils.Log;
+import com.rd.vecore.models.AspectRatioFitMode;
+import com.rd.xpk.editor.modal.AudioObject;
+import java.util.Iterator;
+import com.rd.vecore.exception.InvalidStateException;
+import com.rd.vecore.models.caption.CaptionObject;
+import android.view.ViewGroup;
+import android.view.View;
+import java.util.ArrayList;
+import android.util.AttributeSet;
+import android.content.Context;
+import com.rd.xpk.editor.modal.M;
+import java.util.List;
+import com.rd.lib.ui.PreviewFrameLayout;
+import com.rd.xpk.editor.EnhancePlaybackView;
+import android.widget.FrameLayout;
 
-public final class VirtualVideoView extends FrameLayout {
+public final class VirtualVideoView extends FrameLayout
+{
     private final EnhancePlaybackView This;
     private VirtualVideo thing;
-    private float of = 0.0F;
+    private float of;
     private PreviewFrameLayout darkness;
     private FrameLayout I;
     public static final int SEEK_OPTION_CLOSEST_SYNC = 0;
     public static final int SEEK_OPTION_CLOSEST = 1;
-    /** @deprecated */
     @Deprecated
-    public static int INFO_WHAT_PLAYBACK_PREPARING = 2;
-    /** @deprecated */
+    public static int INFO_WHAT_PLAYBACK_PREPARING;
     @Deprecated
-    public static int MEDIA_INFO_GET_VIDEO_HIGHTLIGHTS = 201;
-    private VirtualVideoView.VideoViewListener acknowledge;
-    private int mine = 0;
-    private List<M> From = new ArrayList();
-    private VirtualVideo The = null;
-    private String Tempest = "VirtualVideoView1";
+    public static int MEDIA_INFO_GET_VIDEO_HIGHTLIGHTS;
+    private VideoViewListener acknowledge;
+    private int mine;
+    private List<M> From;
+    private VirtualVideo The;
+    private String Tempest;
 
-    public VirtualVideoView(Context var1, AttributeSet var2) {
-        super(var1, var2);
-        this.This = new EnhancePlaybackView(var1, var2);
-        this.addView(this.This, new LayoutParams(-1, -1));
-        this.darkness = new PreviewFrameLayout(var1, (AttributeSet)null);
-        this.I = new FrameLayout(var1);
-        LayoutParams var3 = new LayoutParams(-1, -2);
-        var3.gravity = 17;
-        LayoutParams var4 = new LayoutParams(-1, -1);
-        this.darkness.addView(this.I, var4);
-        this.addView(this.darkness, var3);
+    public VirtualVideoView(final Context context, final AttributeSet set) {
+        super(context, set);
+        this.of = 0.0f;
+        this.mine = 0;
+        this.From = new ArrayList<M>();
+        this.The = null;
+        this.Tempest = "VirtualVideoView";
+        this.addView((View)(this.This = new EnhancePlaybackView(context, set)), (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -1));
+        this.darkness = new PreviewFrameLayout(context, null);
+        this.I = new FrameLayout(context);
+        final FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, -2);
+        layoutParams.gravity = 17;
+        this.darkness.addView((View)this.I, (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -1));
+        this.addView((View)this.darkness, (ViewGroup.LayoutParams)layoutParams);
     }
 
     public FrameLayout getWordLayout() {
         return this.I;
     }
 
-    private void This(float var1) {
-        int var2 = this.I.getChildCount();
-
-        for(int var3 = 0; var3 < var2; ++var3) {
-            View var4 = this.I.getChildAt(var3);
-            if (null != var4) {
-                Object var5 = var4.getTag();
-                if (null != var5) {
-                    CaptionObject var6 = (CaptionObject)var5;
-                    if (null != var6 && (var6.getTimelineStart() > var1 || var1 > var6.getTimelineEnd())) {
-                        var6.quitEditCaptionMode(false);
+    private void This(final float n) {
+        for (int childCount = this.I.getChildCount(), i = 0; i < childCount; ++i) {
+            final View child = this.I.getChildAt(i);
+            if (null != child) {
+                final Object tag = child.getTag();
+                if (null != tag) {
+                    final CaptionObject captionObject = (CaptionObject)tag;
+                    if (null != captionObject) {
+                        if (captionObject.getTimelineStart() > n || n > captionObject.getTimelineEnd()) {
+                            captionObject.quitEditCaptionMode(false);
+                        }
                     }
-                } else {
-                    this.I.removeView(var4);
+                }
+                else {
+                    this.I.removeView(child);
                 }
             }
         }
-
     }
 
-    public void setZOrderOnTop(boolean var1) {
-        this.This.setZOrderOnTop(var1);
+    public void setZOrderOnTop(final boolean zOrderOnTop) {
+        this.This.setZOrderOnTop(zOrderOnTop);
     }
 
-    public void setZOrderMediaOverlay(boolean var1) {
-        this.This.setZOrderMediaOverlay(var1);
+    public void setZOrderMediaOverlay(final boolean zOrderMediaOverlay) {
+        this.This.setZOrderMediaOverlay(zOrderMediaOverlay);
     }
 
-    public void setZOrder(boolean var1, boolean var2) {
-        this.setZOrderOnTop(var1);
-        this.setZOrderMediaOverlay(var2);
+    public void setZOrder(final boolean zOrderOnTop, final boolean zOrderMediaOverlay) {
+        this.setZOrderOnTop(zOrderOnTop);
+        this.setZOrderMediaOverlay(zOrderMediaOverlay);
     }
 
-    void This(int var1, float var2, boolean var3) {
+    void This(final int maximumWH, final float fixedAspectRatio, final boolean calcSquare) {
         if (this.mine <= 0) {
-            this.This.setMaximumWH(var1);
+            this.This.setMaximumWH(maximumWH);
         }
-
-        this.This.setFixedAspectRatio(var2);
-        this.This.setCalcSquare(var3);
+        this.This.setFixedAspectRatio(fixedAspectRatio);
+        this.This.setCalcSquare(calcSquare);
     }
 
     public void refresh() {
@@ -111,12 +109,11 @@ public final class VirtualVideoView extends FrameLayout {
         if (null == this.thing) {
             this.thing = new VirtualVideo();
         }
-
         return this.thing;
     }
 
-    void This(VirtualVideo var1) {
-        this.The = var1;
+    void This(final VirtualVideo the) {
+        this.The = the;
     }
 
     public void build() throws InvalidStateException {
@@ -128,163 +125,163 @@ public final class VirtualVideoView extends FrameLayout {
         return this.This;
     }
 
-    protected void This(M var1) {
-        this.From.add(var1);
+    protected void This(final M m) {
+        this.From.add(m);
     }
 
     protected void thing() {
-        synchronized(this.This) {
-            Iterator var2 = this.From.iterator();
-
-            while(var2.hasNext()) {
-                M var3 = (M)var2.next();
-                this.This.addDataSource(var3);
+        synchronized (this.This) {
+            final Iterator<M> iterator = this.From.iterator();
+            while (iterator.hasNext()) {
+                this.This.addDataSource(iterator.next());
             }
-
         }
     }
 
-    protected boolean This(M var1, M var2) {
-        return this.This.updatePreparedSource(var1, var2, true);
+    protected boolean This(final M m, final M i) {
+        return this.This.updatePreparedSource(m, i, true);
     }
 
-    protected boolean This(M var1, M var2, boolean var3) {
-        return this.This.updatePreparedSource(var1, var2, var3);
+    protected boolean This(final M m, final M i, final boolean b) {
+        return this.This.updatePreparedSource(m, i, b);
     }
 
-    protected void This(AudioObject var1, boolean var2) {
-        this.This.addAudioSource(var1, var2);
+    protected void This(final AudioObject audioObject, final boolean b) {
+        this.This.addAudioSource(audioObject, b);
     }
 
-    public void setAspectRatioFitMode(AspectRatioFitMode var1) {
-        //Log.i(this.Tempest, "AspectRatioFitMode :" + (null != var1 ? var1 : "null"));
-        if (var1 == AspectRatioFitMode.IGNORE_ASPECTRATIO) {
+    public void setAspectRatioFitMode(final AspectRatioFitMode aspectRatioFitMode) {
+        Log.i(this.Tempest, "AspectRatioFitMode :" + ((null != aspectRatioFitMode) ? aspectRatioFitMode : "null"));
+        if (aspectRatioFitMode == AspectRatioFitMode.IGNORE_ASPECTRATIO) {
             this.This.setLayoutMode(0);
-        } else if (var1 == AspectRatioFitMode.KEEP_ASPECTRATIO) {
+        }
+        else if (aspectRatioFitMode == AspectRatioFitMode.KEEP_ASPECTRATIO) {
             this.This.setLayoutMode(1);
-        } else if (var1 == AspectRatioFitMode.KEEP_ASPECTRATIO_EXPANDING) {
+        }
+        else if (aspectRatioFitMode == AspectRatioFitMode.KEEP_ASPECTRATIO_EXPANDING) {
             this.This.setLayoutMode(2);
         }
-
     }
 
-    public void setPreviewAspectRatio(float var1) {
-        this.setPreviewAspectRatio(0, var1);
+    public void setPreviewAspectRatio(final float n) {
+        this.setPreviewAspectRatio(0, n);
     }
 
-    public void setPreviewAspectRatio(int var1, float var2) {
-        this.mine = var1;
-        this.This.setFixedAspectRatio(var2);
+    public void setPreviewAspectRatio(final int n, final float n2) {
+        this.mine = n;
+        this.This.setFixedAspectRatio(n2);
         if (this.mine > 0) {
-            this.This.setMaximumWH(var1);
+            this.This.setMaximumWH(n);
         }
-
-        this.of = var2;
+        this.of = n2;
     }
 
     public int getPreviewMaxWH() {
-        return this.mine > 0 ? this.mine : CoreUtils.getMetrics().widthPixels;
+        if (this.mine > 0) {
+            return this.mine;
+        }
+        return CoreUtils.getMetrics().widthPixels;
     }
 
     public float getPreviewAspectRatio() {
         return this.of;
     }
 
-    public void setPreviewFrameRate(int var1) {
-        this.This.setPreviewFrameRate(Math.min(30, Math.max(0, var1)));
+    public void setPreviewFrameRate(final int b) {
+        this.This.setPreviewFrameRate(Math.min(30, Math.max(0, b)));
     }
 
-    boolean This(int var1, int var2, String var3) {
-        if (null != this.acknowledge) {
-            return var1 != -2 && var1 != -4 && var1 != -9 && var1 != -7 && var1 != -10 && var1 != -11 ? this.acknowledge.onPlayerError(-101, var1, var3) : this.acknowledge.onPlayerError(var1, var2, var3);
-        } else {
+    boolean This(final int n, final int n2, final String s) {
+        if (null == this.acknowledge) {
             return false;
         }
+        if (n == -2 || n == -4 || n == -9 || n == -7 || n == -10 || n == -11) {
+            return this.acknowledge.onPlayerError(n, n2, s);
+        }
+        return this.acknowledge.onPlayerError(-101, n, s);
     }
 
-    public void setOnPlaybackListener(VirtualVideoView.VideoViewListener var1) {
-        if (var1 == null) {
-            this.This.setOnPlaybackListener((doo)null);
-        } else {
-            this.acknowledge = var1;
-            this.This.setOnPlaybackListener(new doo() {
-                public void onPlayerPrepared(EnhancePlaybackView var1) {
+    public void setOnPlaybackListener(final VideoViewListener acknowledge) {
+        if (acknowledge == null) {
+            this.This.setOnPlaybackListener(null);
+        }
+        else {
+            this.acknowledge = acknowledge;
+            this.This.setOnPlaybackListener(new EnhancePlaybackView.doo() {
+                @Override
+                public void onPlayerPrepared(final EnhancePlaybackView enhancePlaybackView) {
                     if (null != VirtualVideoView.this.darkness) {
-                        VirtualVideoView.this.darkness.setAspectRatio((double)VirtualVideoView.this.This.getVideoWidth() / ((double)VirtualVideoView.this.This.getVideoHeight() + 0.0D));
+                        VirtualVideoView.this.darkness.setAspectRatio(VirtualVideoView.this.This.getVideoWidth() / (VirtualVideoView.this.This.getVideoHeight() + 0.0));
                     }
-
                     if (null != VirtualVideoView.this.acknowledge) {
                         VirtualVideoView.this.acknowledge.onPlayerPrepared();
                     }
-
                 }
 
-                public boolean onPlayerError(EnhancePlaybackView var1, int var2, int var3) {
-                    return VirtualVideoView.this.This(var2, var3, (String)null);
+                @Override
+                public boolean onPlayerError(final EnhancePlaybackView enhancePlaybackView, final int n, final int n2) {
+                    return VirtualVideoView.this.This(n, n2, null);
                 }
 
-                public void onPlayerCompletion(EnhancePlaybackView var1) {
+                @Override
+                public void onPlayerCompletion(final EnhancePlaybackView enhancePlaybackView) {
                     if (null != VirtualVideoView.this.The) {
                         VirtualVideoView.this.The.This();
                     }
-
                     if (null != VirtualVideoView.this.acknowledge) {
                         VirtualVideoView.this.acknowledge.onPlayerCompletion();
                     }
-
                 }
 
-                public void onGetCurrentPosition(EnhancePlaybackView var1, int var2) {
+                @Override
+                public void onGetCurrentPosition(final EnhancePlaybackView enhancePlaybackView, final int n) {
                     if (null != VirtualVideoView.this.acknowledge) {
-                        float var3 = (float)var2 / 1000.0F;
-                        VirtualVideoView.this.acknowledge.onGetCurrentPosition(var3);
-                        VirtualVideoView.this.This(var3);
+                        final float n2 = n / 1000.0f;
+                        VirtualVideoView.this.acknowledge.onGetCurrentPosition(n2);
+                        VirtualVideoView.this.This(n2);
                     }
-
                 }
             });
         }
-
     }
 
-    public void setOnInfoListener(final OnInfoListener var1) {
-        if (var1 == null) {
-            this.This.setOnInfoListener((forr)null);
-        } else {
-            this.This.setOnInfoListener(new forr() {
-                public boolean onInfo(EnhanceVideoEditor var1x, int var2, int var3, Object var4) {
-                    return var1.onInfo(var2, var3, var4);
+    public void setOnInfoListener(final VirtualVideo.OnInfoListener onInfoListener) {
+        if (onInfoListener == null) {
+            this.This.setOnInfoListener(null);
+        }
+        else {
+            this.This.setOnInfoListener(new EnhanceVideoEditor.forr() {
+                @Override
+                public boolean onInfo(final EnhanceVideoEditor enhanceVideoEditor, final int n, final int n2, final Object o) {
+                    return onInfoListener.onInfo(n, n2, o);
                 }
             });
         }
-
     }
 
-    public void setClearFirst(boolean var1) {
-        //Log.i(this.Tempest, "setClearFirst :" + var1);
-        this.This.setClearFirst(var1);
+    public void setClearFirst(final boolean b) {
+        Log.i(this.Tempest, "setClearFirst :" + b);
+        this.This.setClearFirst(b);
     }
 
-    public void setAutoRepeat(boolean var1) {
-        //Log.i(this.Tempest, "setAutoRepeat :" + var1);
-        this.This.setAutoRepeat(var1);
+    public void setAutoRepeat(final boolean b) {
+        Log.i(this.Tempest, "setAutoRepeat :" + b);
+        this.This.setAutoRepeat(b);
     }
 
-    /** @deprecated */
     @Deprecated
-    public void setFilterType(int var1) {
+    public void setFilterType(final int n) {
     }
 
-    public void setSWDecoderSize(int var1) {
-        this.This.setSWDecoderSize(var1);
+    public void setSWDecoderSize(final int swDecoderSize) {
+        this.This.setSWDecoderSize(swDecoderSize);
     }
 
-    public boolean setAudioNsLevel(int var1) {
+    public boolean setAudioNsLevel(final int n) {
         if (this.thing != null) {
-            this.thing.setAudioNsLevel(var1);
+            this.thing.setAudioNsLevel(n);
         }
-
-        return this.This.setAudioNsLevel(var1);
+        return this.This.setAudioNsLevel(n);
     }
 
     public int getAudioNsLevel() {
@@ -292,17 +289,17 @@ public final class VirtualVideoView extends FrameLayout {
     }
 
     public void start() {
-        //Log.i(this.Tempest, "start ");
+        Log.i(this.Tempest, "start ");
         this.This.start();
     }
 
     public void pause() {
-        //Log.i(this.Tempest, "pause");
+        Log.i(this.Tempest, "pause");
         this.This.pause();
     }
 
     public void stop() {
-        //Log.i(this.Tempest, "stop");
+        Log.i(this.Tempest, "stop");
         this.This.stop();
     }
 
@@ -315,28 +312,27 @@ public final class VirtualVideoView extends FrameLayout {
     }
 
     public float getDuration() {
-        return (float)this.This.getDuration() / 1000.0F;
+        return this.This.getDuration() / 1000.0f;
     }
 
     public float getCurrentPosition() {
-        return (float)this.This.getCurrentPosition() / 1000.0F;
+        return this.This.getCurrentPosition() / 1000.0f;
     }
 
-    public void seekTo(float var1) {
-        this.seekTo(var1, 0);
+    public void seekTo(final float n) {
+        this.seekTo(n, 0);
     }
 
-    public void seekTo(float var1, int var2) {
-        //Log.d(this.Tempest, String.format(Locale.getDefault(), "seekTo:%.4f", var1));
-        this.This(var1);
-        if (var1 >= 0.0F) {
-            var2 = Math.max(0, Math.min(1, var2));
-            this.This.seekTo((int)(var1 * 1000.0F), var2);
+    public void seekTo(final float f, int max) {
+        Log.d(this.Tempest, String.format(Locale.getDefault(), "seekTo:%.4f", f));
+        this.This(f);
+        if (f >= 0.0f) {
+            max = Math.max(0, Math.min(1, max));
+            this.This.seekTo((int)(f * 1000.0f), max);
             if (null != this.The) {
                 this.The.This();
             }
         }
-
     }
 
     public boolean isPlaying() {
@@ -344,11 +340,10 @@ public final class VirtualVideoView extends FrameLayout {
     }
 
     public void cleanUp() {
-        //Log.i(this.Tempest, "cleanUp ");
+        Log.i(this.Tempest, "cleanUp ");
         if (null != this.thing) {
             this.getVirtualVideo().release();
         }
-
         this.From.clear();
         this.This.cleanUp();
         this.acknowledge = null;
@@ -362,33 +357,35 @@ public final class VirtualVideoView extends FrameLayout {
         if (this.getVirtualVideo() != null) {
             this.getVirtualVideo().reset();
         }
-
     }
 
-    public void setBackgroundColor(int var1) {
-        this.This.setBackgroundColor(var1);
+    public void setBackgroundColor(final int backgroundColor) {
+        this.This.setBackgroundColor(backgroundColor);
     }
 
-    public int registerCustomFilter(VisualCustomFilter var1) {
-        return this.This.registerCustomFilter(var1.getFilterInternl());
+    public int registerCustomFilter(final VisualCustomFilter visualCustomFilter) {
+        return this.This.registerCustomFilter(visualCustomFilter.getFilterInternl());
     }
 
-    public abstract static class VideoViewListener {
-        public VideoViewListener() {
-        }
+    static {
+        VirtualVideoView.INFO_WHAT_PLAYBACK_PREPARING = 2;
+        VirtualVideoView.MEDIA_INFO_GET_VIDEO_HIGHTLIGHTS = 201;
+    }
 
+    public abstract static class VideoViewListener
+    {
         public abstract void onPlayerPrepared();
 
-        public boolean onPlayerError(int var1, int var2) {
+        public boolean onPlayerError(final int n, final int n2) {
             return false;
         }
 
-        public boolean onPlayerError(int var1, int var2, String var3) {
-            return this.onPlayerError(var1, var2);
+        public boolean onPlayerError(final int n, final int n2, final String s) {
+            return this.onPlayerError(n, n2);
         }
 
         public abstract void onPlayerCompletion();
 
-        public abstract void onGetCurrentPosition(float var1);
+        public abstract void onGetCurrentPosition(final float p0);
     }
 }

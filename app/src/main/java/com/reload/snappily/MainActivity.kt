@@ -7,6 +7,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.os.Handler
 import android.transition.ChangeBounds
 import android.transition.TransitionManager
@@ -54,6 +55,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         @SuppressLint("StaticFieldLeak")
+        @JvmStatic
         lateinit var ourContext: MainActivity
 
         @SuppressLint("StaticFieldLeak")
@@ -102,9 +104,9 @@ class MainActivity : AppCompatActivity() {
         }.start()*/
 
         ourContext = this@MainActivity
-        Handler().postDelayed({ onCustomCreate() }, 700)
+//        Handler().postDelayed({ onCustomCreate() }, 700)
 //        Thread.sleep(1000)
-//        onCustomCreate()
+        onCustomCreate()
     }
 
     private fun onCustomCreate() {
