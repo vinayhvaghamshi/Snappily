@@ -7,6 +7,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.transition.ChangeBounds
 import android.transition.TransitionManager
 import android.util.Log
@@ -87,7 +88,27 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        startActivity(Intent(this@MainActivity, SplashScreenActivity::class.java))
+        /*object : CountDownTimer(30000, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                if (millisUntilFinished / 1000 % 5 == 0L) {
+                    Toast.makeText(this@MainActivity, "seconds remaining: " + millisUntilFinished / 1000, Toast.LENGTH_SHORT).show()
+                    Log.d(hashTag, "seconds remaining: " + millisUntilFinished / 1000)
+                }
+            }
+            override fun onFinish() {
+                Toast.makeText(this@MainActivity, "Done!", Toast.LENGTH_SHORT).show()
+                Log.d(hashTag, "done!")
+            }
+        }.start()*/
+
+        ourContext = this@MainActivity
+        Handler().postDelayed({ onCustomCreate() }, 700)
+//        Thread.sleep(1000)
+//        onCustomCreate()
+    }
+
+    private fun onCustomCreate() {
+        //        startActivity(Intent(this@MainActivity, SplashScreenActivity::class.java))
 
 //        val intent1 = Intent(this@MainActivity, GalleryWishesFullScreenOnlyVideoActivity::class.java)
 //        startActivity(intent1)
@@ -108,9 +129,10 @@ class MainActivity : AppCompatActivity() {
         fragmentTransaction.commit()*/
 
         setContentView(R.layout.activity_main)
-        viewPager = findViewById<FullScreenViewPager>(R.id.view_pager)
 
-        ourContext = this@MainActivity
+        setReadyForCamera()
+
+        viewPager = findViewById<FullScreenViewPager>(R.id.view_pager)
 
         var mDatabaseHelper = DatabaseHelper.getInstance(this)
 
@@ -192,8 +214,6 @@ class MainActivity : AppCompatActivity() {
 //        SDKUtils.onPlayVideo(this@MainActivity, "/storage/emulated/0/Snappily/Media/My Creation/VIDEO_20190725_042756.mp4")
 
         firebaseAuth = FirebaseAuth.getInstance()
-
-        setReadyForCamera()
     }
 
     private fun setReadyForCamera() {
@@ -345,8 +365,8 @@ class MainActivity : AppCompatActivity() {
     private fun updateConstraints(id: Int) {
         val uImgNavigationChgCamera = findViewById<ImageView>(R.id.uImgNavigationChgCamera)
 
-         uRootNavigationDarkNess = findViewById<RelativeLayout>(R.id.rootNavigationDarkNess)
-         uRootLayout = findViewById<ConstraintLayout>(R.id.rootNavigation)
+        uRootNavigationDarkNess = findViewById<RelativeLayout>(R.id.rootNavigationDarkNess)
+        uRootLayout = findViewById<ConstraintLayout>(R.id.rootNavigation)
         val newConstraintSet = ConstraintSet()
         newConstraintSet.clone(this, id)
         newConstraintSet.applyTo(uRootLayout)
@@ -354,10 +374,10 @@ class MainActivity : AppCompatActivity() {
         transition.interpolator = OvershootInterpolator()
         TransitionManager.beginDelayedTransition(uRootLayout, transition)
 
-        if(R.layout.layout_custom_navigation_home==id){
-            uImgNavigationChgCamera.visibility=ImageView.GONE
-        }else{
-            uImgNavigationChgCamera.visibility=ImageView.VISIBLE
+        if (R.layout.layout_custom_navigation_home == id) {
+            uImgNavigationChgCamera.visibility = ImageView.GONE
+        } else {
+            uImgNavigationChgCamera.visibility = ImageView.VISIBLE
         }
     }
 
@@ -419,6 +439,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        ourContext = this@MainActivity
+
         registerReceiver()
 
         if (Build.VERSION.SDK_INT == 19) {
@@ -438,6 +460,16 @@ class MainActivity : AppCompatActivity() {
         subscribeToTopic()
 
 //        InterstitialAds.getInstance(this@MainActivity)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        ourContext = this@MainActivity
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        ourContext = this@MainActivity
     }
 
     private fun registerReceiver() {
@@ -643,12 +675,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun ActivateAllBottomNavigationItems() {
-        uRootLayout.visibility=ConstraintLayout.VISIBLE
-        uRootNavigationDarkNess.visibility=RelativeLayout.VISIBLE
+        uRootLayout.visibility = ConstraintLayout.VISIBLE
+        uRootNavigationDarkNess.visibility = RelativeLayout.VISIBLE
     }
 
     fun DeactivateAllBottomNavigationItems() {
-        uRootLayout.visibility=ConstraintLayout.GONE
-        uRootNavigationDarkNess.visibility=RelativeLayout.GONE
+        uRootLayout.visibility = ConstraintLayout.GONE
+        uRootNavigationDarkNess.visibility = RelativeLayout.GONE
     }
 }

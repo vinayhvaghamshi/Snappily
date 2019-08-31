@@ -15,7 +15,7 @@
             android:name="com.rd.veuisdk.SelectMediaActivity"
             android:configChanges="keyboardHidden"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.rd.fullscreen" />
+            android:theme="@style/Theme.rd.SelectMediaActivity" />
         <activity
             android:name="com.rd.veuisdk.VideoPreviewActivity"
             android:configChanges="keyboardHidden"

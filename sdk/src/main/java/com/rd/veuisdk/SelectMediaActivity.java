@@ -120,7 +120,7 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
 
     private void mine() {
         SelectMediaActivity.this.there = new charr(SelectMediaActivity.this);
-        LinearLayoutManager var1 = new LinearLayoutManager(SelectMediaActivity.this, 0, false);
+        @SuppressLint("WrongConstant") LinearLayoutManager var1 = new LinearLayoutManager(SelectMediaActivity.this, 0, false);
         SelectMediaActivity.this.yet.setLayoutManager(var1);
         SelectMediaActivity.this.is = SelectMediaActivity.this.findViewById(id.tv_media_hint);
         SelectMediaActivity.this.there.This(new com.rd.veuisdk.dooo.charr.doo() {
@@ -489,7 +489,7 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
         SelectMediaActivity.this.This(0, 0);
         SelectMediaActivity.this.findViewById(id.btnBack).setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
-                SelectMediaActivity.this.onBackPressed();
+                onBackPressed();
             }
         });
         SelectMediaActivity.this.findViewById(id.btnCamera).setOnClickListener(new OnClickListener() {
@@ -550,6 +550,12 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
             SelectMediaActivity.this.From.This(true);
         }
 
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        overridePendingTransition(R.anim.activity_stay, R.anim.activity_slide_to_bottom);
     }
 
     @SuppressLint("WrongConstant")

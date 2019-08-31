@@ -284,8 +284,11 @@ public final class SdkEntry {
                     }
 
                     intent.putExtra("edit_tow_way", true);
-                    ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(((Activity) var0), v, var0.getString(R.string.transition_test));
-                    ((Activity) var0).startActivityForResult(intent, var1, options.toBundle());
+
+                    ((Activity) var0).startActivityForResult(intent, var1);
+                    ((Activity) var0).overridePendingTransition(R.anim.activity_slide_from_bottom, R.anim.activity_stay);
+//                    ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(((Activity) var0), v, var0.getString(R.string.transition_test));
+//                    ((Activity) var0).startActivityForResult(intent, var1, options.toBundle());
                 }
             } else {
                 //Log.e("SdkEntry", "Low API level, need 16+.");
