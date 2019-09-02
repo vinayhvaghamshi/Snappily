@@ -90,6 +90,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+
         /*object : CountDownTimer(30000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 if (millisUntilFinished / 1000 % 5 == 0L) {

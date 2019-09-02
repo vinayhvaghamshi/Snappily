@@ -84,7 +84,7 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".GalleryWishesFullScreenOnlyVideoActivity"
-            android:theme="@style/AppTheme.Translucent" />
+            android:theme="@style/Theme.snappily.gallery.full.screen" />
         <activity
             android:name=".FullScreenActivityForStoryAllTypeOfView"
             android:theme="@style/AppTheme.Translucent" />

@@ -162,7 +162,7 @@ public class MainCameraFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         this.inflaterView = view;
 
-        onCreateCameraView();
+//        onCreateCameraView();
     }
 
     private final int BUTTON_STATE_START = 0;

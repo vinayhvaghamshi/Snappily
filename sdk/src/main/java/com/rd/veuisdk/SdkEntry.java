@@ -270,13 +270,15 @@ public final class SdkEntry {
         if (This(var0)) {
             if (CoreUtils.hasJellyBean()) {
                 if (Build.VERSION.SDK_INT < 21) {
-                    Intent var2 = new Intent(var0, SelectMediaActivity.class);
+                    Intent intent = new Intent(var0, SelectMediaActivity.class);
                     if (getSdkService().of().openEditbyPicture) {
-                        var2.putExtra("edit.addmenu.addimage", true);
+                        intent.putExtra("edit.addmenu.addimage", true);
                     }
 
-                    var2.putExtra("edit_tow_way", true);
-                    ((Activity) var0).startActivityForResult(var2, var1);
+                    intent.putExtra("edit_tow_way", true);
+
+                    ((Activity) var0).startActivityForResult(intent, var1);
+                    ((Activity) var0).overridePendingTransition(R.anim.activity_slide_from_bottom, R.anim.activity_stay);
                 } else {
                     Intent intent = new Intent(var0, SelectMediaActivity.class);
                     if (getSdkService().of().openEditbyPicture) {

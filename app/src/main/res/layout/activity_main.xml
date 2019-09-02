@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:openDrawer="start">
+    android:visibility="gone"
+    tools:context=".MainActivity">
 
     <com.reload.snappily.libs.FullScreenFrameLayout
         android:layout_width="match_parent"
@@ -82,7 +83,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.20"  />
+                app:layout_constraintGuide_percent="0.20" />
 
             <ImageView
                 android:id="@+id/uImgNavigationChgHome"
