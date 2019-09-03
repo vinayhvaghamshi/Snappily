@@ -117,7 +117,7 @@
 
             <ImageView
                 android:id="@+id/uImgNavigationChgCamera"
-                android:layout_width="@dimen/selected_navigation_item_derived"
+                android:layout_width="40dp"
                 android:layout_height="@dimen/selected_navigation_item_derived"
                 android:alpha="1"
                 android:background="@drawable/img_camera_active"

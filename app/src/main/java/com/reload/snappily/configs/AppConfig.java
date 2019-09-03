@@ -198,6 +198,9 @@ public class AppConfig {
 
     public static final int request_Permission_read_external_storage = 111;
     public static final int request_Permission_write_external_storage = 112;
+    public static final int request_Permission_camera_camera_and_all = 113;
+    public static final int request_Permission_camera_camera = 114;
+    public static final int request_Permission_camera_audio = 115;
 
     public static final ArrayList<AppMessageSuggestion> appMessageSuggestions = new java.util.ArrayList<AppMessageSuggestion>();
 

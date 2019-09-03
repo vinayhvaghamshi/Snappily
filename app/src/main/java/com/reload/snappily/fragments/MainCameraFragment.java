@@ -1,5 +1,6 @@
 package com.reload.snappily.fragments;
 
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,7 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.rd.veuisdk.MoreMusicActivity;
-import com.rd.veuisdk.R;
+//import com.rd.veuisdk.R;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -49,6 +50,7 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.RelativeLayout.LayoutParams;
+import android.widget.Toast;
 
 import com.rd.gallery.ImageManager;
 import com.rd.lib.ui.PreviewFrameLayout;
@@ -92,7 +94,10 @@ import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.switchh;
 import com.rd.veuisdk.utils.thisss;
 import com.reload.snappily.MainActivity;
+import com.reload.snappily.R;
 import com.reload.snappily.camera_music.MainCameraSelectMusicFragment;
+import com.reload.snappily.configs.AppConfig;
+import com.reload.snappily.services.Permissions;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
 import com.snappily.TempAppConfig;
@@ -105,6 +110,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 
 import static com.rd.veuisdk.SdkEntry.editMedia;
 
@@ -117,6 +123,8 @@ public class MainCameraFragment extends Fragment {
     @SuppressLint("StaticFieldLeak")
     private static MainCameraFragment ourInstance;
     private View inflaterView;
+    private ConstraintLayout uConstraintLayoutForAllCameraPermission;
+    private FrameLayout uFrameLayoutForCamera;
 
     public MainCameraFragment() {
         // Required empty public constructor
@@ -157,12 +165,31 @@ public class MainCameraFragment extends Fragment {
         return inflater.inflate(R.layout.fragment_main_camera, container, false);
     }
 
+    @SuppressLint("CutPasteId")
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         this.inflaterView = view;
 
-//        onCreateCameraView();
+        uConstraintLayoutForAllCameraPermission = (ConstraintLayout) view.findViewById(R.id.uConstraintLayoutForAllCameraPermission);
+        uFrameLayoutForCamera = (FrameLayout) view.findViewById(R.id.uFrameLayoutForCamera);
+        TextView uTxtTurnOnCamera = (TextView) view.findViewById(R.id.uTxtTurnOnCamera);
+        uTxtTurnOnCamera.setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View v) {
+                new Permissions().RequestCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this);
+            }
+        });
+
+        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+            onCreateCameraView();
+
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+        } else {
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+        }
     }
 
     private final int BUTTON_STATE_START = 0;
@@ -183,7 +210,8 @@ public class MainCameraFragment extends Fragment {
     private ImageView mBtnFlashModeCtrl;
     private RelativeLayout mRlFilterList;
     private RelativeLayout mTimerTv;
-    public static ImageView mBtnBottomLeftDelete;
+    private ImageView mBtnBottomLeftDelete;
+    @SuppressLint("StaticFieldLeak")
     public static ImageView mBtnBottomLeft;
     private TextView mTxtBottomLeft;
     private static ImageView mBtnRecord;
@@ -717,134 +745,191 @@ public class MainCameraFragment extends Fragment {
                     }
                     this.onInitializeScreenRecorder();
                 }
+            case AppConfig.request_Permission_camera_camera_and_all:
+                if (var3.length > 0 && var3[0] == PackageManager.PERMISSION_GRANTED) {
+                    assert getFragmentManager() != null;
+                    getFragmentManager().beginTransaction().detach(this).attach(this).commit();
+                    MainActivity.ourContext.updateConstraintsFromFragment();
+                } else {
+//                    Toast.makeText(LoginActivity.this, "The app was not allowed to get your phone state. Hence, it cannot function properly. Please consider granting it this permission", Toast.LENGTH_LONG).show();
+                }
             default:
         }
     }
 
+    @Override
     public void onStart() {
         super.onStart();
-        if (!ImageManager.hasStorage()) {
-            Dialog var1 = returnn.This(getActivity(), string.app_name, string.record_no_external_storage, 17039360, new android.content.DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface var1, int var2) {
-                    //RecorderActivity_1.//this.finish();
-                }
-            }, -1, null);
-            var1.setCancelable(false);
-            var1.setCanceledOnTouchOutside(false);
-        }
+        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
+            if (!ImageManager.hasStorage()) {
+                Dialog var1 = returnn.This(getActivity(), string.app_name, string.record_no_external_storage, 17039360, new android.content.DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface var1, int var2) {
+                        //RecorderActivity_1.//this.finish();
+                    }
+                }, -1, null);
+                var1.setCancelable(false);
+                var1.setCanceledOnTouchOutside(false);
+            }
+
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+        } else {
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+        }
     }
 
     @SuppressLint("WrongConstant")
+    @Override
     public void onResume() {
-        if (null != faceUnityHandler) {
-            faceUnityHandler.This(false);
-        }
+        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-        try {
-            this.mLayoutBlackScreen.setVisibility(4);
-            this.mBtnSwitchCamera.setVisibility(0);
-            this.mBtnSwitchCamera.postDelayed(new Runnable() {
-                public void run() {
-                    checkFlashMode();
+            if (null != faceUnityHandler) {
+                faceUnityHandler.This(false);
+            }
+
+            try {
+                this.mLayoutBlackScreen.setVisibility(4);
+                this.mBtnSwitchCamera.setVisibility(0);
+                this.mBtnSwitchCamera.postDelayed(new Runnable() {
+                    public void run() {
+                        checkFlashMode();
+                    }
+                }, 300L);
+                if (!this.enableLockScreen) {
+                    this.mOrientationListener.enable();
                 }
-            }, 300L);
-            if (!this.enableLockScreen) {
-                this.mOrientationListener.enable();
+
+                if (com.rd.veuisdk.utils.intt.be()) {
+                    com.rd.veuisdk.utils.intt.thing(true);
+                }
+            } catch (Exception var2) {
+                Log.d("Hidden", var2.getMessage() + " and " + var2.toString());
             }
 
-            if (com.rd.veuisdk.utils.intt.be()) {
-                com.rd.veuisdk.utils.intt.thing(true);
-            }
-        } catch (Exception var2) {
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+        } else {
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
         }
 
         super.onResume();
     }
 
+
+    @Override
     public void onPause() {
-        this.mOrientationListener.disable();
-        synchronized (this) {
-            if (this.mIsRecording) {
-                this.stopLiveOrRecordStream(false);
-            }
-        }
-
         super.onPause();
-        if (null != faceUnityHandler) {
-            faceUnityHandler.I();
-        }
+        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-        if (null != this.mHandler && null != this.m_runnableWaiting) {
-            this.mHandler.removeCallbacks(this.m_runnableWaiting);
-        }
+            this.mOrientationListener.disable();
+            synchronized (this) {
+                if (this.mIsRecording) {
+                    this.stopLiveOrRecordStream(false);
+                }
+            }
+            if (null != faceUnityHandler) {
+                faceUnityHandler.I();
+            }
 
-        this.mBtnConfig.setEnabled(true);
-    }
-
-    public void onStop() {
-        super.onStop();
-        if (null != this.mHandler) {
-            this.mHandler.removeCallbacks(this.mRunnableEffect);
-            if (null != this.m_runnableWaiting) {
+            if (null != this.mHandler && null != this.m_runnableWaiting) {
                 this.mHandler.removeCallbacks(this.m_runnableWaiting);
             }
 
-            if (null != this.runnable) {
-                this.handler.removeCallbacks(this.runnable);
-            }
-        }
+            this.mBtnConfig.setEnabled(true);
 
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+        } else {
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+        }
     }
 
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+
+            if (null != this.mHandler) {
+                this.mHandler.removeCallbacks(this.mRunnableEffect);
+                if (null != this.m_runnableWaiting) {
+                    this.mHandler.removeCallbacks(this.m_runnableWaiting);
+                }
+
+                if (null != this.runnable) {
+                    this.handler.removeCallbacks(this.runnable);
+                }
+            }
+
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+        } else {
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+        }
+    }
+
+    @Override
     public void onDestroy() {
-        if (null != this.mHandler && null != this.m_runnableWaiting) {
-            this.mHandler.removeCallbacks(this.m_runnableWaiting);
-        }
+        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-        if (null != this.mAudioPlayer) {
-            this.mAudioPlayer.stop();
-            this.mAudioPlayer.release();
-        }
+            if (null != this.mHandler && null != this.m_runnableWaiting) {
+                this.mHandler.removeCallbacks(this.m_runnableWaiting);
+            }
 
-        if (null != this.mGlTouchView) {
-            this.mGlTouchView.This((com.rd.veuisdk.ui.GlTouchView.doo) null);
-            this.mGlTouchView.This((ICameraZoomHandler) null);
-            this.mGlTouchView = null;
-        }
+            if (null != this.mAudioPlayer) {
+                this.mAudioPlayer.stop();
+                this.mAudioPlayer.release();
+            }
 
-        this.m_hlrCameraZoom = null;
-        this.glListener = null;
-        this.mOrientationListener = null;
-        if (null != mCameraEffectHandler) {
-            mCameraEffectHandler.This();
-            mCameraEffectHandler = null;
-        }
+            if (null != this.mGlTouchView) {
+                this.mGlTouchView.This((com.rd.veuisdk.ui.GlTouchView.doo) null);
+                this.mGlTouchView.This((ICameraZoomHandler) null);
+                this.mGlTouchView = null;
+            }
 
-        if (null != faceUnityHandler) {
-            faceUnityHandler.From();
-            faceUnityHandler.acknowledge();
-            faceUnityHandler = null;
-        }
+            this.m_hlrCameraZoom = null;
+            this.glListener = null;
+            this.mOrientationListener = null;
+            if (null != mCameraEffectHandler) {
+                mCameraEffectHandler.This();
+                mCameraEffectHandler = null;
+            }
 
-        this.osd = null;
-        this.iListener = null;
-        if (null != this.mIvOpenCamAnimTop) {
-            this.mIvOpenCamAnimTop.setImageResource(0);
-            this.mIvOpenCamAnimTop = null;
-        }
+            if (null != faceUnityHandler) {
+                faceUnityHandler.From();
+                faceUnityHandler.acknowledge();
+                faceUnityHandler = null;
+            }
 
-        if (null != this.mIvOpenCamAnimBottom) {
-            this.mIvOpenCamAnimBottom.setImageResource(0);
-            this.mIvOpenCamAnimBottom = null;
-        }
+            this.osd = null;
+            this.iListener = null;
+            if (null != this.mIvOpenCamAnimTop) {
+                this.mIvOpenCamAnimTop.setImageResource(0);
+                this.mIvOpenCamAnimTop = null;
+            }
 
-        super.onDestroy();
-        System.gc();
-        System.runFinalization();
-        this.photolp = null;
-        this.reclp = null;
-        this.mvlp = null;
+            if (null != this.mIvOpenCamAnimBottom) {
+                this.mIvOpenCamAnimBottom.setImageResource(0);
+                this.mIvOpenCamAnimBottom = null;
+            }
+
+            super.onDestroy();
+            System.gc();
+            System.runFinalization();
+            this.photolp = null;
+            this.reclp = null;
+            this.mvlp = null;
+
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+        } else {
+            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+        }
     }
 
     public void onBackPressed() {
@@ -2418,7 +2503,7 @@ public class MainCameraFragment extends Fragment {
                 this.mBtnAddMusic.setVisibility(8);
                 this.mTvMusicNameScreen.setText(this.mAudioMusic.thing());
             }
-        }else {
+        } else {
             super.onActivityResult(requestCode, resultCode, data);
         }
     }

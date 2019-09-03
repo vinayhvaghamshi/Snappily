@@ -370,6 +370,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    public fun updateConstraintsFromFragment() {
+        if(!Permissions().checkCameraAllPermissionForMainActivity(this@MainActivity)){
+            uImgNavigationChgCamera.visibility = ImageView.VISIBLE
+        }else{
+            uImgNavigationChgCamera.visibility = ImageView.GONE
+        }
+    }
+
     private fun updateConstraints(id: Int) {
         val uImgNavigationChgCamera = findViewById<ImageView>(R.id.uImgNavigationChgCamera)
 
@@ -383,7 +391,7 @@ class MainActivity : AppCompatActivity() {
         TransitionManager.beginDelayedTransition(uRootLayout, transition)
 
         if (R.layout.layout_custom_navigation_home == id) {
-            uImgNavigationChgCamera.visibility = ImageView.GONE
+            updateConstraintsFromFragment()
         } else {
             uImgNavigationChgCamera.visibility = ImageView.VISIBLE
         }

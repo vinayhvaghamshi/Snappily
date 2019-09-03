@@ -199,7 +199,8 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                 fragmentTransaction.addToBackStack(null)
                 fragmentTransaction.commit()*/
 
-                StartVideoEditor().startCameraAndMediaAndEdit(MainActivity.ourContext, v)
+//                StartVideoEditor().startCameraAndMediaAndEdit(MainActivity.ourContext, v)
+                com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(v, activity)
 //                StartVideoEditor().startSelectMediaAndEdit(MainActivity.ourContext,v)
 
 //                InterstitialAdsFacebook.getInstance(MainActivity.ourContext)

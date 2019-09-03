@@ -1,52 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-
-    <!--摄像头的父容器-->
-    <com.rd.lib.ui.PreviewFrameLayout_1
-        android:id="@+id/cameraPreviewLayout"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:adjustViewBounds="true">
-
-        <RelativeLayout
-            android:id="@+id/cameraParentLayout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-    </com.rd.lib.ui.PreviewFrameLayout_1>
-
-    <!--<RelativeLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/uConstraintLayoutForAllCameraPermission"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:background="#2A2A2C"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.reload.snappily.libs.AdvTextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Use Snappily Camera"
+            android:textColor="#ABABAB"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toTopOf="@+id/textView14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:ignore="HardcodedText" />
+
+        <com.reload.snappily.libs.AdvTextView
+            android:id="@+id/textView14"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-condensed-medium"
+            android:text="Take videos with the Snappily app"
+            android:textColor="#8B8B8B"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toTopOf="@+id/uTxtTurnOnCamera"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView4"
+            tools:ignore="HardcodedText" />
+
+        <com.reload.snappily.libs.AdvTextView
+            android:id="@+id/uTxtTurnOnCamera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Turn On"
+            android:textColor="#0008FF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView14"
+            tools:ignore="HardcodedText" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <FrameLayout
+        android:id="@+id/uFrameLayoutForCamera"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.rd.lib.ui.PreviewFrameLayout_1
+            android:id="@+id/cameraPreviewLayout"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:adjustViewBounds="true">
+
+            <RelativeLayout
+                android:id="@+id/cameraParentLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.rd.lib.ui.PreviewFrameLayout_1>
+
+        <!--<RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.rd.lib.ui.PreviewFrameLayout
+                android:id="@+id/cameraPreviewLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true">
+
+            </com.rd.lib.ui.PreviewFrameLayout>
+        </RelativeLayout>-->
 
         <com.rd.lib.ui.PreviewFrameLayout
-            android:id="@+id/cameraPreviewLayout"
+            android:id="@+id/focus_frame_layout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true">
+            android:layout_height="match_parent">
 
+            <com.rd.veuisdk.ui.GlTouchView
+                android:id="@+id/glTouch"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
         </com.rd.lib.ui.PreviewFrameLayout>
-    </RelativeLayout>-->
 
-    <!-- 左右切换滤镜-->
-    <com.rd.lib.ui.PreviewFrameLayout
-        android:id="@+id/focus_frame_layout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        <include layout="@layout/camera_preview_screen_layout_2" />
 
-        <com.rd.veuisdk.ui.GlTouchView
-            android:id="@+id/glTouch"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-    </com.rd.lib.ui.PreviewFrameLayout>
+        <!--<include layout="@layout/camera_filter_more_layout" />-->
 
-    <include layout="@layout/camera_preview_screen_layout_2" />
+        <include layout="@layout/record_top_frame_layout" />
 
-    <!--<include layout="@layout/camera_filter_more_layout" />-->
-
-    <include layout="@layout/record_top_frame_layout" />
-
-</FrameLayout>
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
