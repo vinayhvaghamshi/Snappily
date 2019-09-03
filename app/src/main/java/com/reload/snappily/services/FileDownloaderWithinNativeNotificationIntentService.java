@@ -263,8 +263,8 @@ public class FileDownloaderWithinNativeNotificationIntentService extends IntentS
             notificationManager.cancel(0);
             notificationBuilder
                     .setSound(sound)
-                    .setSmallIcon(R.drawable.ic_launcher)
-                    .setLargeIcon(BitmapFactory.decodeResource(this.getResources(), R.drawable.ic_launcher))
+                    .setSmallIcon(R.mipmap.ic_notification)
+                    .setLargeIcon(BitmapFactory.decodeResource(this.getResources(), R.mipmap.ic_notification))
                     .setContentTitle(name_title + "")
                     .setDefaults(Notification.DEFAULT_ALL)
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -279,8 +279,8 @@ public class FileDownloaderWithinNativeNotificationIntentService extends IntentS
             notificationManager.cancel(0);
             notificationBuilder
                     .setSound(sound)
-                    .setSmallIcon(R.drawable.ic_launcher)
-                    .setLargeIcon(BitmapFactory.decodeResource(this.getResources(), R.drawable.ic_launcher))
+                    .setSmallIcon(R.mipmap.ic_notification)
+                    .setLargeIcon(BitmapFactory.decodeResource(this.getResources(), R.mipmap.ic_notification))
                     .setContentTitle(name_title + "")
                     .setDefaults(Notification.DEFAULT_ALL)
                     .setPriority(NotificationCompat.PRIORITY_HIGH)

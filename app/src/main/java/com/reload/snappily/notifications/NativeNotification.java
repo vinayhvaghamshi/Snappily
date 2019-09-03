@@ -87,7 +87,7 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon(R.drawable.ic_facebook)
+                .setSmallIcon( R.mipmap.ic_notification)
                 .setLargeIcon(bitmap)
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)
@@ -128,8 +128,8 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon(R.drawable.ic_facebook)
-                .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.drawable.ic_launcher))
+                .setSmallIcon(R.mipmap.ic_notification)
+                .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.mipmap.ic_notification))
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -170,8 +170,8 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon(R.drawable.ic_facebook)
-                .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.drawable.ic_launcher))
+                .setSmallIcon( R.mipmap.ic_notification)
+                .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.mipmap.ic_notification))
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -211,7 +211,7 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon(R.drawable.ic_facebook)
+                .setSmallIcon( R.mipmap.ic_notification)
                 .setLargeIcon(bitmap)
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)
@@ -254,7 +254,7 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon(R.drawable.ic_facebook)
+                .setSmallIcon( R.mipmap.ic_notification)
                 .setLargeIcon(bitmap)
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)

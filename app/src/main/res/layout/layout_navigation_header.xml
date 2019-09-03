@@ -36,7 +36,7 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginBottom="8dp"
                 android:scaleType="fitXY"
-                android:src="@drawable/ic_launcher"
+                android:src="@mipmap/ic_launcher"
                 app:layout_constraintBottom_toTopOf="@+id/constraintLayout23"
                 app:layout_constraintStart_toStartOf="parent"
                 tools:ignore="ContentDescription" />

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--Icon-->
+    <!--https://www.iconfinder.com/icons/3648921/cartoon_character_cute_ghost_halloween_monster_spooky_icon-->
     <color name="colorPrimary">#C20407</color>
     <color name="colorPrimaryDark">#c20407</color>
     <color name="colorAccent">#43074b</color>
