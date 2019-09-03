@@ -4245,4 +4245,52 @@ public class AllTypeOfViews {
             });
         }
     }
+
+    public static class textWithSingleTemplateAdsNativeFacebookPostBoardHolder extends RecyclerView.ViewHolder {
+        private final LinearLayout mNativeAdContainer;
+        private final ProgressBar progressBar;
+        private NativeAd mNativeAd;
+
+        public textWithSingleTemplateAdsNativeFacebookPostBoardHolder(View inflate) {
+            super(inflate);
+            mNativeAdContainer = (LinearLayout) inflate.findViewById(R.id.templateContainer);
+            progressBar = (ProgressBar) inflate.findViewById(R.id.progressBar);
+        }
+
+        public void onBindView(MainPostBoardAdapter mainPostBoardAdapter, ArrayList<BestWishesPost.Result> bestWishesPostResults, BestWishesPost.Result appPost, int position) {
+            mNativeAd = new NativeAd(MainActivity.ourContext, MainActivity.ourContext.getResources().getString(R.string.ads_for_best_wishes_facebook_native_ads_native_1_3));
+            mNativeAd.setAdListener(new NativeAdListener() {
+                @Override
+                public void onMediaDownloaded(Ad ad) {
+                    progressBar.setVisibility(ProgressBar.VISIBLE);
+                }
+
+                @Override
+                public void onError(Ad ad, AdError adError) {
+                    progressBar.setVisibility(ProgressBar.VISIBLE);
+                }
+
+                @Override
+                public void onAdLoaded(Ad ad) {
+                    if (mNativeAd != null && mNativeAd.isAdLoaded()) {
+                        mNativeAdContainer.removeAllViews();
+                        View adView = NativeAdView.render(MainActivity.ourContext, mNativeAd);
+                        mNativeAdContainer.addView(adView);
+                        progressBar.setVisibility(ProgressBar.GONE);
+                    }
+                }
+
+                @Override
+                public void onAdClicked(Ad ad) {
+
+                }
+
+                @Override
+                public void onLoggingImpression(Ad ad) {
+
+                }
+            });
+            mNativeAd.loadAd();
+        }
+    }
 }

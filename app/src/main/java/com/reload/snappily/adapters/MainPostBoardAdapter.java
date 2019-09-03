@@ -84,6 +84,9 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_ADVANCED_GOOGLE_TYPE:
                 return new AllTypeOfViews.textWithSingleNaiveAdsNativeGooglePostBoardHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_post_board_text_with_single_native_ads_native_advanced_google, parent, false));
 
+            case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
+                return new AllTypeOfViews.textWithSingleTemplateAdsNativeFacebookPostBoardHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_post_board_text_with_single_template_ads_native_facebook, parent, false));
+
             default:
                 return new AllTypeOfViews.noLayoutPostBoardHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_post_board_no_layout, parent, false));
         }
@@ -141,9 +144,12 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
                 ((AllTypeOfViews.textWithSingleMediumRectangleAdsFacebookWithBannerAdsFacebookPostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
                 break;
 
-
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_ADVANCED_GOOGLE_TYPE:
                 ((AllTypeOfViews.textWithSingleNaiveAdsNativeGooglePostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
+                break;
+
+            case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
+                ((AllTypeOfViews.textWithSingleTemplateAdsNativeFacebookPostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
                 break;
 
             default:
@@ -193,6 +199,9 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_ADVANCED_GOOGLE_TYPE:
                 return AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_ADVANCED_GOOGLE_TYPE;
+
+            case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
+                return AppConfig.POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE;
 
             default:
                 return AppConfig.POST_BOARD_NO_LAYOUT;

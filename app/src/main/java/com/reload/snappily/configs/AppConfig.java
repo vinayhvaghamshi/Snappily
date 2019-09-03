@@ -156,6 +156,7 @@ public class AppConfig {
     public static final int POST_BOARD_TEXT_WITH_SINGLE_MEDIUM_RECTANGLE_ADS_GOOGLE_WITH_BANNER_ADS_FACEBOOK_TYPE = 1121;
     public static final int POST_BOARD_TEXT_WITH_SINGLE_MEDIUM_RECTANGLE_ADS_FACEBOOK_WITH_BANNER_ADS_FACEBOOK_TYPE = 1122;
     public static final int POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_ADVANCED_GOOGLE_TYPE = 1123;
+    public static final int POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE = 1124;
 
     //    public static final int POST_BOARD_TEXT_WITH_MULTIPLE_NATIVE_ADS_TYPE = 1117;
 //    public static final int POST_BOARD_TEXT_WITH_MULTIPLE_NATIVE_ADS_TYPE = 1117;
@@ -223,6 +224,7 @@ public class AppConfig {
     public static final int NOTIFICATION_IMAGE_BROWSER = 9114;
     public static final int NOTIFICATION_FACEBOOK_INTERSTITIAL_ADS = 9115;
     public static final int NOTIFICATION_GOOGLE_INTERSTITIAL_ADS = 9116;
+    public static final int NOTIFICATION_FACEBOOK_REWARDED_ADS = 9117;
     public static final int RC_SIGN_IN_GOOGLE = 10;
 
     public static final String IS_LOGIN = "IsLoggedIn";

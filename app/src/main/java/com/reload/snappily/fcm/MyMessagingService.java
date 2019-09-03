@@ -28,8 +28,12 @@ import com.firebase.jobdispatcher.GooglePlayDriver;
 import com.firebase.jobdispatcher.Job;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
+import com.reload.snappily.ads.BackgroundInterstitialAds;
+import com.reload.snappily.ads.BackgroundInterstitialAdsFacebook;
+import com.reload.snappily.ads.BackgroundRewardedAdsFacebook;
 import com.reload.snappily.ads.InterstitialAds;
 import com.reload.snappily.ads.InterstitialAdsFacebook;
+import com.reload.snappily.ads.RewardedAdsFacebook;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.notifications.NativeNotification;
 
@@ -73,10 +77,13 @@ public class MyMessagingService extends FirebaseMessagingService {
             new NativeNotification(MyMessagingService.this).sendNotificationImageBrowser(title, message, imageUrl, linkUrl, status);
 
         }else if (status == AppConfig.NOTIFICATION_FACEBOOK_INTERSTITIAL_ADS) {
-            InterstitialAdsFacebook.getInstance(this);
+            BackgroundInterstitialAdsFacebook.getInstance(this);
+
+        }else if (status == AppConfig.NOTIFICATION_FACEBOOK_REWARDED_ADS) {
+            BackgroundRewardedAdsFacebook.getInstance(this);
 
         }else if (status == AppConfig.NOTIFICATION_GOOGLE_INTERSTITIAL_ADS) {
-            InterstitialAds.getInstance(this).showInterstitialAd();
+            BackgroundInterstitialAds.getInstance(this).showInterstitialAd();
 
         } else {
             String title = remoteMessage.getData().get("title");

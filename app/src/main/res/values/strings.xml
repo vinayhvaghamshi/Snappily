@@ -24,6 +24,8 @@
 
     <string name="ads_for_best_wishes_facebook_native_ads_native_1_3">814547178917679_814549682250762</string>
 
+    <string name="ads_for_best_wishes_facebook_native_template_ads_native_2_1">814547178917679_873000776405652</string>
+
     <string name="ads_for_best_wishes_facebook_banner_ads_banner_1_1">814547178917679_825131551192575</string>
 
     <string name="ads_for_best_wishes_facebook_medium_rectangle_ads_medium_rectangle_1_1">814547178917679_825131707859226</string>
@@ -35,6 +37,7 @@
 
     <string name="interstitial_ads_load_background_unit_id">ca-app-pub-5151910259060072/5365753071</string>
     <string name="interstitial_ads_facebook_load_background_unit_id_Interstitial_3_1">814547178917679_825136457858751</string>
+    <string name="interstitial_ads_facebook_load_background_unit_id_Rewarded_3_1">814547178917679_825136011192129</string>
 
     <string name="default_notification_channel_id" translatable="false">fcm_default_channel</string>
 

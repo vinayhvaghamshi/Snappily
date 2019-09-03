@@ -35,6 +35,8 @@ import com.google.firebase.iid.FirebaseInstanceId
 import com.google.firebase.messaging.FirebaseMessaging
 import com.rd.lib.ui.RotateRelativeLayout
 import com.reload.snappily.adapters.GooglePlusFragmentPageAdapter
+import com.reload.snappily.ads.BackgroundRewardedAdsFacebook
+import com.reload.snappily.ads.RewardedAdsFacebook
 import com.reload.snappily.configs.AppConfig
 import com.reload.snappily.connections.RetrofitConnection
 import com.reload.snappily.core_of_snappily.StartVideoEditor
@@ -112,6 +114,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onCustomCreate() {
+        BackgroundRewardedAdsFacebook.getInstance(this)
+
         //        startActivity(Intent(this@MainActivity, SplashScreenActivity::class.java))
 
 //        val intent1 = Intent(this@MainActivity, GalleryWishesFullScreenOnlyVideoActivity::class.java)
