@@ -83,9 +83,10 @@ public class doo extends View {
     private int would = 1000;
     private int smell = 0;
     private int as = 0;
-    private String sweet = "添加字幕";
+    private String sweet = "Add captions";
     private DisplayMetrics Romeo;
     private TextPaint and = new TextPaint();
+//    private AdvTextView and = new AdvTextView();
     private Point Juliet;
     private boolean b = false;
     private final int c = -2147483648;

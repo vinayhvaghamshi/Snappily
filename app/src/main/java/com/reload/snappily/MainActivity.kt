@@ -371,9 +371,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     public fun updateConstraintsFromFragment() {
-        if(!Permissions().checkCameraAllPermissionForMainActivity(this@MainActivity)){
+        if (!Permissions().checkCameraAllPermission(this@MainActivity)) {
             uImgNavigationChgCamera.visibility = ImageView.VISIBLE
-        }else{
+        } else {
             uImgNavigationChgCamera.visibility = ImageView.GONE
         }
     }
@@ -593,14 +593,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == AppConfig.RC_SIGN_IN_GOOGLE) {
+        if (requestCode == AppConfig.RC_SIGN_IN_GOOGLE && resultCode == Activity.RESULT_OK) {
             val task = GoogleSignIn.getSignedInAccountFromIntent(data)
             try {
                 val account = task.getResult(ApiException::class.java)
                 firebaseAuthWithGoogle(account!!)
             } catch (e: ApiException) {
                 Log.w(hashTag, "Google sign in failed", e)
-                setDataOnDatabase("Glokz developer", "developer.glokz@gmail.com", "9921880475", "asdasdasd_asdasd_11asd1_dasd", "sdasfasf_asd", "sasfsfsdfdfsd111sda", "", Date().toString(), 1)
+                setDataOnDatabase("GloAkz developer", "developer.glokz@gmail.com", "9921880475", "asdasdasd_asdasd_11asd1_dasd", "sdasfasf_asd", "sasfsfsdfdfsd111sda", "", Date().toString(), 1)
             }
         } else if (requestCode == 1001 && resultCode == Activity.RESULT_OK) {
             for (fragment in supportFragmentManager.fragments) {

@@ -37,7 +37,7 @@ public class Permissions {
         }
     }
 
-    public boolean checkCameraAllPermissionForMainActivity(@NotNull MainActivity context) {
+    public boolean checkCameraAllPermission(@NotNull MainActivity context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (context.checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED && context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED && context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED && context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                 return false;
@@ -45,7 +45,7 @@ public class Permissions {
                 return true;
             }
         } else {
-            return false;
+            return true;
         }
     }
 
@@ -57,7 +57,7 @@ public class Permissions {
                 return true;
             }
         } else {
-            return false;
+            return true;
         }
     }
 

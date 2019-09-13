@@ -746,13 +746,16 @@ public class MainCameraFragment extends Fragment {
                     this.onInitializeScreenRecorder();
                 }
             case AppConfig.request_Permission_camera_camera_and_all:
-                if (var3.length > 0 && var3[0] == PackageManager.PERMISSION_GRANTED) {
-                    assert getFragmentManager() != null;
+                if (!new Permissions().checkCameraAllPermission(getActivity(), this)) {
+                    MainActivity.ourContext.recreate();
+                }
+
+                /*if (var3.length > 0 && var3[0] == PackageManager.PERMISSION_GRANTED) {
                     getFragmentManager().beginTransaction().detach(this).attach(this).commit();
                     MainActivity.ourContext.updateConstraintsFromFragment();
                 } else {
-//                    Toast.makeText(LoginActivity.this, "The app was not allowed to get your phone state. Hence, it cannot function properly. Please consider granting it this permission", Toast.LENGTH_LONG).show();
-                }
+                    //Toast.makeText(LoginActivity.this, "The app was not allowed to get your phone state. Hence, it cannot function properly. Please consider granting it this permission", Toast.LENGTH_LONG).show();
+                }*/
             default:
         }
     }
