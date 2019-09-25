@@ -10,12 +10,13 @@
 
         <item name="android:clipToPadding">false</item>
         <item name="android:windowContentOverlay">@null</item>
-        <item name="android:windowTranslucentStatus">true</item>
-        <item name="android:windowDrawsSystemBarBackgrounds">false</item>
-        <item name="android:windowActivityTransitions">true</item>
+        <!--<item name="android:windowTranslucentStatus">true</item>-->
+        <!--<item name="android:windowDrawsSystemBarBackgrounds">false</item>-->
+        <!--<item name="android:windowActivityTransitions">true</item>-->
         <!--<item name="android:windowTranslucentNavigation">true</item>-->
-        <item name="android:windowContentTransitions">true</item>
+        <!--<item name="android:windowContentTransitions">true</item>-->
         <!--<item name="android:windowDisablePreview">true</item>-->
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowBackground">@drawable/xml_background_splash</item>
     </style>
 
@@ -25,7 +26,7 @@
         <item name="android:clipToPadding">false</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowTranslucentStatus">true</item>
-        <item name="android:windowDrawsSystemBarBackgrounds">false</item>
+        <!--<item name="android:windowDrawsSystemBarBackgrounds">false</item>-->
         <item name="android:windowActivityTransitions">true</item>
         <!--<item name="android:windowTranslucentNavigation">true</item>-->
         <item name="android:windowContentTransitions">true</item>
@@ -33,6 +34,7 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:colorBackgroundCacheHint">@null</item>
         <item name="android:windowIsTranslucent">true</item>
+        <item name="android:navigationBarColor">@color/colorNavigationBarForFullScreen</item>
         <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
     </style>
 
@@ -42,7 +44,7 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
 
         <item name="android:windowTranslucentStatus">true</item>
-        <item name="android:windowDrawsSystemBarBackgrounds">false</item>
+        <!--<item name="android:windowDrawsSystemBarBackgrounds">false</item>-->
         <item name="android:windowActivityTransitions">true</item>
         <!--<item name="android:windowTranslucentNavigation">true</item>-->
         <item name="android:windowContentTransitions">true</item>
@@ -50,6 +52,7 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:colorBackgroundCacheHint">@null</item>
         <item name="android:windowIsTranslucent">true</item>
+        <item name="android:navigationBarColor">@color/colorNavigationBarForFullScreen</item>
         <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
     </style>
 

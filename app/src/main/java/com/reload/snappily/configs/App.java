@@ -2,6 +2,7 @@ package com.reload.snappily.configs;
 
 import android.app.Application;
 import android.content.Context;
+
 import androidx.annotation.Nullable;
 import androidx.multidex.MultiDex;
 import androidx.emoji.text.EmojiCompat;
@@ -82,28 +83,11 @@ public class App extends Application {
         EmojiCompat.init(config);
 //        MultiDex.install(this);
 
-        initializeSdk();
+        AppRegister.initializeSdk(App.this);
         ChangeLanguageHelper.init(this);
         AudienceNetworkAds.initialize(this);
 //        FacebookSdk.sdkInitialize(this);
         Fresco.initialize(this);
-    }
-
-    public void initializeSdk() {
-        // 这里确定是否启用日志，在调试阶段可开启该选项，方便定位问题。
-        SdkEntry.enableDebugLog(true);
-        // 自定义根目录，如果为空则默认为/sdcard/Android/data/com.rd.ve.demo/files/rdve
-        mStrCustomPath = getExternalFilesDirEx(this, "rdve").getAbsolutePath();
-
-        // sdk初始
-        SdkEntry.initialize(App.this, mStrCustomPath, APP_KEY, new SdkHandler().getCallBack());
-
-//        SdkEntry.initialize(App.this, mStrCustomPath, APP_KEY, APP_SECRET,  new SdkHandler().getCallBack());
-
-        // 自定义Crash handler,实际项目可不加入
-        MyCrashHandler.getInstance().init(this);
-        FaceHandler.initialize(this);
-//        ApiConfig.getInstance("http://192.168.15.231:8080/");
     }
 
     private File getExternalFilesDirEx(Context context, String type) {

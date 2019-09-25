@@ -43,4 +43,9 @@
 
     <color name="colorMoreVideoBackground">#1A000000</color>
     <color name="colorTemp">#BF070719</color>
+
+    <color name="colorNavigationBar">#000000</color>
+    <color name="colorStatusBar">#80C20407</color>
+
+    <color name="colorNavigationBarForFullScreen">#80000000</color>
 </resources>

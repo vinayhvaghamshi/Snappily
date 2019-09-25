@@ -24,8 +24,8 @@ public class AdvRecyclerView extends RecyclerView {
 
     @Override
     public boolean fling(int velocityX, int velocityY) {
-        velocityY *= 0.5;
-        velocityX *= 0.5;
+        velocityY *= 0.7;
+        velocityX *= 0.7;
         return super.fling(velocityX, velocityY);
     }
 }

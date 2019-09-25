@@ -120,7 +120,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
 
             for (int i = 0; i < appFullScreenTypeOfViews.size(); i++) {
                 if ((i % 4) == 0) {
-                    appFullScreenTypeOfViews.add(i, new AppFullScreenTypeOfView(1000, AppConfig.story_for_interstitial_ad_facebook));
+                    appFullScreenTypeOfViews.add(i, new AppFullScreenTypeOfView(1000, RandomNumberGenerate(AppConfig.story_for_medium_rectangle_ads_google, AppConfig.story_for_wide_skyscraper_ads_google)));
                 }
             }
 
@@ -251,10 +251,14 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
         }
     }
 
+    public static int RandomNumberGenerate(int min, int max) {
+        return min + (int) (Math.random() * ((max - min) + 1));
+    }
+
     private void saveStoriesForPermanent(File sourceFileName, Uri uMediaURIlForTheSaveAndOtherOperation, int uMediaPositionForTheSaveAndOtherOperation, int story_for) {
         if (story_for == AppConfig.story_for_picture) {
             File destinationFile = new FileUtils().getRealPathOfFile(AppConfig.action_download_image, sourceFileName.getName() + "", this);
-            if (new FileUtils().copyFileFromSourceToDestination(MainActivity.ourContext,sourceFileName, destinationFile, false)) {
+            if (new FileUtils().copyFileFromSourceToDestination(MainActivity.ourContext, sourceFileName, destinationFile, false)) {
 //                Log.d("Hidden", file.toString() + " AND " + destinationFile);
 
                 AppDownload appDownload = new AppDownload();
@@ -278,7 +282,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
             }
         } else if (story_for == AppConfig.story_for_video) {
             File destinationFile = new FileUtils().getRealPathOfFile(AppConfig.action_download_video, sourceFileName.getName() + "", this);
-            if (new FileUtils().copyFileFromSourceToDestination(MainActivity.ourContext,sourceFileName, destinationFile, false)) {
+            if (new FileUtils().copyFileFromSourceToDestination(MainActivity.ourContext, sourceFileName, destinationFile, false)) {
 //                Log.d("Hidden", file.toString() + " AND " + destinationFile);
 
                 AppDownload appDownload = new AppDownload();

@@ -33,4 +33,7 @@ public class AppConfig {
     public static final String post_board_download_action_image = "21";
     public static final String post_board_download_action_video = "22";
     public static final String post_board_download_action_my_creation = "23";
+
+    public static final int back_press_of_video_edit_activity = 1010;
+    public static final int back_press_of_video_player_activity = 1011;
 }

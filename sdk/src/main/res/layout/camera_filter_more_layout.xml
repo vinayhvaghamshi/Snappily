@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/uRelativeLayoutCameraFilters"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -9,6 +10,8 @@
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:layout_alignParentBottom="true"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="bottom">
 
         <LinearLayout
@@ -16,18 +19,24 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/record_filter_parent_layout_height_vertical"
             android:layout_alignParentBottom="true"
+            android:clickable="true"
+            android:focusable="true"
             android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/edit_music_soundtrack_bg"
+                android:clickable="true"
+                android:focusable="true"
                 android:orientation="vertical"
                 tools:ignore="UselessParent">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="35dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
                     android:orientation="vertical">
 
@@ -43,24 +52,32 @@
                         style="@style/baseline_style"
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
-                        android:background="@color/edit_menu_bg" />
+                        android:background="@color/edit_menu_bg"
+                        android:clickable="true"
+                        android:focusable="true" />
                 </LinearLayout>
 
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:layout_weight="1">
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical">
 
 
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/recyclerViewFilter"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true" />
 
                     </RelativeLayout>
 
@@ -70,6 +87,8 @@
                         android:id="@+id/fuLayout_parent"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:visibility="invisible" />
@@ -78,6 +97,8 @@
                         android:id="@+id/fuLayout"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:visibility="invisible" />
@@ -88,12 +109,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:background="@color/edit_menu_bg"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical">
 
                     <RadioGroup
                         android:id="@+id/camare_filter_s"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -105,6 +130,8 @@
                             android:background="@null"
                             android:button="@null"
                             android:checked="true"
+                            android:clickable="true"
+                            android:focusable="true"
                             android:gravity="center"
                             android:text="@string/filter"
                             android:textColor="@drawable/record_menu_txt_color"
@@ -118,6 +145,8 @@
                             android:layout_weight="1"
                             android:background="@null"
                             android:button="@null"
+                            android:clickable="true"
+                            android:focusable="true"
                             android:gravity="center"
                             android:text="@string/camare_fu_beauty"
                             android:textColor="@drawable/record_menu_txt_color"
@@ -131,6 +160,8 @@
                             android:layout_weight="1"
                             android:background="@null"
                             android:button="@null"
+                            android:clickable="true"
+                            android:focusable="true"
                             android:gravity="center"
                             android:text="@string/special"
                             android:textColor="@drawable/record_menu_txt_color"

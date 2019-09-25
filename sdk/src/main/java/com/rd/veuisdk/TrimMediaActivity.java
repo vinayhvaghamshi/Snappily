@@ -888,7 +888,7 @@ public class TrimMediaActivity extends BaseActivity {
 
         TrimMediaActivity.this.f = var2.getFloatExtra("crop_aspectratio", 1.0F);
         super.onCreate(var1);
-        TrimMediaActivity.this.mStrActivityPageName = TrimMediaActivity.this.getString(string.preview_trim);
+        TrimMediaActivity.this.mStrActivityPageName = TrimMediaActivity.this.getString(R.string.preview_trim);
         TrimMediaActivity.this.setContentView(R.layout.activity_trim_meida);
         TrimMediaActivity.this.Juliet = SdkEntry.getSdkService().acknowledge();
         TrimMediaActivity.this.smell =TrimMediaActivity.this.getWindowManager().getDefaultDisplay().getWidth();

@@ -49,6 +49,12 @@ public class FullScreenActivityForAllTypeOfViewRecyclerViewAdapter extends Recyc
             case AppConfig.story_for_interstitial_ad_facebook:
                 return new AllTypeOfViews.FullScreenStoryForInterstitialAdsFacebookHolder(LayoutInflater.from(FullScreenActivityForStoryAllTypeOfView.ourContext).inflate(R.layout.layout_full_screen_story_for_interstitial_ad_facebook, parent, false));
 
+            case AppConfig.story_for_medium_rectangle_ads_google:
+                return new AllTypeOfViews.FullScreenStoryForMediumRectangleAdsFacebookHolder(LayoutInflater.from(FullScreenActivityForStoryAllTypeOfView.ourContext).inflate(R.layout.layout_full_screen_story_for_medium_rectangle_ads_google, parent, false));
+
+            case AppConfig.story_for_wide_skyscraper_ads_google:
+                return new AllTypeOfViews.FullScreenStoryForMediumRectangleAdsFacebookHolder(LayoutInflater.from(FullScreenActivityForStoryAllTypeOfView.ourContext).inflate(R.layout.layout_full_screen_story_for_wide_skyscraper_ads_google, parent, false));
+
             default:
                 return new AllTypeOfViews.FullScreenStoryForDefaultAdsHolder(LayoutInflater.from(FullScreenActivityForStoryAllTypeOfView.ourContext).inflate(R.layout.layout_full_screen_default_ads, parent, false));
         }
@@ -75,6 +81,14 @@ public class FullScreenActivityForAllTypeOfViewRecyclerViewAdapter extends Recyc
                 ((AllTypeOfViews.FullScreenStoryForInterstitialAdsFacebookHolder) holder).onBindView(this, object, position);
                 break;
 
+            case AppConfig.story_for_medium_rectangle_ads_google:
+                ((AllTypeOfViews.FullScreenStoryForMediumRectangleAdsFacebookHolder) holder).onBindView(this, object, position);
+                break;
+
+            case AppConfig.story_for_wide_skyscraper_ads_google:
+                ((AllTypeOfViews.FullScreenStoryForMediumRectangleAdsFacebookHolder) holder).onBindView(this, object, position);
+                break;
+
             default:
                 ((AllTypeOfViews.FullScreenStoryForDefaultAdsHolder) holder).onBindView(this, object, position);
         }
@@ -96,6 +110,12 @@ public class FullScreenActivityForAllTypeOfViewRecyclerViewAdapter extends Recyc
 
             case AppConfig.story_for_interstitial_ad_facebook:
                 return AppConfig.story_for_interstitial_ad_facebook;
+
+            case AppConfig.story_for_medium_rectangle_ads_google:
+                return AppConfig.story_for_medium_rectangle_ads_google;
+
+            case AppConfig.story_for_wide_skyscraper_ads_google:
+                return AppConfig.story_for_wide_skyscraper_ads_google;
 
             default:
                 return AppConfig.story_for_default_ads;

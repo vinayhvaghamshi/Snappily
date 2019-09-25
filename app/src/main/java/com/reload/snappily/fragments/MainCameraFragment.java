@@ -89,6 +89,7 @@ import com.rd.veuisdk.model.AudioMusicInfo;
 import com.rd.veuisdk.ui.GlTouchView;
 import com.rd.veuisdk.utils.bytee;
 import com.rd.veuisdk.utils.importt;
+import com.rd.veuisdk.utils.intt;
 import com.rd.veuisdk.utils.publicc;
 import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.switchh;
@@ -96,7 +97,9 @@ import com.rd.veuisdk.utils.thisss;
 import com.reload.snappily.MainActivity;
 import com.reload.snappily.R;
 import com.reload.snappily.camera_music.MainCameraSelectMusicFragment;
+import com.reload.snappily.configs.App;
 import com.reload.snappily.configs.AppConfig;
+import com.reload.snappily.configs.AppRegister;
 import com.reload.snappily.services.Permissions;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
@@ -484,6 +487,8 @@ public class MainCameraFragment extends Fragment {
 
 
     private void onCreateCameraView() {
+        AppRegister.initializeSdk(getActivity());
+
         this.mCurrentEffectIndex = 0;
         this.hasJben_MR2 = CoreUtils.hasJELLY_BEAN_MR2();
         getActivity().getWindow().addFlags(128);
@@ -614,6 +619,8 @@ public class MainCameraFragment extends Fragment {
         if (this.mUIType == 3 || this.mUIType == 1 || this.mUIType == 0) {
             this.onCheckLock(this.mUIType == 1 || this.mUIType == 2);
         }
+
+        com.rd.veuisdk.utils.intt.This(3000, 3);
     }
 
     private void onCheckLock(boolean var1) {
@@ -746,8 +753,12 @@ public class MainCameraFragment extends Fragment {
                     this.onInitializeScreenRecorder();
                 }
             case AppConfig.request_Permission_camera_camera_and_all:
-                if (!new Permissions().checkCameraAllPermission(getActivity(), this)) {
-                    MainActivity.ourContext.recreate();
+                if (new Permissions().checkCameraAllPermission(getActivity(), this)) {
+                    Log.d("Hidden90", "if");
+                    getFragmentManager().beginTransaction().detach(this).attach(this).commit();
+                    MainActivity.ourContext.updateConstraintsFromFragment();
+                } else {
+                    Log.d("Hidden90", "else");
                 }
 
                 /*if (var3.length > 0 && var3[0] == PackageManager.PERMISSION_GRANTED) {
@@ -828,6 +839,10 @@ public class MainCameraFragment extends Fragment {
         if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
             uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
+            if (this.mOrientationListener == null) {
+                this.mOrientationListener = new forr(getActivity());
+            }
+
             this.mOrientationListener.disable();
             synchronized (this) {
                 if (this.mIsRecording) {
@@ -842,6 +857,7 @@ public class MainCameraFragment extends Fragment {
                 this.mHandler.removeCallbacks(this.m_runnableWaiting);
             }
 
+            this.mBtnConfig = inflaterView.findViewById(id.btnConfig);
             this.mBtnConfig.setEnabled(true);
 
             uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
@@ -1389,7 +1405,6 @@ public class MainCameraFragment extends Fragment {
     private void openEditVideoActivity(Intent data) {
         FaceuInfo info = data.getParcelableExtra(SdkEntry.INTENT_KEY_FACEU);
 
-        // 拍摄后返回的媒体路径
         ArrayList<String> arrMediaListPath = new ArrayList<String>();
         String videoPath = data.getStringExtra(SdkEntry.INTENT_KEY_VIDEO_PATH);
         String picPath = data
@@ -1407,7 +1422,6 @@ public class MainCameraFragment extends Fragment {
     }
 
     public void onActivityResult1(Context context, int resultCode, Intent data) {
-        // 美颜参数回调
         FaceuInfo info = data.getParcelableExtra(SdkEntry.INTENT_KEY_FACEU);
 
         ArrayList<String> arrMediaListPath = new ArrayList<String>();
@@ -2056,9 +2070,9 @@ public class MainCameraFragment extends Fragment {
         this.mBtnAddMusic = inflaterView.findViewById(id.btnAddMusic);
         this.mBtnAddMusic.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
-                onMusicYUN();
-//                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(MainCameraFragment.this, 100);
-//                addPhotoBottomDialogFragment.show(getActivity().getSupportFragmentManager(), "111");
+//                onMusicYUN();
+                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(MainCameraFragment.this, 100);
+                addPhotoBottomDialogFragment.show(getActivity().getSupportFragmentManager(), "111");
             }
         });
 
@@ -2404,7 +2418,6 @@ public class MainCameraFragment extends Fragment {
         } else {
             this.mBtnBeauty.setVisibility(8);
         }
-
     }
 
     private void recordBeginUI() {
@@ -2485,7 +2498,10 @@ public class MainCameraFragment extends Fragment {
     @SuppressLint("WrongConstant")
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        if (resultCode == 1010) {
+        if (resultCode == com.snappily.configs.AppConfig.back_press_of_video_edit_activity) {
+            resetVideo();
+
+        } else if (resultCode == com.snappily.configs.AppConfig.back_press_of_video_player_activity) {
             resetVideo();
 
         } else if (requestCode == 1000 && null != data) {
@@ -2638,7 +2654,6 @@ public class MainCameraFragment extends Fragment {
                 if (null != var1) {
                     var1.This(var1x);
                 }
-
             }
         });
     }
@@ -2958,6 +2973,7 @@ public class MainCameraFragment extends Fragment {
                 if (null != faceUnityHandler) {
                     faceUnityHandler.This(false);
                 }
+                onBeautifyClick();
             }
 
         }

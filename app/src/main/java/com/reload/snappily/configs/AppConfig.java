@@ -106,7 +106,9 @@ public class AppConfig {
     public static final int story_for_video = 1112;
     public static final int story_for_interstitial_ad_google = 1113;
     public static final int story_for_interstitial_ad_facebook = 1114;
-    public static final int story_for_default_ads = 1115;
+    public static final int story_for_medium_rectangle_ads_google = 1115;
+    public static final int story_for_wide_skyscraper_ads_google = 1116;
+    public static final int story_for_default_ads = 1116;
 
     public static final String simpleData = "";
 

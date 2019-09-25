@@ -1,6 +1,7 @@
 package com.rd.veuisdk;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.RadioButton;
@@ -36,19 +37,19 @@ public class RecorderConfigActivity extends BaseActivity {
     protected void onCreate(Bundle var1) {
         super.onCreate(var1);
         this.setContentView(R.layout.activity_record_config);
-        ExtImageView var2 = (ExtImageView)this.findViewById(R.id.btnLeft);
+        ExtImageView var2 = (ExtImageView) this.findViewById(R.id.btnLeft);
         var2.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 RecorderConfigActivity.this.onBackPressed();
             }
         });
-        TextView var3 = (TextView)this.findViewById(id.tvTitle);
+        TextView var3 = (TextView) this.findViewById(id.tvTitle);
         var3.setText(string.setting);
-        this.mRadioButton0 = (RadioButton)this.findViewById(id.rbSize_0);
-        this.mRadioButton1 = (RadioButton)this.findViewById(id.rbSize_1);
-        this.mRadioButton2 = (RadioButton)this.findViewById(id.rbSize_2);
-        this.mRadioButton3 = (RadioButton)this.findViewById(id.rbSize_3);
-        this.mSeekBar = (ExtSeekBar)this.findViewById(id.sbBitrateBar);
+        this.mRadioButton0 = (RadioButton) this.findViewById(id.rbSize_0);
+        this.mRadioButton1 = (RadioButton) this.findViewById(id.rbSize_1);
+        this.mRadioButton2 = (RadioButton) this.findViewById(id.rbSize_2);
+        this.mRadioButton3 = (RadioButton) this.findViewById(id.rbSize_3);
+        this.mSeekBar = (ExtSeekBar) this.findViewById(id.sbBitrateBar);
         this.mSeekBar.This(400);
         this.mSeekBar.setOnSeekBarChangeListener(new OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar var1, int var2, boolean var3) {
@@ -62,7 +63,7 @@ public class RecorderConfigActivity extends BaseActivity {
         });
         this.mSeekBar.setMax(this.max);
         this.mSeekBar.setProgress(intt.yet() - 400);
-        this.radioGroup = (RadioGroup)this.findViewById(id.recordSizeRG);
+        this.radioGroup = (RadioGroup) this.findViewById(id.recordSizeRG);
         this.radioGroup.setOnCheckedChangeListener(new OnCheckedChangeListener() {
             public void onCheckedChanged(RadioGroup var1, int var2) {
                 RecorderConfigActivity.this.mRadioButton0.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
@@ -114,6 +115,8 @@ public class RecorderConfigActivity extends BaseActivity {
         } else if (var2 == id.rbSize_3) {
             this.size_mode = 3;
         }
+
+        Log.d("Himmde", var1 + " and " + this.size_mode + " and " + this.mSeekBar.getProgress());
 
         intt.This(var1, this.size_mode);
         this.setResult(-1);

@@ -2006,6 +2006,7 @@ public class AllTypeOfViews {
         @SuppressLint({"SetTextI18n", "DefaultLocale"})
         public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
             uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+
             uImgGalleryPostPicture.setScaleType(ImageView.ScaleType.FIT_XY);
 
             Glide.with(MainActivity.ourContext)
@@ -2600,7 +2601,8 @@ public class AllTypeOfViews {
         }
 
         public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+//            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+
             nativeAd = new NativeAd(MainActivity.ourContext, MainActivity.ourContext.getResources().getString(R.string.ads_for_gallery_tile_facebook_native_ads_native_1_2));
 
             nativeAd.setAdListener(new NativeAdListener() {
@@ -2698,7 +2700,8 @@ public class AllTypeOfViews {
         }
 
         public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+//            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+
             manager = new NativeAdsManager(MainActivity.ourContext, MainActivity.ourContext.getResources().getString(R.string.ads_for_gallery_tile_facebook_h_scroll_native_ads_native_1_1), 5);
 
             manager.setListener(new NativeAdsManager.Listener() {
@@ -3114,7 +3117,7 @@ public class AllTypeOfViews {
         }
 
         public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+//            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
         }
     }
 
@@ -3127,7 +3130,7 @@ public class AllTypeOfViews {
         }
 
         public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+//            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
         }
     }
 
@@ -3411,11 +3414,13 @@ public class AllTypeOfViews {
         }
 
         public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+//            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+
             if (rectangleAdView != null) {
                 rectangleAdView.destroy();
                 rectangleAdView = null;
             }
+
             rectangleAdView = new AdView(MainActivity.ourContext, MainActivity.ourContext.getResources().getString(R.string.ads_for_best_wishes_facebook_medium_rectangle_ads_medium_rectangle_1_1), AdSize.RECTANGLE_HEIGHT_250);
 
             galleryPostPostSingleMediumRectangleFacebookAds.addView(rectangleAdView);
@@ -4003,7 +4008,7 @@ public class AllTypeOfViews {
         }
 
         public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+//            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
 
             MobileAds.initialize(MainActivity.ourContext, MainActivity.ourContext.getResources().getString(R.string.adMob_app_id));
             AdLoader.Builder builder = new AdLoader.Builder(MainActivity.ourContext, MainActivity.ourContext.getResources().getString(R.string.ads_unit_id_of_best_wishes_native_advanced_google_ads));
@@ -4291,6 +4296,16 @@ public class AllTypeOfViews {
                 }
             });
             mNativeAd.loadAd();
+        }
+    }
+
+    public static class FullScreenStoryForMediumRectangleAdsFacebookHolder extends RecyclerView.ViewHolder {
+        public FullScreenStoryForMediumRectangleAdsFacebookHolder(View inflate) {
+            super(inflate);
+        }
+
+        public void onBindView(FullScreenActivityForAllTypeOfViewRecyclerViewAdapter fullScreenActivityForAllTypeOfViewRecyclerViewAdapter, AppFullScreenTypeOfView object, int position) {
+
         }
     }
 }

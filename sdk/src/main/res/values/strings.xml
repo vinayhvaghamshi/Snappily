@@ -236,7 +236,7 @@
     <string name="preview_crop">Crop</string>
     <string name="preview_del">Delete</string>
     <string name="preview_edit_pic">Rotate&amp;Crop</string>
-    <string name="preview_error">preview error，please retry！\nPlease, Try other video filter.</string>
+    <string name="preview_error">Preview error，Please retry！\nPlease, Try other video filter.</string>
     <string name="preview_mirror">Mirror</string>
     <string name="preview_picture_duration">Picture duration</string>
     <string name="preview_reverse">Reverse</string>

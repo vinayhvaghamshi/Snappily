@@ -103,8 +103,7 @@ public class SDKUtils {
 
                 int duration = Integer.parseInt(retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION));
 
-                insertToGallery(context, videoPath, duration, nVideoWidth,
-                        nVideoHeight);
+                insertToGallery(context, videoPath, duration, nVideoWidth, nVideoHeight);
             } catch (Exception ignored) {
             } finally {
                 retriever.release();

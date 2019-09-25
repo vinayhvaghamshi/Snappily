@@ -2,20 +2,20 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <gradient
         android:angle="90"
-        android:centerColor="#25D366"
-        android:endColor="#25D366"
-        android:startColor="#25D366" />
+        android:centerColor="#0008FF"
+        android:endColor="#0008FF"
+        android:startColor="#0008FF" />
 
     <padding
-        android:bottom="0dp"
-        android:left="10dp"
-        android:right="0dp"
-        android:top="0dp" />
+        android:bottom="5dp"
+        android:left="15dp"
+        android:right="15dp"
+        android:top="5dp" />
 
     <stroke
         android:width="0dip"
         android:color="#FFFFFF" />
 
-    <corners android:radius="8dp" />
+    <corners android:radius="20dp" />
 
 </shape>

@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
@@ -20,8 +21,11 @@ import com.bumptech.glide.Glide;
 import com.rd.vecore.exception.InvalidArgumentException;
 import com.rd.vecore.exception.InvalidStateException;
 import com.rd.veuisdk.R;
+import com.rd.veuisdk.VideoEditActivity;
 import com.rd.veuisdk.VideoView;
 import com.rd.veuisdk.manager.VideoMetadataRetriever;
+import com.snappily.configs.AppConfig;
+import com.snappily.services.FileShareWithinNativeDialogBox;
 
 import java.io.File;
 import java.util.Formatter;
@@ -33,11 +37,13 @@ import cn.jzvd.JzvdStd;
 public class VideoPlayerActivity extends AppCompatActivity {
 
     public static final String ACTION_PATH = "ACTION_PATH";
+    private ImageView uImgVideoPlayerShare;
+    private String path;
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video_player);
-        String path = getIntent().getStringExtra(ACTION_PATH);
+        path = getIntent().getStringExtra(ACTION_PATH);
         JzvdStd uJzvdStdVideoPlayer = (JzvdStd) findViewById(R.id.uJzvdStdVideoPlayer);
 
         TextView uTxtVideoPlayerName = (TextView) findViewById(R.id.uTxtVideoPlayerName);
@@ -51,6 +57,14 @@ public class VideoPlayerActivity extends AppCompatActivity {
             }
         });
 
+        uImgVideoPlayerShare = (ImageView) findViewById(R.id.uImgVideoPlayerShare);
+        uImgVideoPlayerShare.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onShareCreatedVideo();
+            }
+        });
+
         uJzvdStdVideoPlayer.setUp(path, "", Jzvd.SCREEN_WINDOW_NORMAL);
 
 //        uJzvdStdVideoPlayer.thumbImageView.setScaleType(ImageView.ScaleType.FIT_XY);
@@ -60,10 +74,16 @@ public class VideoPlayerActivity extends AppCompatActivity {
                 .into(uJzvdStdVideoPlayer.thumbImageView);
     }
 
+    private void onShareCreatedVideo() {
+        uImgVideoPlayerShare.startAnimation(AnimationUtils.loadAnimation(this, R.anim.anim_for_all_click));
+        new FileShareWithinNativeDialogBox().ShareWithinCreatedVideoFromSnappily(this, new File(path).getName(), path);
+    }
+
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+        this.setResult(AppConfig.back_press_of_video_player_activity);
         Jzvd.goOnPlayOnPause();
+        super.onBackPressed();
     }
 
     @Override

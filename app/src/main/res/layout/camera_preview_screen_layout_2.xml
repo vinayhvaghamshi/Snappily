@@ -47,15 +47,15 @@
 
                     <ImageView
                         android:id="@+id/btnAddMusic1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
                         android:layout_gravity="center"
-                        android:src="@drawable/edit_music_icon"
-                        android:visibility="visible"
                         android:shadowColor="#ff7f7f7f"
                         android:shadowDx="0"
                         android:shadowDy="0"
                         android:shadowRadius="4"
+                        android:src="@drawable/edit_music_icon"
+                        android:visibility="visible"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/textView2"
                         app:layout_constraintStart_toStartOf="parent"
@@ -66,7 +66,7 @@
                         android:id="@+id/textView2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="4dp"
                         android:fontFamily="sans-serif-condensed-medium"
                         android:gravity="center"
                         android:shadowColor="#ff7f7f7f"
@@ -181,6 +181,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_alignParentTop="true"
+                android:layout_marginBottom="-7dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:scaleType="center"
@@ -215,13 +216,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/ConstraintLayoutbtnMenuBlackScreen270"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="1dp">
 
             <ImageView
                 android:id="@+id/btnSwitchCamera5"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_alignParentTop="true"
+                android:layout_marginBottom="-7dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:scaleType="center"
@@ -253,13 +255,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/ConstraintLayoutSwitchCamera5"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="1dp">
 
             <ImageView
                 android:id="@+id/btnWating270"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_alignParentTop="true"
+                android:layout_marginBottom="-7dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:scaleType="center"
@@ -290,13 +293,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/ConstraintLayoutbtnWating270"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="1dp">
 
             <ImageView
                 android:id="@+id/btnbeauty"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_alignParentTop="true"
+                android:layout_marginBottom="-7dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:scaleType="center"
@@ -327,13 +331,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/ConstraintLayoutbtnbeauty"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="0dp">
 
             <ImageView
                 android:id="@+id/btnFlashModeCtrl"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_alignParentTop="true"
+                android:layout_marginBottom="-7dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:scaleType="center"
@@ -364,7 +369,40 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/ConstraintLayoutbtnFlashModeCtrl"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="2dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cardView111"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginBottom="-5dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_alignParentTop="true"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="10dp"
+                    app:cardPreventCornerOverlap="true"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/btnBottomLeft"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/camera_face_button"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foregroundGravity="center"
+                        android:textColor="@drawable/normal_bottom_button_text_color"
+                        tools:ignore="ContentDescription" />
+
+                </androidx.cardview.widget.CardView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <ImageView
                 android:id="@+id/btnConfig"
@@ -375,13 +413,14 @@
                 android:focusable="true"
                 android:scaleType="center"
                 android:src="@drawable/btn_config_setting"
+                android:visibility="gone"
                 tools:ignore="ContentDescription" />
 
             <TextView
                 android:id="@+id/uTxtbtnConfig"
                 android:layout_width="40dp"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/btnConfig"
+                android:layout_below="@id/cardView111"
                 android:fontFamily="sans-serif-condensed-medium"
                 android:gravity="center"
                 android:shadowColor="#ff7f7f7f"
@@ -389,7 +428,7 @@
                 android:shadowDy="0"
                 android:shadowRadius="4"
                 android:singleLine="true"
-                android:text="More"
+                android:text="Filters"
                 android:textColor="@android:color/white"
                 android:textSize="10sp"
                 android:textStyle="bold"
@@ -415,25 +454,26 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="32dp"
+                android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/cardView111"
+                    android:id="@+id/cardView1111"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="4dp"
                     app:cardPreventCornerOverlap="true"
-                    app:layout_constraintBottom_toTopOf="@+id/txtBottomLeft"
+                    app:layout_constraintBottom_toTopOf="@+id/txtBottomLeft1"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <ImageView
-                        android:id="@+id/btnBottomLeft"
+                        android:id="@+id/btnBottomLeft1"
                         android:layout_width="35dp"
                         android:layout_height="35dp"
                         android:background="@drawable/camera_face_button"
@@ -443,7 +483,7 @@
                 </androidx.cardview.widget.CardView>
 
                 <TextView
-                    android:id="@+id/txtBottomLeft"
+                    android:id="@+id/txtBottomLeft1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-condensed-medium"
@@ -459,7 +499,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/cardView111"
+                    app:layout_constraintTop_toBottomOf="@+id/cardView1111"
                     tools:ignore="HardcodedText,SmallSp" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -529,7 +569,6 @@
                     android:layout_height="wrap_content"
                     app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="10dp"
-                    app:cardElevation="4dp"
                     app:cardPreventCornerOverlap="true"
                     app:layout_constraintBottom_toTopOf="@+id/txtBottomRight"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -574,7 +613,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/constraintLayout444"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="15dp"
             android:layout_marginBottom="20dp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -603,9 +642,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:clickable="true"
                     android:focusable="true"
-                    android:longClickable="true"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/leftGuideline"
                     app:layout_constraintStart_toStartOf="parent"
@@ -631,9 +668,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:clickable="true"
                     android:focusable="true"
-                    android:longClickable="true"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/downloadGuideline"
                     app:layout_constraintStart_toStartOf="@+id/leftGuideline"
@@ -689,9 +724,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:clickable="true"
                     android:focusable="true"
-                    android:longClickable="true"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/rightGuideline"

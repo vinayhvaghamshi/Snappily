@@ -16,9 +16,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.os.Build.VERSION;
+
 import androidx.fragment.app.FragmentTransaction;
+
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.util.SparseArray;
 import android.view.Display;
 import android.view.View;
@@ -98,6 +101,8 @@ import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.shortt;
 import com.rd.veuisdk.utils.switchh;
 import com.rd.veuisdk.utils.throwss;
+import com.snappily.configs.AppConfig;
+import com.snappily.core_of_snappily.SDKUtils;
 
 import java.io.File;
 import java.lang.reflect.Method;
@@ -1183,6 +1188,9 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
         if (var1) {
             Intent var7 = new Intent();
             var7.putExtra("edit_result", var2);
+
+            startVideoPlayerForExportedVideo(var2);
+
             VideoEditActivity.this.setResult(0, var7);
             if (null != VideoEditActivity.this.r) {
                 VideoEditActivity.this.r.release();
@@ -1191,11 +1199,11 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
 
             VideoEditActivity.this.finish();
         } else {
-            ArrayList var3 = new ArrayList();
+            ArrayList<MediaObject> var3 = new ArrayList<>();
             int var4 = VideoEditActivity.this.s.size();
 
             for (int var5 = 0; var5 < var4; ++var5) {
-                List var6 = ((Scene) VideoEditActivity.this.s.get(var5)).getAllMedia();
+                List<MediaObject> var6 = ((Scene) VideoEditActivity.this.s.get(var5)).getAllMedia();
                 if (null != var6 && var6.size() > 0) {
                     var3.addAll(var6);
                 }
@@ -1989,6 +1997,9 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
                     if ((Boolean) var1.obj) {
                         Intent var2 = new Intent();
                         var2.putExtra("edit_result", VideoEditActivity.this.T);
+
+                        startVideoPlayerForExportedVideo(VideoEditActivity.this.T);
+
                         VideoEditActivity.this.setResult(-1, var2);
                     } else {
                         VideoEditActivity.this.setResult(0);
@@ -2225,7 +2236,7 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
                 }
             }, VideoEditActivity.this.getString(string.sure), new android.content.DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface var1, int var2) {
-                    VideoEditActivity.this.setResult(1010);
+                    VideoEditActivity.this.setResult(AppConfig.back_press_of_video_edit_activity);
                     VideoEditActivity.this.finish();
                 }
             });
@@ -2424,6 +2435,9 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
                     } else {
                         Intent var2 = new Intent();
                         var2.putExtra("edit_result", VideoEditActivity.this.T);
+
+                        startVideoPlayerForExportedVideo(VideoEditActivity.this.T);
+
                         VideoEditActivity.this.setResult(-1, var2);
                         VideoEditActivity.this.finish();
                     }
@@ -2475,6 +2489,21 @@ public class VideoEditActivity extends BaseActivity implements com.rd.veuisdk.fr
                 }
             }
 
+        }
+    }
+
+    private void startVideoPlayerForExportedVideo(String mediaPath) {
+        if (mediaPath != null) {
+            File destinationFile = new com.snappily.utils.FileUtils().getRealPathOfFile(AppConfig.post_board_download_action_my_creation, new File(mediaPath).getName() + "", this);
+
+            if (new com.snappily.utils.FileUtils().copyFileFromSourceToDestination(this, new File(mediaPath), destinationFile, true)) {
+                SDKUtils.onVideoExport(this, destinationFile.toString());
+                SDKUtils.onPlayVideo(this, destinationFile.toString());
+            } else {
+                Log.d("Hidden", "Error 1");
+            }
+        } else {
+            Log.d("Hidden", "Error 2");
         }
     }
 }

@@ -2,6 +2,7 @@ package com.reload.snappily
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.PendingIntent.getActivity
 import android.content.*
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
@@ -69,6 +70,7 @@ class MainActivity : AppCompatActivity() {
         lateinit var drawer: androidx.drawerlayout.widget.DrawerLayout
     }
 
+    private lateinit var uRelativeLayoutCameraFilters: RelativeLayout
     private lateinit var uRootLayout: ConstraintLayout
     private lateinit var uRootNavigationDarkNess: RelativeLayout
 
@@ -92,7 +94,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+//        window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
 
         /*object : CountDownTimer(30000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
@@ -137,6 +139,11 @@ class MainActivity : AppCompatActivity() {
         fragmentTransaction.commit()*/
 
         setContentView(R.layout.activity_main)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            window.navigationBarColor = this.resources.getColor(R.color.colorNavigationBar)
+            window.statusBarColor = this.resources.getColor(R.color.colorStatusBar)
+        }
 
         setReadyForCamera()
 
@@ -237,6 +244,8 @@ class MainActivity : AppCompatActivity() {
         fuLayout_parent = findViewById<View>(R.id.fuLayout_parent) as LinearLayout
         filter_parent_layout = findViewById<View>(R.id.filter_parent_layout) as LinearLayout
         fuLayout = findViewById<View>(R.id.fuLayout) as LinearLayout
+
+        uRelativeLayoutCameraFilters = findViewById<View>(R.id.uRelativeLayoutCameraFilters) as RelativeLayout
     }
 
     @SuppressLint("WrongConstant")
@@ -254,8 +263,18 @@ class MainActivity : AppCompatActivity() {
             var2.height = -2
             this.mRlFilterList.layoutParams = var2
             MainCameraFragment.bShowFitlerListLayout = true
+
+            uRelativeLayoutCameraFilters.isClickable = true
+            uRelativeLayoutCameraFilters.setOnClickListener {
+                if (MainCameraFragment.bShowFitlerListLayout) {
+                    onFilterListCtrlClick()
+                }
+            }
         } else {
             MainCameraFragment.bShowFitlerListLayout = false
+
+            uRelativeLayoutCameraFilters.setOnClickListener(null)
+            uRelativeLayoutCameraFilters.isClickable = false
         }
 
         var var1: TranslateAnimation?
@@ -368,11 +387,15 @@ class MainActivity : AppCompatActivity() {
                 toDefault()
             }
         }
+
+        ActivateAllBottomNavigationItems()
     }
 
     public fun updateConstraintsFromFragment() {
         if (!Permissions().checkCameraAllPermission(this@MainActivity)) {
-            uImgNavigationChgCamera.visibility = ImageView.VISIBLE
+            uImgNavigationChgCamera.postDelayed(Runnable {
+                uImgNavigationChgCamera.visibility = ImageView.VISIBLE
+            }, 100)
         } else {
             uImgNavigationChgCamera.visibility = ImageView.GONE
         }
@@ -505,6 +528,27 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        if (requestCode == AppConfig.request_Permission_read_external_storage) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                //                    mayRequestLocation();
+            } else {
+                Permissions().RequestReadExternalStorage()
+            }
+            return
+        } else if (requestCode == AppConfig.request_Permission_camera_camera_and_all) {
+//            if (Permissions().checkCameraAllPermission(this@MainActivity)) {
+//                this@MainActivity.recreate()
+            for (fragment in supportFragmentManager.fragments) {
+                fragment.onRequestPermissionsResult(requestCode, permissions, intArrayOf())
+            }
+//            }
+            return
+        } else {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        }
+    }
+
+    /*override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         when (requestCode) {
             AppConfig.request_Permission_read_external_storage -> {
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -518,7 +562,7 @@ class MainActivity : AppCompatActivity() {
             }
             else -> super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         }
-    }
+    }*/
 
     fun customBackPress() {
         if ((System.currentTimeMillis() - Jzvd.CLICK_QUIT_FULLSCREEN_TIME) < Jzvd.FULL_SCREEN_NORMAL_DELAY) {
@@ -545,8 +589,12 @@ class MainActivity : AppCompatActivity() {
                 return
             }
 
-            if (selectedView !== uImgNavigationChgCamera) {
-                updateConstraints(R.layout.layout_custom_navigation_home)
+            if (MainCameraFragment.bShowFitlerListLayout) {
+                onFilterListCtrlClick()
+                return
+
+            } else if (selectedView !== uImgNavigationChgCamera) {
+                updateConstraints(R.layout.layout_custom_navigation_download)
 
                 Jzvd.goOnPlayOnPause()
                 viewPager.currentItem = 1
@@ -606,7 +654,11 @@ class MainActivity : AppCompatActivity() {
             for (fragment in supportFragmentManager.fragments) {
                 fragment.onActivityResult(requestCode, resultCode, data)
             }
-        } else if (resultCode == 1010) {
+        } else if (resultCode == com.snappily.configs.AppConfig.back_press_of_video_edit_activity) {
+            for (fragment in supportFragmentManager.fragments) {
+                fragment.onActivityResult(requestCode, resultCode, data)
+            }
+        } else if (resultCode == com.snappily.configs.AppConfig.back_press_of_video_player_activity) {
             for (fragment in supportFragmentManager.fragments) {
                 fragment.onActivityResult(requestCode, resultCode, data)
             }

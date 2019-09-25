@@ -20,7 +20,8 @@
             android:layout_width="match_parent"
             android:layout_height="450dp"
             android:layout_gravity="center"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp"
             android:foregroundGravity="center"
             android:gravity="center" />
 
