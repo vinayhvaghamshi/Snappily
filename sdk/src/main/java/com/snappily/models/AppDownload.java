@@ -1,4 +1,4 @@
-package com.reload.snappily.models;
+package com.snappily.models;
 
 public class AppDownload {
     public int _id;

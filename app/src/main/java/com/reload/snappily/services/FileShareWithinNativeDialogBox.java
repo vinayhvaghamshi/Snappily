@@ -18,7 +18,7 @@ import com.reload.snappily.R;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.connections.RetrofitConnection;
 import com.reload.snappily.databases.DataProvider;
-import com.reload.snappily.models.AppDownload;
+import com.snappily.models.AppDownload;
 import com.snappily.utils.FileUtils;
 import com.snappily.utils.ImageUtils;
 

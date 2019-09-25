@@ -99,12 +99,15 @@ import com.reload.snappily.camera_music.MainCameraSelectMusicFragment;
 import com.reload.snappily.configs.App;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.configs.AppRegister;
+import com.reload.snappily.databases.DataProvider;
 import com.reload.snappily.services.Permissions;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
 import com.snappily.TempAppConfig;
 import com.snappily.call_backs.ResetCameraCallBacks;
+import com.snappily.call_backs.StoreVideoToLocalCallBacks;
 import com.snappily.core_of_snappily.StartVideoEditor;
+import com.snappily.models.AppDownload;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -621,6 +624,10 @@ public class MainCameraFragment extends Fragment {
         }
 
         com.rd.veuisdk.utils.intt.This(3000, 3);
+
+        ResetCameraCallBacks.setOnResetCameraListener(position -> resetVideo());
+
+        StoreVideoToLocalCallBacks.setOnStoreVideoToLocalCallBacksListener(download -> DataProvider.Companion.getInstance().addToDatabaseNewDownload(download));
     }
 
     private void onCheckLock(boolean var1) {
@@ -2133,7 +2140,7 @@ public class MainCameraFragment extends Fragment {
                     MainActivity.ourContext.onFilterListCtrlClick();
                 } else if (buttonState == 1) {
                     MainActivity.ourContext.onFilterListCtrlClick();
-                }else{
+                } else {
                     MainActivity.ourContext.onFilterListCtrlClick();
                 }
             }
@@ -2223,8 +2230,6 @@ public class MainCameraFragment extends Fragment {
         this.switchRecOrPhotoItemLayout();
         this.switchRecOrPhoto();
         this.InitBtnShootingRatio();
-
-        ResetCameraCallBacks.setOnResetCameraListener(position -> resetVideo());
     }
 
     @SuppressLint("WrongConstant")

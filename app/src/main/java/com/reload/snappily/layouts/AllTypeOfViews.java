@@ -137,7 +137,7 @@ import com.reload.snappily.models.*;
 import com.reload.snappily.services.FileShareWithinNativeDialogBox;
 import com.reload.snappily.services.Permissions;
 import com.reload.snappily.session.SessionManager;
-import com.reload.snappily.models.AppDownload;
+import com.snappily.models.AppDownload;
 import com.snappily.utils.AppUtils;
 import com.snappily.utils.DateUtils;
 

@@ -36,7 +36,7 @@ import com.reload.snappily.MainActivity;
 import com.reload.snappily.R;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.libs.OnTapListener;
-import com.reload.snappily.models.AppDownload;
+import com.snappily.models.AppDownload;
 import com.reload.snappily.models.BestWishesPost;
 import com.reload.snappily.services.FileDownloaderWithinNativeNotificationIntentService;
 

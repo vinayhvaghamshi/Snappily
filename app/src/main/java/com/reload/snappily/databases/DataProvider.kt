@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import com.reload.snappily.adapters.LiveChatAdapter
 import com.reload.snappily.configs.AppConfig
-import com.reload.snappily.models.AppDownload
+import com.snappily.models.AppDownload
 import com.reload.snappily.models.AppMessages
 import com.reload.snappily.models.BestWishesPost
 import com.reload.snappily.models.GalleryWishesPost

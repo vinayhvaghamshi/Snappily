@@ -43,7 +43,7 @@ import com.reload.snappily.adapters.FullScreenActivityForAllTypeOfViewRecyclerVi
 import com.reload.snappily.ads.StoryGoogleInterstitialAds;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.databases.DataProvider;
-import com.reload.snappily.models.AppDownload;
+import com.snappily.models.AppDownload;
 import com.reload.snappily.models.AppFullScreenTypeOfView;
 import com.reload.snappily.services.FileShareWithinNativeDialogBox;
 import com.reload.snappily.services.Permissions;
@@ -287,7 +287,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
 
                 AppDownload appDownload = new AppDownload();
                 appDownload.publisher_name = "WhatsApp status";
-                appDownload.publisher_for_what = "Saved by you.!";
+                appDownload.publisher_for_what = "Saved by me.!";
                 appDownload.data = sourceFileName.toString();
                 appDownload.message = "";
                 appDownload.media_mime_type = AppConfig.media_mime_type;

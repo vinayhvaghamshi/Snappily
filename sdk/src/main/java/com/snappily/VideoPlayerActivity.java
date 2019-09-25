@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Intent;
+import android.media.MediaMetadataRetriever;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
@@ -25,10 +26,13 @@ import com.rd.veuisdk.VideoEditActivity;
 import com.rd.veuisdk.VideoView;
 import com.rd.veuisdk.manager.VideoMetadataRetriever;
 import com.snappily.call_backs.ResetCameraCallBacks;
+import com.snappily.call_backs.StoreVideoToLocalCallBacks;
 import com.snappily.configs.AppConfig;
+import com.snappily.models.AppDownload;
 import com.snappily.services.FileShareWithinNativeDialogBox;
 
 import java.io.File;
+import java.util.Date;
 import java.util.Formatter;
 import java.util.Locale;
 
@@ -73,6 +77,25 @@ public class VideoPlayerActivity extends AppCompatActivity {
         Glide.with(VideoPlayerActivity.this)
                 .load(path)
                 .into(uJzvdStdVideoPlayer.thumbImageView);
+
+        AppDownload appDownload = new AppDownload();
+        appDownload.publisher_name = "My Creation";
+        appDownload.publisher_for_what = "Saved by me.!";
+        appDownload.data = new File(path).toString();
+        appDownload.message = "";
+        appDownload.media_mime_type = "media_mime_type";
+        appDownload.media_mime_type_int = 333;
+
+        MediaMetadataRetriever metaRetriever = new MediaMetadataRetriever();
+        metaRetriever.setDataSource(new File(path).toString());
+        appDownload.width = Integer.parseInt(metaRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
+        appDownload.width = Integer.parseInt(metaRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
+
+        appDownload.status = 1;
+        appDownload.media_url = new File(path).toString();
+        appDownload.time_stamp = new Date().toString();
+        appDownload.type = 1113;
+        StoreVideoToLocalCallBacks.onStoreVideoToLocalCallBacksListener.onStoreVideoToLocalCallBacks(appDownload);
     }
 
     private void onShareCreatedVideo() {
