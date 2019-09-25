@@ -1,7 +1,5 @@
 package com.rd.veuisdk.newww;
 
-import android.util.Log;
-
 import com.snappily.configs.ApiConfig;
 
 public class AppConfig {
@@ -109,7 +107,7 @@ public class AppConfig {
             int start = i * maxLogSize;
             int end = (i + 1) * maxLogSize;
             end = end > message.length() ? message.length() : end;
-            Log.d("MiHidden", message.substring(start, end));
+//            Log.d("MiHidden", message.substring(start, end));
         }
     }
 }

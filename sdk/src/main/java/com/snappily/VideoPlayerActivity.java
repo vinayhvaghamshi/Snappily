@@ -24,6 +24,7 @@ import com.rd.veuisdk.R;
 import com.rd.veuisdk.VideoEditActivity;
 import com.rd.veuisdk.VideoView;
 import com.rd.veuisdk.manager.VideoMetadataRetriever;
+import com.snappily.call_backs.ResetCameraCallBacks;
 import com.snappily.configs.AppConfig;
 import com.snappily.services.FileShareWithinNativeDialogBox;
 
@@ -81,9 +82,11 @@ public class VideoPlayerActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        ResetCameraCallBacks.onResetCameraListener.onResetCamera(10);
+
+        super.onBackPressed();
         this.setResult(AppConfig.back_press_of_video_player_activity);
         Jzvd.goOnPlayOnPause();
-        super.onBackPressed();
     }
 
     @Override

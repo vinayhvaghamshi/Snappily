@@ -11,7 +11,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.rd.veuisdk.MoreMusicActivity;
-//import com.rd.veuisdk.R;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -104,6 +103,7 @@ import com.reload.snappily.services.Permissions;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
 import com.snappily.TempAppConfig;
+import com.snappily.call_backs.ResetCameraCallBacks;
 import com.snappily.core_of_snappily.StartVideoEditor;
 
 import org.jetbrains.annotations.NotNull;
@@ -2124,7 +2124,7 @@ public class MainCameraFragment extends Fragment {
             }
         });
 
-        mBtnBottomLeft = inflaterView.findViewById(id.btnBottomLeft);
+        mBtnBottomLeft = inflaterView.findViewById(R.id.btnBottomLeft);
         this.mTxtBottomLeft = inflaterView.findViewById(id.txtBottomLeft);
 //        this.mBtnBottomLeft.setRepeatClickIntervalTime(30);
         mBtnBottomLeft.setOnClickListener(new OnClickListener() {
@@ -2132,6 +2132,8 @@ public class MainCameraFragment extends Fragment {
                 if (buttonState == 0) {
                     MainActivity.ourContext.onFilterListCtrlClick();
                 } else if (buttonState == 1) {
+                    MainActivity.ourContext.onFilterListCtrlClick();
+                }else{
                     MainActivity.ourContext.onFilterListCtrlClick();
                 }
             }
@@ -2221,6 +2223,8 @@ public class MainCameraFragment extends Fragment {
         this.switchRecOrPhotoItemLayout();
         this.switchRecOrPhoto();
         this.InitBtnShootingRatio();
+
+        ResetCameraCallBacks.setOnResetCameraListener(position -> resetVideo());
     }
 
     @SuppressLint("WrongConstant")
