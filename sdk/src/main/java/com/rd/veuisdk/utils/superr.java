@@ -34,7 +34,7 @@ public class superr {
         try {
             String post = RdHttpClient.post(var0, new NameValuePair[]{new NameValuePair("type", var1), new NameValuePair("appkey", This), new NameValuePair("os", "android"), new NameValuePair("ver", RdVECore.getVersionCode() + "")});
 
-            AppConfig.setEFFECT_URL("MyHIDDEN 2", post.toString() + "");
+//            AppConfig.setEFFECT_URL("MyHIDDEN 2", post.toString() + "");
 //            throw new RuntimeException("Crash!" + post);
             return post;
         } catch (Exception var3) {

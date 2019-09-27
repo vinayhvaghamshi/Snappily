@@ -207,7 +207,8 @@ public class elsee {
                     if1.thing(this.This(optJSONArray));
                 }
                 if (jsonObjectEx.optString("builtIn", "").equals("illusion")) {
-                    if1.This(65557);
+//                    if1.This(65557);
+                    if1.This(65558);
                 } else {
                     final VisualCustomFilter visualCustomFilter = new VisualCustomFilter();
                     String s = jsonObjectEx.optString("fragShader");
@@ -269,7 +270,7 @@ public class elsee {
                         if (null != virtualVideoView) {
                             if1.This(virtualVideoView.registerCustomFilter(visualCustomFilter));
                         } else {
-//                            if1.This(RdVECore.registerCustomFilter(context, visualCustomFilter));
+                            if1.This(RdVECore.registerCustomFilter(context, visualCustomFilter));
                         }
                     } catch (Exception ex) {
                         Log.d("EffectManager", ex.getMessage() + " and " + ex.toString());

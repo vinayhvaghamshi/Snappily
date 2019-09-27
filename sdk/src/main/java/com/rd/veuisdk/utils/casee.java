@@ -98,8 +98,6 @@ public class casee {
                         var8 = (float) ((0.0D + var1.The) / var1.in);
                         var9 = (float) ((0.0D + var1.in - var1.V) / var1.in);
 
-//                        Log.d("Hidden","Okk "+var7);
-
                         var1.This(new RectF(var6, var8, var7, var9));
                     }
 
