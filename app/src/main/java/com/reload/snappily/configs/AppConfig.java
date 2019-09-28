@@ -376,10 +376,14 @@ public class AppConfig {
                             SessionManager.getInstance(ourContext).createLoginSession(0, appUserResult.display_name, appUserResult.phone_number, appUserResult.email_id, appUserResult.user_uid, appUserResult.photo_url);
                             dialog.dismiss();
                             Log.d("Hidden", "Save Data successfully");
-
-                            Toast toast = Toast.makeText(ourContext, "You are logged in with Guest user!..", Toast.LENGTH_SHORT);
-                            toast.setGravity(Gravity.CENTER, 0, 0);
-                            toast.show();
+                            ourContext.runOnUiThread(new Runnable() {
+                                @Override
+                                public void run() {
+                                    Toast toast = Toast.makeText(ourContext, "You are logged in with Guest user!..", Toast.LENGTH_SHORT);
+                                    toast.setGravity(Gravity.CENTER, 0, 0);
+                                    toast.show();
+                                }
+                            });
                         }
                     }
                 }).start();
