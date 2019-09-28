@@ -422,8 +422,6 @@ class DataProvider {
     }
 
     fun setOnlyOneBestWishesPostDataRecordToDatabaseHelper(tempBestWishesPostResults: ArrayList<BestWishesPost.Result>) {
-        com.rd.veuisdk.newww.AppConfig.setGetfaceprop("Heello", Gson().toJson(tempBestWishesPostResults) + "")
-
         val row = ContentValues()
         row.put("data", Gson().toJson(tempBestWishesPostResults))
         uMyDatabase.update("best_wishes_post_local", row, "data_id = 1", null)
@@ -449,8 +447,6 @@ class DataProvider {
     }
 
     fun setOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(tempGalleryPostArrayList: ArrayList<GalleryWishesPost.Result>) {
-        com.rd.veuisdk.newww.AppConfig.setGetfaceprop("Heello", Gson().toJson(tempGalleryPostArrayList) + "")
-
         val row = ContentValues()
         row.put("data", Gson().toJson(tempGalleryPostArrayList))
         uMyDatabase.update("gallery_wishes_post_local", row, "data_id = 1", null)
