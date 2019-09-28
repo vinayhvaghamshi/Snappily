@@ -207,8 +207,8 @@ public class elsee {
                     if1.thing(this.This(optJSONArray));
                 }
                 if (jsonObjectEx.optString("builtIn", "").equals("illusion")) {
-//                    if1.This(65557);
-                    if1.This(65558);
+                    if1.This(65557);
+//                    if1.This(65558);
                 } else {
                     final VisualCustomFilter visualCustomFilter = new VisualCustomFilter();
                     String s = jsonObjectEx.optString("fragShader");
