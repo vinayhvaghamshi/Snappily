@@ -1059,17 +1059,17 @@ public class TrimMediaActivity extends BaseActivity {
             TrimMediaActivity.this.findViewById(id.public_menu_cancel).setBackgroundColor(var5);
         }
 
-        ExtButton var7;
+        androidx.constraintlayout.widget.ConstraintLayout var7;
         if (var4 != null) {
-            var7 = (ExtButton) TrimMediaActivity.this.findViewById(id.ebtnSure);
-            var7.setText(var4);
-            var7.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+            var7 = (androidx.constraintlayout.widget.ConstraintLayout) TrimMediaActivity.this.findViewById(id.ebtnSure);
+//            var7.setText(var4);
+//            var7.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
         }
 
         if (var3 != null) {
-            var7 = (ExtButton) TrimMediaActivity.this.findViewById(id.ebtnCancel);
-            var7.setText(var3);
-            var7.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+            var7 = (androidx.constraintlayout.widget.ConstraintLayout) TrimMediaActivity.this.findViewById(id.ebtnCancel);
+//            var7.setText(var3);
+//            var7.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
         }
 
         TrimMediaActivity.this.word = (CheckBox) TrimMediaActivity.this.findViewById(id.cbTrim1x1);

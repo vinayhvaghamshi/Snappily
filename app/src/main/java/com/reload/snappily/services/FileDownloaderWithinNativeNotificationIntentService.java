@@ -258,6 +258,8 @@ public class FileDownloaderWithinNativeNotificationIntentService extends IntentS
         intent.putExtra("mediaUrl", destinationFile.toString());
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 
+        SDKUtils.onVideoExport(this, destinationFile.toString());
+
         Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
 
         if (AppConfig.post_board_download_action_image.equals(action)) {

@@ -141,7 +141,7 @@ public class AETextActivity extends BaseActivity {
     @SuppressLint("ResourceType")
     protected void onCreate(Bundle var1) {
         super.onCreate(var1);
-        AETextActivity.this.setContentView(layout.activity_edit_ae_text);
+        AETextActivity.this.setContentView(R.layout.activity_edit_ae_text);
         AETextActivity.this.This();
         AETextActivity.this.of = new IntentFilter("action_ttf");
         AETextActivity.this.registerReceiver(AETextActivity.this.i, AETextActivity.this.of);

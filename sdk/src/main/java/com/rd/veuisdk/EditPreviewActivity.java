@@ -117,18 +117,18 @@ public class EditPreviewActivity extends BaseActivity {
     private int we;
     private intt call;
     private iff rose;
-//    private ExtButton By;
-//    private ExtButton any;
+    private ExtButton By;
+    private ExtButton any;
     private ExtButton other;
     private ExtButton word;
     private ExtButton would;
     private ExtButton smell;
-//    private ExtButton as;
+    private ExtButton as;
     private ExtButton sweet;
     private ExtButton Romeo;
     private ExtButton and;
     private ExtButton Juliet;
-//    private ExtButton b;
+    private ExtButton b;
     private ExtButton c;
     private TextView d;
     private ExtButton e;
@@ -166,11 +166,12 @@ public class EditPreviewActivity extends BaseActivity {
     private boolean O;
     private boolean P;
     private OnSeekBarChangeListener Q;
-    private com.rd.veuisdk.dooo.neww.doo Rr;
+    private com.rd.veuisdk.dooo.neww.doo R;
     private com.rd.veuisdk.ui.DraggableAddGridView.iff S;
     private boolean T;
     private BroadcastReceiver U;
 
+    @SuppressLint("WrongConstant")
     public EditPreviewActivity() {
         EditPreviewActivity.this.which = new OnItemClickListener() {
             private long thing;
@@ -190,7 +191,6 @@ public class EditPreviewActivity extends BaseActivity {
         };
         EditPreviewActivity.this.we = -1;
         EditPreviewActivity.this.call = new intt() {
-            @SuppressLint("WrongConstant")
             public void This(int var1, final View var2) {
                 EditPreviewActivity.this.k.This((iff) null);
                 EditPreviewActivity.this.k.This((com.rd.veuisdk.ui.DraggedView.doo) null);
@@ -240,7 +240,6 @@ public class EditPreviewActivity extends BaseActivity {
             }
         };
         EditPreviewActivity.this.rose = new iff() {
-            @SuppressLint("WrongConstant")
             public void This() {
                 if (EditPreviewActivity.this.we != -1) {
                     if (EditPreviewActivity.this.j.getVisibility() == 0) {
@@ -261,7 +260,6 @@ public class EditPreviewActivity extends BaseActivity {
 
             }
 
-            @SuppressLint("WrongConstant")
             public void thing() {
                 if (EditPreviewActivity.this.j.getVisibility() == 0) {
                     EditPreviewActivity.this.j.setVisibility(8);
@@ -444,7 +442,6 @@ public class EditPreviewActivity extends BaseActivity {
                 return false;
             }
 
-            @SuppressLint("WrongConstant")
             public void onPlayerCompletion() {
                 EditPreviewActivity.this.is.setImageResource(drawable.btn_play);
                 if (!EditPreviewActivity.this.of.of()) {
@@ -504,7 +501,6 @@ public class EditPreviewActivity extends BaseActivity {
                 if (this.thing) {
                     EditPreviewActivity.this.Tempest();
                 }
-
             }
 
             public void onStartTrackingTouch(SeekBar var1) {
@@ -514,19 +510,17 @@ public class EditPreviewActivity extends BaseActivity {
                 } else {
                     this.thing = false;
                 }
-
             }
 
-            @SuppressLint("SetTextI18n")
             public void onProgressChanged(SeekBar var1, int var2, boolean var3) {
                 if (var3) {
                     EditPreviewActivity.this.method.setText(EditPreviewActivity.this.I(var2) + "/" + EditPreviewActivity.this.I(switchh.This(EditPreviewActivity.this.yet.getDuration())));
                     EditPreviewActivity.this.yet.seekTo(switchh.This(var2));
                 }
-
             }
         };
-        EditPreviewActivity.this.Rr = new com.rd.veuisdk.dooo.neww.doo() {
+
+        EditPreviewActivity.this.R = new com.rd.veuisdk.dooo.neww.doo() {
             public void This(int var1) {
                 if (EditPreviewActivity.this.darkness.getCount() == 1) {
                     int var2 = string.just_only_one_scene;
@@ -552,7 +546,6 @@ public class EditPreviewActivity extends BaseActivity {
                 } else {
                     EditPreviewActivity.this.onCreateDialog(3).show();
                 }
-
             }
 
             public boolean thing(int var1) {
@@ -569,8 +562,8 @@ public class EditPreviewActivity extends BaseActivity {
                 }
             }
         };
+
         EditPreviewActivity.this.S = new com.rd.veuisdk.ui.DraggableAddGridView.iff() {
-            @SuppressLint("WrongConstant")
             public void This(int var1) {
                 EditPreviewActivity.this.w = var1 + 1;
                 EditPreviewActivity.this.name.setVisibility(8);
@@ -597,7 +590,6 @@ public class EditPreviewActivity extends BaseActivity {
                     EditPreviewActivity.this.T = false;
                     EditPreviewActivity.this.be();
                 }
-
             }
 
             public void This(ArrayList<Scene> var1, int var2) {
@@ -605,6 +597,7 @@ public class EditPreviewActivity extends BaseActivity {
                 EditPreviewActivity.this.thing(var2);
             }
         };
+
         EditPreviewActivity.this.T = true;
         EditPreviewActivity.this.U = new BroadcastReceiver() {
             public void onReceive(Context var1, Intent var2) {
@@ -614,7 +607,6 @@ public class EditPreviewActivity extends BaseActivity {
                         EditPreviewActivity.this.This(var2);
                     }
                 }
-
             }
         };
     }
@@ -631,7 +623,7 @@ public class EditPreviewActivity extends BaseActivity {
 
     protected void onCreate(Bundle var1) {
         super.onCreate(var1);
-        EditPreviewActivity.this.setContentView(R.layout.activity_edit_preview);
+        EditPreviewActivity.this.setContentView(layout.activity_edit_preview);
         int var2 = EditPreviewActivity.this.getIntent().getIntExtra("intent_extra_short_id", -1);
         Intent var3 = EditPreviewActivity.this.getIntent();
         EditPreviewActivity.this.s = SdkEntry.getSdkService().of();
@@ -664,7 +656,7 @@ public class EditPreviewActivity extends BaseActivity {
         EditPreviewActivity.this.i = EditPreviewActivity.this.s.useCustomAlbum;
         EditPreviewActivity.this.mine = 0.0F;
         EditPreviewActivity.this.darkness = new neww(EditPreviewActivity.this, EditPreviewActivity.this.getLayoutInflater());
-        EditPreviewActivity.this.darkness.This(EditPreviewActivity.this.Rr);
+        EditPreviewActivity.this.darkness.This(EditPreviewActivity.this.R);
         IntentFilter var4 = new IntentFilter();
         var4.addAction("album_customize");
         EditPreviewActivity.this.registerReceiver(EditPreviewActivity.this.U, var4);
@@ -678,12 +670,14 @@ public class EditPreviewActivity extends BaseActivity {
 
         EditPreviewActivity.this.I = var3.getStringExtra("temp_file");
         EditPreviewActivity.this.darkness();
+
         EditPreviewActivity.this.acknowledge = new bytee(EditPreviewActivity.this);
         EditPreviewActivity.this.acknowledge.setOnDismissListener(new OnDismissListener() {
             public void onDismiss(DialogInterface var1) {
                 EditPreviewActivity.this.thisss();
             }
         });
+
         EditPreviewActivity.this.Hamlet.This(EditPreviewActivity.this.Though);
         if (EditPreviewActivity.this.s.isHideSort()) {
             EditPreviewActivity.this.Hamlet.of(true);
@@ -752,7 +746,6 @@ public class EditPreviewActivity extends BaseActivity {
             EditPreviewActivity.this.in.setProgress(switchh.This(var1));
             EditPreviewActivity.this.method.setText(EditPreviewActivity.this.I(switchh.This(EditPreviewActivity.this.yet.getCurrentPosition())) + "/" + EditPreviewActivity.this.I(EditPreviewActivity.this.What));
         }
-
     }
 
     private void thing(int var1) {
@@ -809,25 +802,25 @@ public class EditPreviewActivity extends BaseActivity {
         EditPreviewActivity.this.word.setVisibility(8);
         EditPreviewActivity.this.c.setVisibility(EditPreviewActivity.this.s.isHideMix() ? 8 : 0);
         EditPreviewActivity.this.Romeo.setVisibility(EditPreviewActivity.this.s.isHideFilter() ? 8 : 0);
-//        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
+        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
         EditPreviewActivity.this.Juliet.setVisibility(EditPreviewActivity.this.s.isHideFilter() ? 8 : 0);
         EditPreviewActivity.this.other.setVisibility(EditPreviewActivity.this.s.isHideSpeed() ? 8 : 0);
         EditPreviewActivity.this.smell.setVisibility(EditPreviewActivity.this.s.isHideEdit() ? 8 : 0);
-//        EditPreviewActivity.this.By.setVisibility(EditPreviewActivity.this.s.isHideTrim() ? 8 : 0);
-//        EditPreviewActivity.this.any.setVisibility(EditPreviewActivity.this.s.isHideSplit() ? 8 : 0);
-//        EditPreviewActivity.this.as.setVisibility(EditPreviewActivity.this.s.isHideReverse() ? 8 : 0);
+        EditPreviewActivity.this.By.setVisibility(EditPreviewActivity.this.s.isHideTrim() ? 8 : 0);
+        EditPreviewActivity.this.any.setVisibility(EditPreviewActivity.this.s.isHideSplit() ? 8 : 0);
+        EditPreviewActivity.this.as.setVisibility(EditPreviewActivity.this.s.isHideReverse() ? 8 : 0);
         EditPreviewActivity.this.and.setVisibility(EditPreviewActivity.this.s.isHideCopy() ? 8 : 0);
     }
 
     @SuppressLint("WrongConstant")
     private void This(boolean var1) {
-//        EditPreviewActivity.this.any.setVisibility(8);
+        EditPreviewActivity.this.any.setVisibility(8);
         EditPreviewActivity.this.other.setVisibility(8);
         EditPreviewActivity.this.c.setVisibility(EditPreviewActivity.this.s.isHideMix() ? 8 : 0);
-//        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
-//        EditPreviewActivity.this.as.setVisibility(8);
+        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
+        EditPreviewActivity.this.as.setVisibility(8);
         EditPreviewActivity.this.would.setVisibility(var1 ? 0 : 8);
-//        EditPreviewActivity.this.By.setVisibility(8);
+        EditPreviewActivity.this.By.setVisibility(8);
         if (var1) {
             EditPreviewActivity.this.smell.setVisibility(8);
             EditPreviewActivity.this.word.setVisibility(8);
@@ -852,19 +845,19 @@ public class EditPreviewActivity extends BaseActivity {
         EditPreviewActivity.this.in = (RdSeekBar) EditPreviewActivity.this.findViewById(id.sbPreview);
         EditPreviewActivity.this.t = (RelativeLayout) EditPreviewActivity.this.findViewById(id.rlSplitView);
         EditPreviewActivity.this.Hamlet = (DraggableAddGridView) EditPreviewActivity.this.findViewById(id.gridVideosDstArray);
-        EditPreviewActivity.this.II = EditPreviewActivity.this.findViewById(R.id.preview_edit_layout);
+        EditPreviewActivity.this.II = EditPreviewActivity.this.findViewById(id.preview_edit_layout);
         EditPreviewActivity.this.ii = EditPreviewActivity.this.findViewById(id.split_layout);
-//        EditPreviewActivity.this.By = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_trim);
-        EditPreviewActivity.this.Romeo = (ExtButton) EditPreviewActivity.this.findViewById(R.id.preview_filter);
-//        EditPreviewActivity.this.b = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_effect);
+        EditPreviewActivity.this.By = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_trim);
+        EditPreviewActivity.this.Romeo = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_filter);
+        EditPreviewActivity.this.b = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_effect);
         EditPreviewActivity.this.c = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_mix);
-//        EditPreviewActivity.this.any = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_spilt);
+        EditPreviewActivity.this.any = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_spilt);
         EditPreviewActivity.this.other = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_speed);
         EditPreviewActivity.this.word = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_duration);
         EditPreviewActivity.this.would = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_text);
         EditPreviewActivity.this.smell = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_edit);
-//        EditPreviewActivity.this.as = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_reverse);
-        EditPreviewActivity.this.sweet = (ExtButton) EditPreviewActivity.this.findViewById(R.id.preview_transition_menu);
+        EditPreviewActivity.this.as = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_reverse);
+        EditPreviewActivity.this.sweet = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_transition_menu);
         EditPreviewActivity.this.and = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_copy);
         EditPreviewActivity.this.Juliet = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_toning);
         EditPreviewActivity.this.d = (TextView) EditPreviewActivity.this.findViewById(id.tvTitle);
@@ -911,7 +904,7 @@ public class EditPreviewActivity extends BaseActivity {
         EditPreviewActivity.this.f.setText("");
         if (EditPreviewActivity.this.s.isEnableWizard()) {
             EditPreviewActivity.this.f.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
-            EditPreviewActivity.this.f.setText(R.string.next_step);
+            EditPreviewActivity.this.f.setText(string.next_step);
             EditPreviewActivity.this.f.setTextColor(EditPreviewActivity.this.getResources().getColor(color.main_orange));
         } else {
             EditPreviewActivity.this.f.setCompoundDrawablesWithIntrinsicBounds(drawable.public_menu_sure, 0, 0, 0);
@@ -1046,7 +1039,7 @@ public class EditPreviewActivity extends BaseActivity {
                         }
                     } else {
                         Intent var11;
-                        if (var2 == R.id.preview_edit) {
+                        if (var2 == id.preview_edit) {
                             var11 = new Intent();
                             var11.setClass(EditPreviewActivity.this, CropRotateMirrorActivity.class);
                             var11.putExtra("intent_extra_scene", var3);
@@ -1210,7 +1203,6 @@ public class EditPreviewActivity extends BaseActivity {
                     }
                 }
             }
-
         }
     }
 
@@ -1768,7 +1760,6 @@ public class EditPreviewActivity extends BaseActivity {
         if (EditPreviewActivity.this.there != null) {
             This = (float) ((double) var1 / ((double) var2 + 0.0D));
         }
-
     }
 
     @SuppressLint("WrongConstant")
@@ -1860,7 +1851,6 @@ public class EditPreviewActivity extends BaseActivity {
             EditPreviewActivity.this.From = EditPreviewActivity.this.yet.isPlaying();
             EditPreviewActivity.this.V();
         }
-
     }
 
     protected void onResume() {
@@ -1911,7 +1901,6 @@ public class EditPreviewActivity extends BaseActivity {
             } else {
                 EditPreviewActivity.this.is.setVisibility(0);
             }
-
         }
     }
 

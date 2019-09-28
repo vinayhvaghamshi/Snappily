@@ -189,5 +189,4 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.rd.fullscreen" />
     </application>
-
 </manifest>
