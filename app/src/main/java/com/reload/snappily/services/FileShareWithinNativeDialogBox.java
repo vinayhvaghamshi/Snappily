@@ -18,6 +18,7 @@ import com.reload.snappily.R;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.connections.RetrofitConnection;
 import com.reload.snappily.databases.DataProvider;
+import com.snappily.core_of_snappily.SDKUtils;
 import com.snappily.models.AppDownload;
 import com.snappily.utils.FileUtils;
 import com.snappily.utils.ImageUtils;
@@ -144,6 +145,7 @@ public class FileShareWithinNativeDialogBox {
                 MainActivity.ourContext.startActivity(Intent.createChooser(sharingIntent, "Share with"));
             }
         }
+        SDKUtils.onVideoExport(MainActivity.ourContext, destinationFile.toString());
     }
 
     public void ShareWithinTextMessageOnly(String message, Context context) {

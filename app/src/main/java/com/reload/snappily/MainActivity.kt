@@ -645,9 +645,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == AppConfig.RC_SIGN_IN_GOOGLE && resultCode == Activity.RESULT_OK) {
-            val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+        if (requestCode == AppConfig.RC_SIGN_IN_GOOGLE) {
             try {
+                val task = GoogleSignIn.getSignedInAccountFromIntent(data)
                 val account = task.getResult(ApiException::class.java)
                 firebaseAuthWithGoogle(account!!)
             } catch (e: ApiException) {
@@ -741,7 +741,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onFailure(call: Call<AppUser.Result>, t: Throwable) {
-                Log.d("Hidden", t.message + " raj and " + t.toString() + " and " + call.toString())
+                Log.d("Hidden", t.message + "and " + t.toString() + " and " + call.toString())
             }
         })
     }

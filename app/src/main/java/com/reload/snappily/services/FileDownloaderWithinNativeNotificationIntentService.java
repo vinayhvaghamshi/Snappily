@@ -28,6 +28,7 @@ import com.reload.snappily.R;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.connections.RetrofitConnection;
 import com.reload.snappily.databases.DataProvider;
+import com.snappily.core_of_snappily.SDKUtils;
 import com.snappily.models.AppDownload;
 import com.snappily.utils.FileUtils;
 import com.snappily.utils.ImageUtils;
@@ -298,6 +299,7 @@ public class FileDownloaderWithinNativeNotificationIntentService extends IntentS
             appDownload.media_url = destinationFile;
             appDownload.time_stamp = new Date().toString();
             DataProvider.Companion.getInstance().addToDatabaseNewDownload(appDownload);
+            SDKUtils.onVideoExport(MainActivity.ourContext, destinationFile);
         } catch (Exception ex) {
             new Handler(Looper.getMainLooper()).post(new Runnable() {
                 @Override

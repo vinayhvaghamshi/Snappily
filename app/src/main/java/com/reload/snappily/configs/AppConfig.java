@@ -21,10 +21,14 @@ package com.reload.snappily.configs;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.text.method.LinkMovementMethod;
+import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -34,14 +38,24 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity;
 import com.reload.snappily.MainActivity;
 import com.reload.snappily.R;
+import com.reload.snappily.connections.RetrofitConnection;
 import com.reload.snappily.libs.AdvTextView;
 import com.reload.snappily.libs.AdvTextViewUtils;
 import com.reload.snappily.libs.OnTapListener;
 import com.reload.snappily.models.AppFullScreenTypeOfView;
 import com.reload.snappily.models.AppMessageSuggestion;
+import com.reload.snappily.models.AppUser;
 import com.reload.snappily.models.GalleryWishesPost;
+import com.reload.snappily.session.SessionManager;
+
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Date;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class AppConfig {
     //
@@ -260,7 +274,7 @@ public class AppConfig {
         ((Button) view.findViewById(R.id.uBtnQuickLogin)).setOnClickListener(new OnTapListener() {
             @Override
             public void onTapClick(View v) {
-//                Toast.makeText(context, "Okkk", Toast.LENGTH_SHORT).show();
+                setDataOnDatabase(MainActivity.ourContext, MainActivity.ourContext.dialog, "GloAkz developer", "activity.main@gmail.com", "9921880475", "asdasdasd_asdasd_11asd1_dasd", "sdasfasf_asd", "sasfsfsdfdfsd111sda", "", new Date().toString(), 1);
             }
         });
 
@@ -309,7 +323,7 @@ public class AppConfig {
         ((Button) view.findViewById(R.id.uBtnQuickLogin)).setOnClickListener(new OnTapListener() {
             @Override
             public void onTapClick(View v) {
-//                Toast.makeText(context, "Okkk", Toast.LENGTH_SHORT).show();
+                setDataOnDatabase(GalleryWishesFullScreenOnlyVideoActivity.ourContext, GalleryWishesFullScreenOnlyVideoActivity.ourContext.dialog, "GloAkz developer", "activity.GalleryWishesFullScreenOnlyVideo@gmail.com", "9921880475", "asdasdasd_asdasd_11asd1_dasd", "sdasfasf_asd", "sasfsfsdfdfsd111sda", "", new Date().toString(), 1);
             }
         });
 
@@ -338,5 +352,43 @@ public class AppConfig {
 
         GalleryWishesFullScreenOnlyVideoActivity.ourContext.dialog.setContentView(view);
         GalleryWishesFullScreenOnlyVideoActivity.ourContext.dialog.show();
+    }
+
+    private static void setDataOnDatabase(AppCompatActivity ourContext, BottomSheetDialog dialog, String display_name, String email_id, String phone_number, String firebase_token_id, String firebase_instance_id, String user_uid, String photo_url, String timestamp, int status) {
+        AppUser.Result appUserResult = new AppUser.Result();
+        appUserResult.display_name = display_name;
+        appUserResult.email_id = email_id;
+        appUserResult.phone_number = phone_number;
+        appUserResult.firebase_token_id = firebase_token_id;
+        appUserResult.firebase_instance_id = firebase_instance_id;
+        appUserResult.user_uid = user_uid;
+        appUserResult.photo_url = photo_url;
+        appUserResult.timestamp = timestamp;
+        appUserResult.status = status;
+
+        new RetrofitConnection(com.snappily.configs.ApiConfig.api_server_remote_url).userCreateOrUpdate(appUserResult).enqueue(new Callback<AppUser.Result>() {
+            @Override
+            public void onResponse(@NotNull Call<AppUser.Result> call, @NotNull Response<AppUser.Result> response) {
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (response.isSuccessful()) {
+                            SessionManager.getInstance(ourContext).createLoginSession(0, appUserResult.display_name, appUserResult.phone_number, appUserResult.email_id, appUserResult.user_uid, appUserResult.photo_url);
+                            dialog.dismiss();
+                            Log.d("Hidden", "Save Data successfully");
+
+                            Toast toast = Toast.makeText(ourContext, "You are logged in with Guest user!..", Toast.LENGTH_SHORT);
+                            toast.setGravity(Gravity.CENTER, 0, 0);
+                            toast.show();
+                        }
+                    }
+                }).start();
+            }
+
+            @Override
+            public void onFailure(@NotNull Call<AppUser.Result> call, @NotNull Throwable t) {
+                Log.d("Hidden", t.getMessage() + " and " + t.toString() + " and " + call.toString());
+            }
+        });
     }
 }

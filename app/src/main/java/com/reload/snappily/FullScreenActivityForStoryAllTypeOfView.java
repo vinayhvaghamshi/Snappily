@@ -43,6 +43,7 @@ import com.reload.snappily.adapters.FullScreenActivityForAllTypeOfViewRecyclerVi
 import com.reload.snappily.ads.StoryGoogleInterstitialAds;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.databases.DataProvider;
+import com.snappily.core_of_snappily.SDKUtils;
 import com.snappily.models.AppDownload;
 import com.reload.snappily.models.AppFullScreenTypeOfView;
 import com.reload.snappily.services.FileShareWithinNativeDialogBox;
@@ -187,7 +188,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
                                 saveStoriesForPermanent(new File(appFullScreenTypeOfViews.get(uMediaPositionForTheSaveAndOtherOperation).media_url), uMediaURIlForTheSaveAndOtherOperation, uMediaPositionForTheSaveAndOtherOperation, AppConfig.story_for_picture);
                                 readyAllViewForNewAction(onPageSelected, false);
                             } else {
-                                Toast toast = Toast.makeText(MainActivity.ourContext, getResources().getString(R.string.try_again_later), Toast.LENGTH_SHORT);
+                                Toast toast = Toast.makeText(FullScreenActivityForStoryAllTypeOfView.ourContext, getResources().getString(R.string.try_again_later), Toast.LENGTH_SHORT);
                                 toast.setGravity(Gravity.CENTER, 0, 0);
                                 toast.show();
                             }
@@ -196,7 +197,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
                                 saveStoriesForPermanent(new File(appFullScreenTypeOfViews.get(uMediaPositionForTheSaveAndOtherOperation).media_url), uMediaURIlForTheSaveAndOtherOperation, uMediaPositionForTheSaveAndOtherOperation, AppConfig.story_for_video);
                                 readyAllViewForNewAction(onPageSelected, false);
                             } else {
-                                Toast toast = Toast.makeText(MainActivity.ourContext, getResources().getString(R.string.try_again_later), Toast.LENGTH_SHORT);
+                                Toast toast = Toast.makeText(FullScreenActivityForStoryAllTypeOfView.ourContext, getResources().getString(R.string.try_again_later), Toast.LENGTH_SHORT);
                                 toast.setGravity(Gravity.CENTER, 0, 0);
                                 toast.show();
                             }
@@ -258,7 +259,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
     private void saveStoriesForPermanent(File sourceFileName, Uri uMediaURIlForTheSaveAndOtherOperation, int uMediaPositionForTheSaveAndOtherOperation, int story_for) {
         if (story_for == AppConfig.story_for_picture) {
             File destinationFile = new FileUtils().getRealPathOfFile(AppConfig.action_download_image, sourceFileName.getName() + "", this);
-            if (new FileUtils().copyFileFromSourceToDestination(MainActivity.ourContext, sourceFileName, destinationFile, false)) {
+            if (new FileUtils().copyFileFromSourceToDestination(FullScreenActivityForStoryAllTypeOfView.ourContext, sourceFileName, destinationFile, false)) {
 //                Log.d("Hidden", file.toString() + " AND " + destinationFile);
 
                 AppDownload appDownload = new AppDownload();
@@ -276,13 +277,15 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
                 appDownload.type = AppConfig.post_board_downloaded_image;
                 DataProvider.Companion.getInstance().addToDatabaseNewDownload(appDownload);
 
-                Toast toast = Toast.makeText(MainActivity.ourContext, "WhatsApp Image status saved...", Toast.LENGTH_SHORT);
+                Toast toast = Toast.makeText(FullScreenActivityForStoryAllTypeOfView.ourContext, "WhatsApp Image status saved...", Toast.LENGTH_SHORT);
                 toast.setGravity(Gravity.CENTER, 0, 0);
                 toast.show();
+
+                SDKUtils.onVideoExport(FullScreenActivityForStoryAllTypeOfView.ourContext, destinationFile.toString());
             }
         } else if (story_for == AppConfig.story_for_video) {
             File destinationFile = new FileUtils().getRealPathOfFile(AppConfig.action_download_video, sourceFileName.getName() + "", this);
-            if (new FileUtils().copyFileFromSourceToDestination(MainActivity.ourContext, sourceFileName, destinationFile, false)) {
+            if (new FileUtils().copyFileFromSourceToDestination(FullScreenActivityForStoryAllTypeOfView.ourContext, sourceFileName, destinationFile, false)) {
 //                Log.d("Hidden", file.toString() + " AND " + destinationFile);
 
                 AppDownload appDownload = new AppDownload();
@@ -300,12 +303,14 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
                 appDownload.type = AppConfig.post_board_downloaded_video;
                 DataProvider.Companion.getInstance().addToDatabaseNewDownload(appDownload);
 
-                Toast toast = Toast.makeText(MainActivity.ourContext, "WhatsApp Video status saved...", Toast.LENGTH_SHORT);
+                Toast toast = Toast.makeText(FullScreenActivityForStoryAllTypeOfView.ourContext, "WhatsApp Video status saved...", Toast.LENGTH_SHORT);
                 toast.setGravity(Gravity.CENTER, 0, 0);
                 toast.show();
+
+                SDKUtils.onVideoExport(FullScreenActivityForStoryAllTypeOfView.ourContext, destinationFile.toString());
             }
         } else {
-            Toast toast = Toast.makeText(MainActivity.ourContext, getResources().getString(R.string.try_again_later), Toast.LENGTH_SHORT);
+            Toast toast = Toast.makeText(FullScreenActivityForStoryAllTypeOfView.ourContext, getResources().getString(R.string.try_again_later), Toast.LENGTH_SHORT);
             toast.setGravity(Gravity.CENTER, 0, 0);
             toast.show();
         }
@@ -844,7 +849,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
                     .load(uri).apply(new RequestOptions().optionalCenterCrop())
                     .into(uImgFullScreenStoryForVideoThumbnail);*//*
 
-            exoPlayer = ExoPlayerFactory.newSimpleInstance(MainActivity.ourContext);
+            exoPlayer = ExoPlayerFactory.newSimpleInstance(FullScreenActivityForStoryAllTypeOfView.ourContext);
 
 //            exoPlayer.addListener(eventListener);
 //            exoPlayer.release();

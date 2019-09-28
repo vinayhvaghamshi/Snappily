@@ -54,7 +54,6 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity {
-
     public BottomSheetDialog dialog;
     private RecyclerView uRecycleViewGalleryWishesFullScreenOnlyVideo;
     @SuppressLint("StaticFieldLeak")
@@ -267,8 +266,8 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         if (requestCode == AppConfig.RC_SIGN_IN_GOOGLE) {
-            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
             try {
+                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
                 GoogleSignInAccount account = task.getResult(ApiException.class);
                 firebaseAuthWithGoogle(account);
             } catch (ApiException e) {
