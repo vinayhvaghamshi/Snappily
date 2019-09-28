@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import android.util.Log
+import com.google.gson.Gson
 import com.reload.snappily.adapters.LiveChatAdapter
 import com.reload.snappily.configs.AppConfig
 import com.snappily.models.AppDownload
@@ -15,7 +16,8 @@ import com.snappily.databases.DatabaseHelper
 import com.snappily.utils.DateUtils
 import com.snappily.utils.DateUtils.getCurrentTimeSpan
 import org.json.JSONArray
-import java.util.ArrayList
+import com.google.gson.reflect.TypeToken
+
 
 /*
  * Created by Administer on 24 December 2018.
@@ -400,6 +402,60 @@ class DataProvider {
         this.onBottomReachedListener = onBottomReachedListener
     }
 
+    fun getOnlyOneBestWishesPostDataRecordToDatabaseHelper(): ArrayList<BestWishesPost.Result> {
+        val tempBestWishesPostResults = ArrayList<BestWishesPost.Result>()
+
+        objDatabaseHelper()
+        val sql = "SELECT * FROM best_wishes_post_local"
+        @SuppressLint("Recycle")
+        val c = uMyDatabase.rawQuery(sql, null)
+        if (c.count == 0) {
+            Log.d(hashTag, "No record found from @DOWNLOAD")
+        } else {
+            while (c.moveToNext()) {
+                return Gson().fromJson(c.getString(2), object : TypeToken<ArrayList<BestWishesPost.Result>>() {
+                }.type)
+            }
+        }
+
+        return tempBestWishesPostResults
+    }
+
+    fun setOnlyOneBestWishesPostDataRecordToDatabaseHelper(tempBestWishesPostResults: ArrayList<BestWishesPost.Result>) {
+        com.rd.veuisdk.newww.AppConfig.setGetfaceprop("Heello", Gson().toJson(tempBestWishesPostResults) + "")
+
+        val row = ContentValues()
+        row.put("data", Gson().toJson(tempBestWishesPostResults))
+        uMyDatabase.update("best_wishes_post_local", row, "data_id = 1", null)
+    }
+
+    fun getOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(): ArrayList<GalleryWishesPost.Result> {
+        val tempGalleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
+
+        objDatabaseHelper()
+        val sql = "SELECT * FROM gallery_wishes_post_local"
+        @SuppressLint("Recycle")
+        val c = uMyDatabase.rawQuery(sql, null)
+        if (c.count == 0) {
+            Log.d(hashTag, "No record found from @DOWNLOAD")
+        } else {
+            while (c.moveToNext()) {
+                return Gson().fromJson(c.getString(2), object : TypeToken<ArrayList<GalleryWishesPost.Result>>() {
+                }.type)
+            }
+        }
+
+        return tempGalleryPostArrayList
+    }
+
+    fun setOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(tempGalleryPostArrayList: ArrayList<GalleryWishesPost.Result>) {
+        com.rd.veuisdk.newww.AppConfig.setGetfaceprop("Heello", Gson().toJson(tempGalleryPostArrayList) + "")
+
+        val row = ContentValues()
+        row.put("data", Gson().toJson(tempGalleryPostArrayList))
+        uMyDatabase.update("gallery_wishes_post_local", row, "data_id = 1", null)
+    }
+
     fun setRecordForBestWishesPostFromDatabaseHelper(appPost: BestWishesPost.Result) {
         objDatabaseHelper()
         val sql = "SELECT * FROM best_wishes_post WHERE post_id=" + appPost._id
@@ -422,7 +478,7 @@ class DataProvider {
                 } else {
                     row.put("post_id_value", 0)
                 }
-                uMyDatabase.update("best_wishes_post", row, "post_id=" + appPost._id, null);
+                uMyDatabase.update("best_wishes_post", row, "post_id=" + appPost._id, null)
             }
         }
     }
@@ -440,7 +496,7 @@ class DataProvider {
             Log.d(hashTag, "No record found from @DOWNLOAD")
         } else {
             while (c.moveToNext()) {
-                returnHashMap[c.getLong(1)] = c.getInt(2);
+                returnHashMap[c.getLong(1)] = c.getInt(2)
             }
         }
 

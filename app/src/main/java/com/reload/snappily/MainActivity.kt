@@ -70,6 +70,8 @@ class MainActivity : AppCompatActivity() {
         lateinit var drawer: androidx.drawerlayout.widget.DrawerLayout
     }
 
+    private var onRecordingVideo: Boolean = false
+
     private lateinit var uRelativeLayoutCameraFilters: RelativeLayout
     private lateinit var uRootLayout: ConstraintLayout
     private lateinit var uRootNavigationDarkNess: RelativeLayout
@@ -465,16 +467,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onStop() {
-        Jzvd.backPress()
         super.onStop()
-    }
-
-    override fun onDestroy() {
         Jzvd.backPress()
-        super.onDestroy()
     }
 
     private val hashTag: String? = MainActivity::class.java.simpleName
+
+    override fun onPause() {
+        super.onPause()
+        Jzvd.goOnPlayOnPause()
+    }
 
     override fun onStart() {
         super.onStart()
@@ -589,7 +591,9 @@ class MainActivity : AppCompatActivity() {
                 return
             }
 
-            if (MainCameraFragment.bShowFitlerListLayout) {
+            if (onRecordingVideo) {
+                return
+            } else if (MainCameraFragment.bShowFitlerListLayout) {
                 onFilterListCtrlClick()
                 return
 
@@ -743,11 +747,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun ActivateAllBottomNavigationItems() {
+        onRecordingVideo = false
+
         uRootLayout.visibility = ConstraintLayout.VISIBLE
         uRootNavigationDarkNess.visibility = RelativeLayout.VISIBLE
     }
 
     fun DeactivateAllBottomNavigationItems() {
+        onRecordingVideo = true
+
         uRootLayout.visibility = ConstraintLayout.GONE
         uRootNavigationDarkNess.visibility = RelativeLayout.GONE
     }

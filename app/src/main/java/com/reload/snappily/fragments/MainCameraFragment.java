@@ -743,12 +743,13 @@ public class MainCameraFragment extends Fragment {
     }
 
     @SuppressLint("WrongConstant")
+    @Override
     public void onRequestPermissionsResult(int var1, String[] var2, int[] var3) {
         switch (var1) {
             case 1:
                 for (int var4 = 0; var4 < var2.length; ++var4) {
                     if (var3[var4] != 0) {
-                        if (var2[var4] == "android.permission.CAMERA") {
+                        if (var2[var4].equals("android.permission.CAMERA")) {
                             this.onAutoToast(null, this.getString(string.permission_camera_error));
                         } else {
                             this.onAutoToast(null, this.getString(string.permission_audio_error));
@@ -761,11 +762,8 @@ public class MainCameraFragment extends Fragment {
                 }
             case AppConfig.request_Permission_camera_camera_and_all:
                 if (new Permissions().checkCameraAllPermission(getActivity(), this)) {
-                    Log.d("Hidden90", "if");
                     getFragmentManager().beginTransaction().detach(this).attach(this).commit();
                     MainActivity.ourContext.updateConstraintsFromFragment();
-                } else {
-                    Log.d("Hidden90", "else");
                 }
 
                 /*if (var3.length > 0 && var3[0] == PackageManager.PERMISSION_GRANTED) {
@@ -775,6 +773,7 @@ public class MainCameraFragment extends Fragment {
                     //Toast.makeText(LoginActivity.this, "The app was not allowed to get your phone state. Hence, it cannot function properly. Please consider granting it this permission", Toast.LENGTH_LONG).show();
                 }*/
             default:
+                super.onRequestPermissionsResult(var1, var2, var3);
         }
     }
 
@@ -980,7 +979,7 @@ public class MainCameraFragment extends Fragment {
         }
     }
 
-    protected void setOrientationIndicator(int var1) {
+    private void setOrientationIndicator(int var1) {
         /*this.tempOrientation = var1;
         this.tempVideoOrientaion = var1;
         RecorderCore.setOrientation(var1);
@@ -1137,7 +1136,7 @@ public class MainCameraFragment extends Fragment {
         }, 300L);
     }
 
-    synchronized void startLiveOrRecordStream() {
+    private synchronized void startLiveOrRecordStream() {
         getActivity().runOnUiThread(new Runnable() {
             @SuppressLint("WrongConstant")
             public void run() {
@@ -2766,7 +2765,7 @@ public class MainCameraFragment extends Fragment {
 
         }
 
-        public void This(boolean var1) {
+        void This(boolean var1) {
             this.of = var1;
         }
 

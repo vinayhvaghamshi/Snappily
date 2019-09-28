@@ -244,6 +244,9 @@ class GalleryFragment : Fragment {
                 mRecyclerViewGallery.isNestedScrollingEnabled = true
 
 //                mGalleryAdapter.setHasStableIds(true)
+
+                mGalleryAdapter.galleryPostArrayList.addAll(DataProvider.getInstance().getOnlyOneGalleryWishesPostDataRecordToDatabaseHelper())
+
                 mGalleryAdapter.notifyDataSetChanged()
 
                 requestForReloadStaggeredGridGalleryData(com.snappily.configs.ApiConfig.api_server_remote_url, "100")
@@ -313,6 +316,8 @@ class GalleryFragment : Fragment {
 
                     mGalleryAdapter.notifyDataSetChanged()
                     mSwipeRefreshLayoutForGallery.isRefreshing = false
+
+                    setDataListInLocalDatabase(mGalleryAdapter.galleryPostArrayList)
                 } else {
                     MainActivity.ourContext.runOnUiThread(Runnable {
                         mGalleryAdapter.notifyDataSetChanged()
@@ -326,6 +331,12 @@ class GalleryFragment : Fragment {
                 Log.d(hashTag, t.message + " and " + t.toString() + " and " + call.toString())
             }
         })
+    }
+
+    private fun setDataListInLocalDatabase(galleryPostArrayList: ArrayList<GalleryWishesPost.Result>) {
+        val tempGalleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
+        tempGalleryPostArrayList.addAll(galleryPostArrayList.subList(0, 18))
+        DataProvider.getInstance().setOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(tempGalleryPostArrayList)
     }
 
     private fun addLikesInDataModelOfGalleryAdapter() {

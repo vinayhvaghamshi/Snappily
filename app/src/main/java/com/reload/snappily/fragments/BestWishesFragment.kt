@@ -225,9 +225,29 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
 
 //                CardSnapHelper().attachToRecyclerView(mRecyclerBestWishes)
 
+                setLocalDataToMainPostBoardAdapter()
+
                 requestForReloadBestWishesData(com.snappily.configs.ApiConfig.api_server_remote_url, "100")
             }
         }).start()
+    }
+
+    private fun setLocalDataToMainPostBoardAdapter() {
+        mainPostBoardAdapter.bestWishesPostResults.addAll(DataProvider.getInstance().getOnlyOneBestWishesPostDataRecordToDatabaseHelper())
+
+        for (j in mainPostBoardAdapter.bestWishesPostResults.indices) {
+            if (mainPostBoardAdapter.bestWishesPostResults[j].type == AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE) {
+                postBoardTextWithWhatsAppStoriesType(j, AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_TYPE)
+            }
+
+            if (mainPostBoardAdapter.bestWishesPostResults[j].type == AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE) {
+                postBoardTextWithWhatsAppStoriesType(j, AppConfig.POST_BOARD_TEXT_WITH_WHATS_APP_STORIES_WESTERN_TYPE)
+            }
+
+            addLikesInDataModelOfMainPostBoardAdapter(j)
+        }
+
+        mainPostBoardAdapter.NotifyDataSetChanged()
     }
 
     private lateinit var mLayoutManager: GridLayoutManager
@@ -503,8 +523,6 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
     }
 
     private fun requestForReloadBestWishesData(serverBasedUrl: String, serverPassParameter: String) {
-        returnHashMap = DataProvider.getInstance().getRecordForBestWishesPostFromDatabaseHelper()
-
         RetrofitConnection(serverBasedUrl).getBestWishesDataFromServer(serverPassParameter).enqueue(object : Callback<BestWishesPost> {
             @SuppressLint("StaticFieldLeak")
             override fun onResponse(call: Call<BestWishesPost>, response: Response<BestWishesPost>) {
@@ -529,6 +547,10 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                                 mainPostBoardAdapter.notifyDataSetChanged()
                                 mSwipeRefreshLayoutBestWishes.isRefreshing = false
                             })
+
+
+                            setDataListInLocalDatabase(mainPostBoardAdapter.bestWishesPostResults)
+
                         } else {
                             MainActivity.ourContext.runOnUiThread(Runnable {
                                 mainPostBoardAdapter.notifyDataSetChanged()
@@ -544,6 +566,12 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                 mSwipeRefreshLayoutBestWishes.isRefreshing = false
             }
         })
+    }
+
+    private fun setDataListInLocalDatabase(bestWishesPostResults: java.util.ArrayList<BestWishesPost.Result>) {
+        val tempBestWishesPostResults = ArrayList<BestWishesPost.Result>()
+        tempBestWishesPostResults.addAll(bestWishesPostResults.subList(0, 13))
+        DataProvider.getInstance().setOnlyOneBestWishesPostDataRecordToDatabaseHelper(tempBestWishesPostResults)
     }
 
     private fun postBoardTextWithWhatsAppStoriesType(j: Int, type: Int) {
@@ -571,6 +599,8 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
     }
 
     private fun addLikesInDataModelOfMainPostBoardAdapter(j: Int) {
+        returnHashMap = DataProvider.getInstance().getRecordForBestWishesPostFromDatabaseHelper()
+
         if (returnHashMap.containsKey(mainPostBoardAdapter.bestWishesPostResults[j]._id)) {
             if (returnHashMap[mainPostBoardAdapter.bestWishesPostResults[j]._id] == 1) {
                 mainPostBoardAdapter.bestWishesPostResults[j].is_liked = true
