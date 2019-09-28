@@ -410,7 +410,7 @@ class DataProvider {
         @SuppressLint("Recycle")
         val c = uMyDatabase.rawQuery(sql, null)
         if (c.count == 0) {
-            Log.d(hashTag, "No record found from @DOWNLOAD")
+            Log.d(hashTag, "No record found from @best_wishes_post_local")
         } else {
             while (c.moveToNext()) {
                 return Gson().fromJson(c.getString(2), object : TypeToken<ArrayList<BestWishesPost.Result>>() {
@@ -435,7 +435,7 @@ class DataProvider {
         @SuppressLint("Recycle")
         val c = uMyDatabase.rawQuery(sql, null)
         if (c.count == 0) {
-            Log.d(hashTag, "No record found from @DOWNLOAD")
+            Log.d(hashTag, "No record found from @gallery_wishes_post_local")
         } else {
             while (c.moveToNext()) {
                 return Gson().fromJson(c.getString(2), object : TypeToken<ArrayList<GalleryWishesPost.Result>>() {
