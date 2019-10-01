@@ -25,8 +25,8 @@ public class intt {
     private forr of;
     private final com.rd.dooo.newww.forr darkness = new com.rd.dooo.newww.forr();
     private float I = 1.0F;
-    private final Set<Object> acknowledge = new HashSet();
-    private final ArrayList<intt.doo> mine = new ArrayList();
+    private final Set<Object> acknowledge = new HashSet<>();
+    private final ArrayList<intt.doo> mine = new ArrayList<>();
     private com.rd.dooo.ifff.doo From;
     private String The;
     private com.rd.dooo.doo Tempest;

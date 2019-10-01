@@ -321,7 +321,7 @@ public class GLSurfaceView extends SurfaceView implements Callback {
         private int thiss = 1;
         private boolean be = true;
         private boolean madness;
-        private ArrayList<Runnable> yet = new ArrayList();
+        private ArrayList<Runnable> yet = new ArrayList<>();
         private boolean there = true;
         private GLSurfaceView.iff is;
         private WeakReference<GLSurfaceView> method;

@@ -38,8 +38,17 @@ class catchh {
         return var2;
     }
 
-    static PointF thing(JsonReader var0, float var1) throws IOException {
-        switch (var0.peek().ordinal()) {
+    static PointF thing(final JsonReader jsonReader, final float n) throws IOException {
+        if (jsonReader.peek().equals(JsonToken.BEGIN_ARRAY)) {
+            return darkness(jsonReader, n);
+        } else if (jsonReader.peek().equals(JsonToken.NUMBER)) {
+            return of(jsonReader, n);
+        } else if (jsonReader.peek().equals(JsonToken.BEGIN_OBJECT)) {
+            return I(jsonReader, n);
+        } else {
+            throw new IllegalArgumentException("Unknown point starts with " + jsonReader.peek());
+        }
+        /*switch (var0.peek().ordinal()) {
             case 1:
                 return of(var0, var1);
             case 2:
@@ -48,7 +57,7 @@ class catchh {
                 return I(var0, var1);
             default:
                 throw new IllegalArgumentException("Unknown point starts with " + var0.peek());
-        }
+        }*/
     }
 
     private static PointF of(JsonReader var0, float var1) throws IOException {
@@ -111,9 +120,22 @@ class catchh {
         return new PointF(var2 * var1, var3 * var1);
     }
 
-    static float thing(JsonReader var0) throws IOException {
-        JsonToken var1 = var0.peek();
-        switch (var1.ordinal()) {
+    static float thing(JsonReader jsonReader) throws IOException {
+        JsonToken peek = jsonReader.peek();
+        if (peek.equals(JsonToken.BEGIN_ARRAY)) {
+            jsonReader.beginArray();
+            final float n = (float) jsonReader.nextDouble();
+            while (jsonReader.hasNext()) {
+                jsonReader.skipValue();
+            }
+            jsonReader.endArray();
+            return n;
+        } else if (peek.equals(JsonToken.NUMBER)) {
+            return (float) jsonReader.nextDouble();
+        } else {
+            throw new IllegalArgumentException("Unknown value for token of type " + peek);
+        }
+        /*switch (var1.ordinal()) {
             case 1:
                 return (float) var0.nextDouble();
             case 2:
@@ -128,6 +150,6 @@ class catchh {
                 return var2;
             default:
                 throw new IllegalArgumentException("Unknown value for token of type " + var1);
-        }
+        }*/
     }
 }

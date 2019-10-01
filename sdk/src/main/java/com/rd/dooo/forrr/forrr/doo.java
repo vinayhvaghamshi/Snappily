@@ -41,14 +41,14 @@ public abstract class doo implements intt, com.rd.dooo.dooo.ifff.doo.dooo {
     private doo method;
     private doo in;
     private List<doo> t;
-    private final List<com.rd.dooo.dooo.ifff.doo<?, ?>> Hamlet = new ArrayList();
+    private final List<com.rd.dooo.dooo.ifff.doo<?, ?>> Hamlet = new ArrayList<>();
     breakk darkness;
     private boolean II = true;
     String I = "BaseLayer";
 
 
     static doo This(com.rd.dooo.forrr.forrr.intt var0, com.rd.dooo.intt var1, forr var2) {
-        switch (var0.V().ordinal()) {
+        /*switch (var0.V().ordinal()) {
             case 1:
                 return new tryy(var1, var0);
             case 2:
@@ -63,6 +63,22 @@ public abstract class doo implements intt, com.rd.dooo.dooo.ifff.doo.dooo {
             default:
                 com.rd.dooo.iff.This("Unknown layer type " + var0.V());
                 return null;
+        }*/
+        if (var0.V() == com.rd.dooo.forrr.forrr.intt.doo.PreComp) {
+            return new tryy(var1, var0);
+        } else if (var0.V() == com.rd.dooo.forrr.forrr.intt.doo.Solid) {
+            return new iff(var1, var0, var2.thing(var0.mine()), var2);
+        } else if (var0.V() == com.rd.dooo.forrr.forrr.intt.doo.Image) {
+            return new com.rd.dooo.forrr.forrr.bytee(var1, var0);
+        } else if (var0.V() == com.rd.dooo.forrr.forrr.intt.doo.Null) {
+            return new com.rd.dooo.forrr.forrr.forr(var1, var0);
+        } else if (var0.V() == com.rd.dooo.forrr.forrr.intt.doo.Shape) {
+            return new neww(var1, var0);
+        } else if (var0.V() == com.rd.dooo.forrr.forrr.intt.doo.Text) {
+            return null;
+        } else {
+            com.rd.dooo.iff.This("Unknown layer type " + var0.V());
+            return null;
         }
     }
 
@@ -115,7 +131,7 @@ public abstract class doo implements intt, com.rd.dooo.dooo.ifff.doo.dooo {
         doo.this.method = var1;
     }
 
-    boolean of() {
+    private boolean of() {
         return doo.this.method != null;
     }
 
@@ -166,7 +182,8 @@ public abstract class doo implements intt, com.rd.dooo.dooo.ifff.doo.dooo {
             }
 
             com.rd.dooo.iff.of("Layer#parentMatrix");
-            var4 = (int) ((float) var3 / 255.0F * (float) (Integer) doo.this.darkness.This().I() / 100.0F * 255.0F);
+//            var4 = (int) ((float) var3 / 255.0F * (float) (Integer) doo.this.darkness.This().I() / 100.0F * 255.0F);
+            var4 = (int) ((float) var3 / 255.0F *  (float)1.1 / 100.0F * 255.0F);
             if (!doo.this.of() && !doo.this.darkness()) {
                 doo.this.From.preConcat(doo.this.darkness.darkness());
                 com.rd.dooo.iff.thing("Layer#drawLayer");

@@ -94,7 +94,7 @@ public class forr {
     }
 
     public List<intt> thing(String var1) {
-        return (List) this.of.get(var1);
+        return this.of.get(var1);
     }
 
     public Map<String, neww> From() {

@@ -46,7 +46,7 @@ public class doo {
     private List<Scene> darkness;
     private boolean I = false;
     private List<MediaObject> acknowledge;
-    private List<String> mine = new ArrayList();
+    private List<String> mine = new ArrayList<>();
 
     public doo() {
     }
@@ -163,7 +163,7 @@ public class doo {
             var4 = var2.This.thing();
         }
 
-        this.acknowledge = new ArrayList();
+        this.acknowledge = new ArrayList<>();
         int var7;
         int var9;
         int var14;
@@ -342,6 +342,7 @@ public class doo {
                 return Float.compare(var1.This(), var2.This());
             }
         });
+
         if (var2 != null && var2.size() > 0) {
             for (var6 = 0; var6 < var2.size(); ++var6) {
                 var7 = (bytee) var2.get(var6);
@@ -472,6 +473,7 @@ public class doo {
         int var5 = var1.getHeightInternal();
         int var6 = var1.getWidthInternal();
         int var7 = 1;
+
         if (var5 > var4 || var6 > var3) {
             while (var5 / var7 > var4 && var6 / var7 > var3) {
                 var7 *= 2;
@@ -601,7 +603,6 @@ public class doo {
                         if (!var3.hasNext()) {
                             return null;
                         }
-
                         var4 = (bytee) var3.next();
                     } while (!var4.getRefId().equals(var1));
                 } while (this.of == null);

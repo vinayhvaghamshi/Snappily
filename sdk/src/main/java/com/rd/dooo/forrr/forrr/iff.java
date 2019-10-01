@@ -33,25 +33,28 @@ public class iff extends doo {
         doo var7 = null;
 
         int var8;
-        for (var8 = var3.size() - 1; var8 >= 0; --var8) {
-            com.rd.dooo.forrr.forrr.intt var9 = (com.rd.dooo.forrr.forrr.intt) var3.get(var8);
-            doo var10 = doo.This(var9, var1, var4);
-            if (var10 != null) {
-                var6.put(var10.thing().I(), var10);
-                if (var7 != null) {
-                    var7.This(var10);
-                    var7 = null;
-                } else {
-                    this.From.add(0, var10);
-                    switch (var9.i().ordinal()) {
-                        case 1:
-                        case 2:
-                            var7 = var10;
+        try {
+            for (var8 = var3.size() - 1; var8 >= 0; --var8) {
+                com.rd.dooo.forrr.forrr.intt var9 = (com.rd.dooo.forrr.forrr.intt) var3.get(var8);
+                doo var10 = doo.This(var9, var1, var4);
+                if (var10 != null) {
+                    var6.put(var10.thing().I(), var10);
+                    if (var7 != null) {
+                        var7.This(var10);
+                        var7 = null;
+                    } else {
+                        this.From.add(0, var10);
+                        switch (var9.i().ordinal()) {
+                            case 1:
+                            case 2:
+                                var7 = var10;
+                        }
                     }
                 }
             }
-        }
+        } catch (Exception ex) {
 
+        }
         for (var8 = 0; var8 < var6.size(); ++var8) {
             long var13 = var6.keyAt(var8);
             doo var11 = (doo) var6.get(var13);
