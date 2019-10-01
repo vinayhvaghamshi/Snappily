@@ -1248,6 +1248,9 @@ public class AllTypeOfViews {
             uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
+                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+
                     if (Build.VERSION.SDK_INT < 21) {
                         Intent intent = new Intent(MainActivity.ourContext, FullScreenPictureViewActivity.class);
                         intent.putExtra("imageUrl", galleryPost.media_url);
@@ -1288,6 +1291,9 @@ public class AllTypeOfViews {
             uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
+                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+
                     if (Build.VERSION.SDK_INT < 21) {
                         Intent intent = new Intent(MainActivity.ourContext, FullScreenPictureViewActivity.class);
                         intent.putExtra("imageUrl", galleryPost.media_url);
@@ -2024,6 +2030,8 @@ public class AllTypeOfViews {
             uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
+                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
 
                     AppConfig.appGalleryWishesFullScreenPosts.clear();
 
@@ -2054,6 +2062,8 @@ public class AllTypeOfViews {
             uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
+//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
 
                     AppConfig.appGalleryWishesFullScreenPosts.clear();
 
@@ -4348,6 +4358,9 @@ public class AllTypeOfViews {
             uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
+                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+
                     AETemplateInfo var17 = new AETemplateInfo();
                     var17.I(galleryPost.media_file_base_url + galleryPost.media_file_short_url);
                     var17.mine(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url);
@@ -4363,6 +4376,9 @@ public class AllTypeOfViews {
             uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
+                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+
                     AETemplateInfo var17 = new AETemplateInfo();
                     var17.I(galleryPost.media_file_base_url + galleryPost.media_file_short_url);
                     var17.mine(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url);
