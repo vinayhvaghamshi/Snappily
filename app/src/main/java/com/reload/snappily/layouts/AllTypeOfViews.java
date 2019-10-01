@@ -4346,7 +4346,7 @@ public class AllTypeOfViews {
             uImgGalleryPostPicture.setScaleType(ImageView.ScaleType.FIT_XY);
 
             Glide.with(MainActivity.ourContext)
-                    .load("http://18.222.225.148/openapi/based/image/gallerywishes/1/yU8yJl0VfH_VIDEO_Meri%20Hasi.jpg")
+                    .load(ApiConfig.parseUrl(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url))
                     .into(uImgGalleryPostPicture);
 
             uTxtDisplayMessage.setEmojiText(galleryPost.message + "", 20, 21);
