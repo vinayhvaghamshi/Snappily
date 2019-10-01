@@ -2,9 +2,8 @@ package com.reload.snappily;
 
 import android.annotation.SuppressLint;
 
-import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 import android.os.Build;
 import android.os.Bundle;
@@ -16,6 +15,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
+import com.reload.snappily.libs.OnTapListener;
 
 import java.util.Objects;
 
@@ -48,10 +48,7 @@ public class FullScreenPictureViewActivity extends AppCompatActivity {
     private final Runnable mShowPart2Runnable = new Runnable() {
         @Override
         public void run() {
-            ActionBar actionBar = getSupportActionBar();
-            if (actionBar != null) {
-                actionBar.show();
-            }
+            toolbar.setVisibility(ConstraintLayout.VISIBLE);
         }
     };
     private boolean mVisible;
@@ -77,15 +74,14 @@ public class FullScreenPictureViewActivity extends AppCompatActivity {
             return false;
         }
     };
+    private ConstraintLayout toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_full_screen_picture_view);
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
+        toolbar = (ConstraintLayout) findViewById(R.id.uConstraintLayoutBackButtonForGalleryWishesFullScreenOnlyVideo);
 
-        Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
         mVisible = true;
 
         String imageUrl = getIntent().getStringExtra("imageUrl");
@@ -102,6 +98,14 @@ public class FullScreenPictureViewActivity extends AppCompatActivity {
         Glide.with(MainActivity.ourContext)
                 .load(imageUrl)
                 .into(uFullScreenViewPager);
+
+        toolbar.setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View v) {
+                onBackPressed();
+            }
+        });
+
         uFullScreenViewPager.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -125,10 +129,7 @@ public class FullScreenPictureViewActivity extends AppCompatActivity {
     }
 
     private void hide() {
-        ActionBar actionBar = getSupportActionBar();
-        if (actionBar != null) {
-            actionBar.hide();
-        }
+        toolbar.setVisibility(ConstraintLayout.INVISIBLE);
         mVisible = false;
 
         mHideHandler.removeCallbacks(mShowPart2Runnable);

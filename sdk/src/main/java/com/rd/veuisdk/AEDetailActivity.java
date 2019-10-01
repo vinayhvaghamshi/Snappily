@@ -64,7 +64,7 @@ public class AEDetailActivity extends BaseActivity {
 
     protected void onCreate(@Nullable Bundle var1) {
         super.onCreate(var1);
-        this.setContentView(layout.activity_aedetail_layout);
+        this.setContentView(R.layout.activity_aedetail_layout);
         this.mine = (AETemplateInfo)this.getIntent().getParcelableExtra("param_ae_info");
         if (null == this.mine) {
             this.finish();
@@ -221,7 +221,7 @@ public class AEDetailActivity extends BaseActivity {
         PreviewFrameLayout var1 = (PreviewFrameLayout)this.findViewById(id.contentFrame);
         var1.setAspectRatio(1.0D);
         this.This.setAspectRatio((double)this.mine.This());
-        this.thing = (ExtButton)this.findViewById(id.btnRight);
+        this.thing = (ExtButton) this.findViewById(R.id.btnRight);
         this.of = (ExtButton)this.findViewById(id.btnLeft);
         this.of.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {

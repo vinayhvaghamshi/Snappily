@@ -13,7 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.widget.AppCompatImageView;
 
 public class AdvImageView extends AppCompatImageView {
-    private float radius = 18.0f;
+    private float radius = 15.0f;
     private Path path;
     private RectF rect;
 

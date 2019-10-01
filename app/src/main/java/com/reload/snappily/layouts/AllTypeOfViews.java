@@ -96,6 +96,7 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.rd.veuisdk.AEDetailActivity;
+import com.rd.veuisdk.AEDetailActivity_1;
 import com.rd.veuisdk.AEListActivity;
 import com.rd.veuisdk.ae.model.AETemplateInfo;
 import com.reload.snappily.FullScreenActivityForStoryAllTypeOfView;
@@ -4345,7 +4346,7 @@ public class AllTypeOfViews {
             uImgGalleryPostPicture.setScaleType(ImageView.ScaleType.FIT_XY);
 
             Glide.with(MainActivity.ourContext)
-                    .load(ApiConfig.parseUrl(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url))
+                    .load("http://18.222.225.148/openapi/based/image/gallerywishes/1/yU8yJl0VfH_VIDEO_Meri%20Hasi.jpg")
                     .into(uImgGalleryPostPicture);
 
             uTxtDisplayMessage.setEmojiText(galleryPost.message + "", 20, 21);
@@ -4358,7 +4359,7 @@ public class AllTypeOfViews {
             uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
-                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
                     uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
 
                     AETemplateInfo var17 = new AETemplateInfo();
@@ -4369,14 +4370,25 @@ public class AllTypeOfViews {
                     var17.This((float) galleryPost.width / (float) galleryPost.height);
                     var17.thing(galleryPost.media_base_url + galleryPost.media_short_url);
                     var17.This(galleryPost.picture_need, galleryPost.text_need, galleryPost.video_need);
-                    AEDetailActivity.This(MainActivity.ourContext, var17, 700);
+//                    AEDetailActivity_1.This(MainActivity.ourContext, var17, 700);
+
+                    if (Build.VERSION.SDK_INT < 21) {
+                        Intent var3 = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
+                        var3.putExtra("param_ae_info", var17);
+                        MainActivity.ourContext.startActivityForResult(var3, 700);
+                    } else {
+                        Intent intent = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
+                        intent.putExtra("param_ae_info", var17);
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, v, MainActivity.ourContext.getString(R.string.transition_test));
+                        MainActivity.ourContext.startActivityForResult(intent, 700, options.toBundle());
+                    }
                 }
             });
 
             uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
-                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
                     uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
 
                     AETemplateInfo var17 = new AETemplateInfo();
@@ -4387,7 +4399,18 @@ public class AllTypeOfViews {
                     var17.This((float) galleryPost.width / (float) galleryPost.height);
                     var17.thing(galleryPost.media_base_url + galleryPost.media_short_url);
                     var17.This(galleryPost.picture_need, galleryPost.text_need, galleryPost.video_need);
-                    AEDetailActivity.This(MainActivity.ourContext, var17, 700);
+//                    AEDetailActivity_1.This(MainActivity.ourContext, var17, 700);
+
+                    if (Build.VERSION.SDK_INT < 21) {
+                        Intent var3 = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
+                        var3.putExtra("param_ae_info", var17);
+                        MainActivity.ourContext.startActivityForResult(var3, 700);
+                    } else {
+                        Intent intent = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
+                        intent.putExtra("param_ae_info", var17);
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, v, MainActivity.ourContext.getString(R.string.transition_test));
+                        MainActivity.ourContext.startActivityForResult(intent, 700, options.toBundle());
+                    }
                 }
             });
         }

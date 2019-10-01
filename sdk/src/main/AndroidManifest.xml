@@ -138,12 +138,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
-            android:name="com.rd.veuisdk.AEDetailActivity"
-            android:configChanges="keyboardHidden"
-            android:hardwareAccelerated="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.rd.fullscreen" />
-        <activity
             android:name="com.rd.veuisdk.AEPreviewActivity"
             android:configChanges="keyboardHidden"
             android:screenOrientation="portrait"

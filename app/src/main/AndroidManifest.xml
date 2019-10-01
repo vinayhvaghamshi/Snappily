@@ -80,28 +80,45 @@
             android:name="com.snappily.VideoPlayerActivity"
             android:theme="@style/AppTheme.Translucent" />
 
-        <activity android:name=".SplashScreenActivity"
+        <activity
+            android:name=".SplashScreenActivity"
             android:theme="@style/AppTheme.NoActionBar" />
+
         <activity
             android:name=".GalleryWishesFullScreenOnlyVideoActivity"
+            android:configChanges="keyboardHidden"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.snappily.gallery.full.screen" />
+
         <activity
             android:name=".FullScreenActivityForStoryAllTypeOfView"
             android:theme="@style/AppTheme.Translucent" />
+
         <activity
             android:name=".MoreVideoDetails"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:theme="@style/AppTheme.OtherNoActionBar" />
+
         <activity
             android:name=".FullScreenPictureViewActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:label="@string/title_activity_full_screen_picture_view"
             android:theme="@style/FullscreenTheme" />
+
+        <activity
+            android:name="com.rd.veuisdk.AEDetailActivity_1"
+            android:configChanges="keyboardHidden"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.snappily.gallery.full.screen" />
+
         <activity
             android:name=".MainActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:hardwareAccelerated="true"
             android:label="@string/app_name"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.snappily.main">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
