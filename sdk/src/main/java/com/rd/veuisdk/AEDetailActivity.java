@@ -51,7 +51,7 @@ public class AEDetailActivity extends BaseActivity {
     public AEDetailActivity() {
     }
 
-    static void This(Context var0, AETemplateInfo var1, int var2) {
+   public static void This(Context var0, AETemplateInfo var1, int var2) {
         Intent var3 = new Intent(var0, AEDetailActivity.class);
         var3.putExtra("param_ae_info", var1);
         ((Activity)var0).startActivityForResult(var3, var2);

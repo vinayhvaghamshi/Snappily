@@ -89,6 +89,9 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             case AppConfig.gallery_post_description_with_single_native_ads_native_advanced_google:
                 return new AllTypeOfViews.DescriptionWithSingleGoogleNativeAdvancedAdsPostGalleryHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_gallery_post_single_native_ads_native_advanced_google, parent, false));
 
+            case AppConfig.gallery_post_description_with_single_mv:
+                return new AllTypeOfViews.DescriptionWithSingleMVPostGalleryHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_gallery_post_single_mv, parent, false));
+
             default:
                 return new AllTypeOfViews.DescriptionWithNoLayoutPostGalleryHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_gallery_post_no_layout, parent, false));
         }
@@ -130,6 +133,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 ((AllTypeOfViews.DescriptionWithSingleGoogleNativeAdvancedAdsPostGalleryHolder) viewHolder).onBindView(activity, galleryPostArrayList, galleryPost, position);
                 break;
 
+            case AppConfig.gallery_post_description_with_single_mv:
+                ((AllTypeOfViews.DescriptionWithSingleMVPostGalleryHolder) viewHolder).onBindView(activity, galleryPostArrayList, galleryPost, position);
+                break;
+
             default:
                 ((AllTypeOfViews.DescriptionWithNoLayoutPostGalleryHolder) viewHolder).onBindView(position);
                 break;
@@ -163,6 +170,9 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
             case AppConfig.gallery_post_description_with_single_native_ads_native_advanced_google:
                 return AppConfig.gallery_post_description_with_single_native_ads_native_advanced_google;
+
+            case AppConfig.gallery_post_description_with_single_mv:
+                return AppConfig.gallery_post_description_with_single_mv;
 
             default:
                 return AppConfig.gallery_post_description_with_no_layout;

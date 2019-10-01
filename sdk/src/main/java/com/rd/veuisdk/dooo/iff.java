@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import com.facebook.drawee.view.SimpleDraweeView;
 import com.rd.lib.ui.PreviewFrameLayout;
+import com.rd.veuisdk.R;
 import com.rd.veuisdk.R.id;
 import com.rd.veuisdk.R.layout;
 import com.rd.veuisdk.ae.model.AETemplateInfo;
@@ -64,7 +65,7 @@ public class iff extends Adapter<com.rd.veuisdk.dooo.iff.forr> {
             this.of = LayoutInflater.from(var1.getContext());
         }
 
-        View var3 = this.of.inflate(layout.item_ae_mode_layout, var1, false);
+        View var3 = this.of.inflate(R.layout.item_ae_mode_layout, var1, false);
         com.rd.veuisdk.dooo.iff.ifff var4 = new com.rd.veuisdk.dooo.iff.ifff();
         var3.setOnClickListener(var4);
         var3.setTag(var4);
@@ -115,7 +116,7 @@ public class iff extends Adapter<com.rd.veuisdk.dooo.iff.forr> {
 
         forr(View var2) {
             super(var2);
-            this.of = (PreviewFrameLayout) var2.findViewById(id.previewFrame);
+            this.of = (PreviewFrameLayout) var2.findViewById(R.id.previewFrame);
             this.This = (TextView) var2.findViewById(id.tvTitle);
             this.thing = (SimpleDraweeView) var2.findViewById(id.ivItemImage);
         }

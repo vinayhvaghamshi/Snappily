@@ -10,6 +10,7 @@
 
     <color name="colorBlack">#000000</color>
     <color name="colorWhite">#FFFFFF</color>
+    <color name="colorWhite_1">#F3F3F3</color>
     <color name="colorWhiteLight">#e7e6e6</color>
 
     <color name="colorCustomClick">#a70003</color>

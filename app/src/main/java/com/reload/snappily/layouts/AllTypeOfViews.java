@@ -95,6 +95,9 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.rd.veuisdk.AEDetailActivity;
+import com.rd.veuisdk.AEListActivity;
+import com.rd.veuisdk.ae.model.AETemplateInfo;
 import com.reload.snappily.FullScreenActivityForStoryAllTypeOfView;
 import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity;
 import com.reload.snappily.adapters.FullScreenActivityForAllTypeOfViewRecyclerViewAdapter;
@@ -4306,6 +4309,71 @@ public class AllTypeOfViews {
 
         public void onBindView(FullScreenActivityForAllTypeOfViewRecyclerViewAdapter fullScreenActivityForAllTypeOfViewRecyclerViewAdapter, AppFullScreenTypeOfView object, int position) {
 
+        }
+    }
+
+    public static class DescriptionWithSingleMVPostGalleryHolder extends RecyclerView.ViewHolder {
+        private final AdvImageView uImgGalleryPostPicture;
+        private final ConstraintLayout uConstraintLayoutGalleryPost;
+        private final ConstraintSet set;
+        private final CardView uCardViewMainForGalleryPost;
+        private final AdvTextView uTxtDisplayMessage;
+
+        public DescriptionWithSingleMVPostGalleryHolder(View inflate) {
+            super(inflate);
+            uCardViewMainForGalleryPost = (CardView) inflate.findViewById(R.id.uCardViewMainForGalleryPost);
+            uImgGalleryPostPicture = (AdvImageView) inflate.findViewById(R.id.uImgGalleryPostPicture);
+            uConstraintLayoutGalleryPost = (ConstraintLayout) inflate.findViewById(R.id.uConstraintLayoutGalleryPost);
+            uTxtDisplayMessage = (AdvTextView) inflate.findViewById(R.id.uTxtDisplayMessage);
+            set = new ConstraintSet();
+        }
+
+        @SuppressLint({"SetTextI18n", "DefaultLocale"})
+        public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
+            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+
+            uImgGalleryPostPicture.setScaleType(ImageView.ScaleType.FIT_XY);
+
+            Glide.with(MainActivity.ourContext)
+                    .load(ApiConfig.parseUrl(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url))
+                    .into(uImgGalleryPostPicture);
+
+            uTxtDisplayMessage.setEmojiText(galleryPost.message + "", 20, 21);
+
+            String posterRatio = String.format("%d:%d", galleryPost.width, galleryPost.height);
+            set.clone(uConstraintLayoutGalleryPost);
+            set.setDimensionRatio(uImgGalleryPostPicture.getId(), posterRatio);
+            set.applyTo(uConstraintLayoutGalleryPost);
+
+            uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
+                @Override
+                public void onTapClick(View v) {
+                    AETemplateInfo var17 = new AETemplateInfo();
+                    var17.I(galleryPost.media_file_base_url + galleryPost.media_file_short_url);
+                    var17.mine(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url);
+                    var17.acknowledge(galleryPost.message);
+                    var17.darkness("1569320358");
+                    var17.This((float) galleryPost.width / (float) galleryPost.height);
+                    var17.thing(galleryPost.media_base_url + galleryPost.media_short_url);
+                    var17.This(galleryPost.picture_need, galleryPost.text_need, galleryPost.video_need);
+                    AEDetailActivity.This(MainActivity.ourContext, var17, 700);
+                }
+            });
+
+            uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
+                @Override
+                public void onTapClick(View v) {
+                    AETemplateInfo var17 = new AETemplateInfo();
+                    var17.I(galleryPost.media_file_base_url + galleryPost.media_file_short_url);
+                    var17.mine(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url);
+                    var17.acknowledge(galleryPost.message);
+                    var17.darkness("1569320358");
+                    var17.This((float) galleryPost.width / (float) galleryPost.height);
+                    var17.thing(galleryPost.media_base_url + galleryPost.media_short_url);
+                    var17.This(galleryPost.picture_need, galleryPost.text_need, galleryPost.video_need);
+                    AEDetailActivity.This(MainActivity.ourContext, var17, 700);
+                }
+            });
         }
     }
 }

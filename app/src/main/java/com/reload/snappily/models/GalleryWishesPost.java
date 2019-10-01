@@ -31,10 +31,13 @@ public class GalleryWishesPost {
         public String music_album_name;
         public String media_url;
         public String media_thumbnail_url;
+        public String media_file_url;
         public String media_base_url;
         public String media_thumbnail_base_url;
+        public String media_file_base_url;
         public String media_short_url;
         public String media_thumbnail_short_url;
+        public String media_file_short_url;
         public String media_mime_type;
         public int media_mime_type_int;
         public long media_file_size;
@@ -51,6 +54,9 @@ public class GalleryWishesPost {
         public int count_shares;
         public int count_comments;
         public int count_copies;
+        public int text_need;
+        public int video_need;
+        public int picture_need;
         public int status;
         public int type;
         public long order_by;

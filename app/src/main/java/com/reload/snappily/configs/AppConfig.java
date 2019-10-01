@@ -190,6 +190,7 @@ public class AppConfig {
     public static final int gallery_post_description_with_single_medium_rectangle_ads_facebook = 1116;
     public static final int gallery_post_description_with_single_wide_skyscraper_ads_google = 1117;
     public static final int gallery_post_description_with_single_native_ads_native_advanced_google = 1118;
+    public static final int gallery_post_description_with_single_mv = 1119;
     public static final int gallery_post_description_with_no_layout = 1120;
 
     public static final int fragment_best_wishes = 1111;
