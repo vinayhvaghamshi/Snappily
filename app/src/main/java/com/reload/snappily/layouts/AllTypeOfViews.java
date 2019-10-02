@@ -36,8 +36,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
-import cn.jzvd.Jzvd;
-import cn.jzvd.JzvdStd;
+import com.videoplayer.*;
 import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -2031,7 +2030,7 @@ public class AllTypeOfViews {
             uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
-                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
                     uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
 
                     AppConfig.appGalleryWishesFullScreenPosts.clear();
@@ -2054,7 +2053,7 @@ public class AllTypeOfViews {
                         Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
                         intent.putExtra("_id", galleryPost._id);
                         intent.putExtra("position", setPosition);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, v, activity.getString(R.string.transition_test));
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, uCardViewMainForGalleryPost, activity.getString(R.string.transition_test));
                         activity.startActivityForResult(intent, 1001, options.toBundle());
                     }
                 }
@@ -4379,7 +4378,7 @@ public class AllTypeOfViews {
                     } else {
                         Intent intent = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
                         intent.putExtra("param_ae_info", var17);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, v, MainActivity.ourContext.getString(R.string.transition_test));
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, uCardViewMainForGalleryPost, MainActivity.ourContext.getString(R.string.transition_test));
                         MainActivity.ourContext.startActivityForResult(intent, 700, options.toBundle());
                     }
                 }

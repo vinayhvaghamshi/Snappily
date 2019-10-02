@@ -24,7 +24,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import cn.jzvd.*
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.common.api.ApiException
@@ -47,6 +46,7 @@ import com.reload.snappily.models.AppUser
 import com.reload.snappily.services.Permissions
 import com.reload.snappily.session.SessionManager
 import com.snappily.databases.DatabaseHelper
+import com.videoplayer.*
 import kotlinx.android.synthetic.main.activity_main.*
 import retrofit2.Call
 import retrofit2.Callback

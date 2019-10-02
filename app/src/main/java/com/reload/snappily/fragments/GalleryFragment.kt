@@ -14,9 +14,7 @@ import android.view.ViewGroup
 import androidx.appcompat.content.res.AppCompatResources.getDrawable
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import cn.jzvd.JZMediaManager
-import cn.jzvd.Jzvd
-import cn.jzvd.JzvdMgr
+import com.videoplayer.*
 import com.reload.snappily.MainActivity
 import com.reload.snappily.R
 import com.reload.snappily.adapters.GalleryAdapter

@@ -30,14 +30,14 @@ import com.snappily.call_backs.StoreVideoToLocalCallBacks;
 import com.snappily.configs.AppConfig;
 import com.snappily.models.AppDownload;
 import com.snappily.services.FileShareWithinNativeDialogBox;
+import com.videoplayer.Jzvd;
+import com.videoplayer.JzvdStd;
 
 import java.io.File;
 import java.util.Date;
 import java.util.Formatter;
 import java.util.Locale;
 
-import cn.jzvd.Jzvd;
-import cn.jzvd.JzvdStd;
 
 public class VideoPlayerActivity extends AppCompatActivity {
 

@@ -9,9 +9,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import cn.jzvd.JZMediaManager
-import cn.jzvd.Jzvd
-import cn.jzvd.JzvdMgr
 import com.reload.snappily.MainActivity
 
 import com.reload.snappily.R
@@ -19,6 +16,9 @@ import com.reload.snappily.adapters.DownloadedPostBoardAdapter
 import com.reload.snappily.databases.DataProvider
 import com.reload.snappily.libs.recyclerview.AdvRecyclerView
 import com.snappily.call_backs.DownloadCallBacks
+import com.videoplayer.JZMediaManager
+import com.videoplayer.Jzvd
+import com.videoplayer.JzvdMgr
 
 class DownloadedFragment : androidx.fragment.app.Fragment {
     private var contactsName: String = ""

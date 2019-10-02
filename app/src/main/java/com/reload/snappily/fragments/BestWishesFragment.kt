@@ -13,9 +13,7 @@ import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import cn.jzvd.JZMediaManager
-import cn.jzvd.Jzvd
-import cn.jzvd.JzvdMgr
+import com.videoplayer.*
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.reload.snappily.MainActivity
 import com.reload.snappily.R

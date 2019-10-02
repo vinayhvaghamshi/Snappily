@@ -63,7 +63,9 @@ dependencies {
 
     implementation 'com.github.bumptech.glide:glide:4.9.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
-    implementation 'cn.jzvd:jiaozivideoplayer:6.4.1'
+
+    implementation 'com.github.vinayhsorathiya:AdvVideoPlayer:0.1.1'
+
     //For Emoji
     implementation 'androidx.emoji:emoji:1.0.0'
     implementation 'androidx.emoji:emoji-bundled:1.0.0'
