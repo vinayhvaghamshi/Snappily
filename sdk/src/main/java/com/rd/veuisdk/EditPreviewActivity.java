@@ -128,7 +128,7 @@ public class EditPreviewActivity extends BaseActivity {
     private ExtButton Romeo;
     private ExtButton and;
     private ExtButton Juliet;
-    private ExtButton b;
+    //    private ExtButton b;
     private ExtButton c;
     private TextView d;
     private ExtButton e;
@@ -802,7 +802,7 @@ public class EditPreviewActivity extends BaseActivity {
         EditPreviewActivity.this.word.setVisibility(8);
         EditPreviewActivity.this.c.setVisibility(EditPreviewActivity.this.s.isHideMix() ? 8 : 0);
         EditPreviewActivity.this.Romeo.setVisibility(EditPreviewActivity.this.s.isHideFilter() ? 8 : 0);
-        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
+//        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
         EditPreviewActivity.this.Juliet.setVisibility(EditPreviewActivity.this.s.isHideFilter() ? 8 : 0);
         EditPreviewActivity.this.other.setVisibility(EditPreviewActivity.this.s.isHideSpeed() ? 8 : 0);
         EditPreviewActivity.this.smell.setVisibility(EditPreviewActivity.this.s.isHideEdit() ? 8 : 0);
@@ -817,7 +817,7 @@ public class EditPreviewActivity extends BaseActivity {
         EditPreviewActivity.this.any.setVisibility(8);
         EditPreviewActivity.this.other.setVisibility(8);
         EditPreviewActivity.this.c.setVisibility(EditPreviewActivity.this.s.isHideMix() ? 8 : 0);
-        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
+//        EditPreviewActivity.this.b.setVisibility(EditPreviewActivity.this.s.isHideEffects() ? 8 : 0);
         EditPreviewActivity.this.as.setVisibility(8);
         EditPreviewActivity.this.would.setVisibility(var1 ? 0 : 8);
         EditPreviewActivity.this.By.setVisibility(8);
@@ -849,7 +849,7 @@ public class EditPreviewActivity extends BaseActivity {
         EditPreviewActivity.this.ii = EditPreviewActivity.this.findViewById(id.split_layout);
         EditPreviewActivity.this.By = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_trim);
         EditPreviewActivity.this.Romeo = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_filter);
-        EditPreviewActivity.this.b = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_effect);
+//        EditPreviewActivity.this.b = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_effect);
         EditPreviewActivity.this.c = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_mix);
         EditPreviewActivity.this.any = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_spilt);
         EditPreviewActivity.this.other = (ExtButton) EditPreviewActivity.this.findViewById(id.preview_speed);
