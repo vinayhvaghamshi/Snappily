@@ -574,9 +574,15 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
     }
 
     private fun setDataListInLocalDatabase(bestWishesPostResults: java.util.ArrayList<BestWishesPost.Result>) {
-        val tempBestWishesPostResults = ArrayList<BestWishesPost.Result>()
-        tempBestWishesPostResults.addAll(bestWishesPostResults.subList(0, 13))
-        DataProvider.getInstance().setOnlyOneBestWishesPostDataRecordToDatabaseHelper(tempBestWishesPostResults)
+        if (bestWishesPostResults.size >= 13) {
+            val tempBestWishesPostResults = ArrayList<BestWishesPost.Result>()
+            tempBestWishesPostResults.addAll(bestWishesPostResults.subList(0, 13))
+            DataProvider.getInstance().setOnlyOneBestWishesPostDataRecordToDatabaseHelper(tempBestWishesPostResults)
+        } else {
+            val tempBestWishesPostResults = ArrayList<BestWishesPost.Result>()
+            tempBestWishesPostResults.addAll(bestWishesPostResults.subList(0, bestWishesPostResults.size))
+            DataProvider.getInstance().setOnlyOneBestWishesPostDataRecordToDatabaseHelper(tempBestWishesPostResults)
+        }
     }
 
     private fun postBoardTextWithWhatsAppStoriesType(j: Int, type: Int) {

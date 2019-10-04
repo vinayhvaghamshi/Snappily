@@ -19,6 +19,7 @@ import com.videoplayer.*
 import com.reload.snappily.MainActivity
 import com.reload.snappily.R
 import com.reload.snappily.adapters.GalleryAdapter
+import com.reload.snappily.call_backs.GalleryFragmentScrollCallBacks
 import com.reload.snappily.configs.ApiConfig
 import com.reload.snappily.connections.RetrofitConnection
 import com.reload.snappily.databases.DataProvider
@@ -42,13 +43,13 @@ class GalleryFragment : Fragment {
     private var contactsNumber: String = ""
     private lateinit var ourContext: MainActivity
 
+    @SuppressLint("StaticFieldLeak")
+    private lateinit var mRecyclerViewGallery: AdvRecyclerView
+
+    @SuppressLint("StaticFieldLeak")
+    private lateinit var uAppBarLayout: AppBarLayout
+
     companion object {
-        @SuppressLint("StaticFieldLeak")
-        private lateinit var mRecyclerViewGallery: AdvRecyclerView
-
-        @SuppressLint("StaticFieldLeak")
-        private lateinit var uAppBarLayout: AppBarLayout
-
         @SuppressLint("StaticFieldLeak")
         private var ourInstance: GalleryFragment? = null
 
@@ -75,13 +76,14 @@ class GalleryFragment : Fragment {
             return GalleryFragment(contactsName, contactsNumber, ourContext)
         }
 
-        @JvmStatic
+        /*@JvmStatic
         fun onScrollToPosition(result: Int) {
             if (result >= 5) {
                 uAppBarLayout.setExpanded(false, true)
-                mRecyclerViewGallery.scrollToPosition(result)
+//                mRecyclerViewGallery.scrollToPosition(result)
+                mRecyclerViewGallery.smoothScrollToPosition(result)
             }
-        }
+        }*/
     }
 
     constructor() {
@@ -173,6 +175,12 @@ class GalleryFragment : Fragment {
                 }
             }
         })
+
+        GalleryFragmentScrollCallBacks.setOnScrollListener { position ->
+            uAppBarLayout.setExpanded(false, true)
+//                mRecyclerViewGallery.scrollToPosition(result)
+            mRecyclerViewGallery.smoothScrollToPosition(position)
+        }
     }
 
     @Synchronized
@@ -347,9 +355,15 @@ class GalleryFragment : Fragment {
     }
 
     private fun setDataListInLocalDatabase(galleryPostArrayList: ArrayList<GalleryWishesPost.Result>) {
-        val tempGalleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
-        tempGalleryPostArrayList.addAll(galleryPostArrayList.subList(0, 18))
-        DataProvider.getInstance().setOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(tempGalleryPostArrayList)
+        if (galleryPostArrayList.size >= 18) {
+            val tempGalleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
+            tempGalleryPostArrayList.addAll(galleryPostArrayList.subList(0, 18))
+            DataProvider.getInstance().setOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(tempGalleryPostArrayList)
+        } else {
+            val tempGalleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
+            tempGalleryPostArrayList.addAll(galleryPostArrayList.subList(0, galleryPostArrayList.size))
+            DataProvider.getInstance().setOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(tempGalleryPostArrayList)
+        }
     }
 
     private fun addLikesInDataModelOfGalleryAdapter() {

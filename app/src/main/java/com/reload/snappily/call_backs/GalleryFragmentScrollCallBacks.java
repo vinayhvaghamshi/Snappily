@@ -1,0 +1,13 @@
+package com.reload.snappily.call_backs;
+
+public class GalleryFragmentScrollCallBacks {
+    public static GalleryFragmentScrollCallBacks.OnScrollListener onScrollListener;
+
+    public interface OnScrollListener {
+        void onScroll(int position);
+    }
+
+    public static void setOnScrollListener(GalleryFragmentScrollCallBacks.OnScrollListener onScrollListener) {
+        GalleryFragmentScrollCallBacks.onScrollListener = onScrollListener;
+    }
+}

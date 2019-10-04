@@ -481,14 +481,15 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
 
     private void prepareExoPlayerFromFileUri(Uri fromFile) {
         View itemView = mFullScreenViewPager.getChildAt(0);
-        PlayerView uVidViewFullScreenStoryForVideo = itemView.findViewById(R.id.uVidViewFullScreenStoryForVideo);
-        ImageView uImgFullScreenStoryForVideoThumbnail = itemView.findViewById(R.id.uImgFullScreenStoryForVideoThumbnail);
+        PlayerView uVidViewFullScreenStoryForVideo = (PlayerView) itemView.findViewById(R.id.uVidViewFullScreenStoryForVideo);
+        ImageView uImgFullScreenStoryForVideoThumbnail = (ImageView) itemView.findViewById(R.id.uImgFullScreenStoryForVideoThumbnail);
 
         if (uVidViewFullScreenStoryForVideo != null) {
             exoPlayer = ExoPlayerFactory.newSimpleInstance(FullScreenActivityForStoryAllTypeOfView.ourContext);
 
             DataSpec dataSpec = new DataSpec(fromFile);
             final FileDataSource fileDataSource = new FileDataSource();
+
             try {
                 fileDataSource.open(dataSpec);
             } catch (FileDataSource.FileDataSourceException e) {
@@ -535,7 +536,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
 
                         case Player.STATE_ENDED:
                             exoPlayer.seekTo(0);
-                            exoPlayer.setPlayWhenReady(false);
+                            exoPlayer.setPlayWhenReady(true);
                             break;
 
                         case Player.STATE_IDLE:

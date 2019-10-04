@@ -51,6 +51,7 @@ import com.rd.veuisdk.utils.importt;
 import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.voidd;
 import com.reload.snappily.adapters.GalleryWishesFullScreenOnlyVideoAdapter;
+import com.reload.snappily.call_backs.GalleryFragmentScrollCallBacks;
 import com.reload.snappily.configs.ApiConfig;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.connections.RetrofitConnection;
@@ -136,7 +137,9 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
 
             @Override
             public void onPageRelease(boolean isNext, int position) {
-                GalleryFragment.onScrollToPosition(position);
+                GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position);
+//                GalleryFragmentScrollCallBacks.OnScrollListener(position);
+//                GalleryFragment.onScrollToPosition(position);
                 returnValue = position;
                 int index = 0;
                 if (isNext) {
@@ -162,7 +165,14 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
         final ImageView uImgFullScreenSingleVideoThumbnail = (ImageView) itemView.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
 
         if (videoView != null) {
-            videoView.start();
+
+            videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                @Override
+                public void onPrepared(MediaPlayer mp) {
+                    videoView.start();
+                    uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
+                }
+            });
 
             uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
 
@@ -204,14 +214,6 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                     return false;
                 }
             });
-
-            videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
-                @Override
-                public void onPrepared(MediaPlayer mp) {
-                    uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
-                }
-            });
-
 
             imgPlay.setOnClickListener(new View.OnClickListener() {
                 @Override
