@@ -36,6 +36,9 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends RecyclerView.Adapte
             case AppConfig.gallery_post_description_with_single_video:
                 return new AllTypeOfViews.GalleryWishesFullScreenSingleVideoPostHolder(LayoutInflater.from(GalleryWishesFullScreenOnlyVideoActivity.ourContext).inflate(R.layout.layout_gallery_wishes_full_screen_single_video, parent, false));
 
+            case AppConfig.gallery_post_description_with_single_mv:
+                return new AllTypeOfViews.GalleryWishesFullScreenSingleMVPostHolder(LayoutInflater.from(GalleryWishesFullScreenOnlyVideoActivity.ourContext).inflate(R.layout.layout_gallery_wishes_full_screen_single_mv, parent, false));
+
             default:
                 return new AllTypeOfViews.DescriptionWithNoLayoutPostGalleryHolder(LayoutInflater.from(GalleryWishesFullScreenOnlyVideoActivity.ourContext).inflate(R.layout.layout_gallery_post_no_layout, parent, false));
         }
@@ -47,6 +50,10 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends RecyclerView.Adapte
         switch (result.type) {
             case AppConfig.gallery_post_description_with_single_video:
                 ((AllTypeOfViews.GalleryWishesFullScreenSingleVideoPostHolder) viewHolder).onBindView(this, appGalleryWishesFullScreenPosts, result, position);
+                break;
+
+            case AppConfig.gallery_post_description_with_single_mv:
+                ((AllTypeOfViews.GalleryWishesFullScreenSingleMVPostHolder) viewHolder).onBindView(this, appGalleryWishesFullScreenPosts, result, position);
                 break;
 
             default:
@@ -61,6 +68,9 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends RecyclerView.Adapte
         switch (result.type) {
             case AppConfig.gallery_post_description_with_single_video:
                 return AppConfig.gallery_post_description_with_single_video;
+
+            case AppConfig.gallery_post_description_with_single_mv:
+                return AppConfig.gallery_post_description_with_single_mv;
 
             default:
                 return AppConfig.gallery_post_description_with_no_layout;

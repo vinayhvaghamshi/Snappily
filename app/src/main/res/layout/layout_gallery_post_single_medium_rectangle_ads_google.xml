@@ -21,7 +21,8 @@
             android:layout_height="275dp"
             android:layout_gravity="center"
             android:foregroundGravity="center"
-            android:gravity="center" />
+            android:gravity="center"
+            android:paddingStart="-20dp" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

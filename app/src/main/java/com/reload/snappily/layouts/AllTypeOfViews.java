@@ -37,6 +37,7 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.videoplayer.*;
+
 import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -2041,6 +2042,11 @@ public class AllTypeOfViews {
                                 setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
                             }
                             AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        } else if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_mv) {
+                            if (i == position) {
+                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
+                            }
+                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
                         }
                     }
 
@@ -2069,6 +2075,11 @@ public class AllTypeOfViews {
 
                     for (int i = 0; i < galleryPostArrayList.size(); i++) {
                         if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_video) {
+                            if (i == position) {
+                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
+                            }
+                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        } else if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_mv) {
                             if (i == position) {
                                 setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
                             }
@@ -4328,6 +4339,7 @@ public class AllTypeOfViews {
         private final ConstraintSet set;
         private final CardView uCardViewMainForGalleryPost;
         private final AdvTextView uTxtDisplayMessage;
+        private int setPosition;
 
         public DescriptionWithSingleMVPostGalleryHolder(View inflate) {
             super(inflate);
@@ -4356,6 +4368,80 @@ public class AllTypeOfViews {
             set.applyTo(uConstraintLayoutGalleryPost);
 
             uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
+                @Override
+                public void onTapClick(View v) {
+//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+
+                    AppConfig.appGalleryWishesFullScreenPosts.clear();
+
+                    for (int i = 0; i < galleryPostArrayList.size(); i++) {
+                        if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_video) {
+                            if (i == position) {
+                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
+                            }
+                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        } else if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_mv) {
+                            if (i == position) {
+                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
+                            }
+                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        }
+                    }
+
+                    if (Build.VERSION.SDK_INT < 21) {
+                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
+                        intent.putExtra("_id", galleryPost._id);
+                        intent.putExtra("position", setPosition);
+                        activity.startActivityForResult(intent, 1001);
+                    } else {
+                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
+                        intent.putExtra("_id", galleryPost._id);
+                        intent.putExtra("position", setPosition);
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, uCardViewMainForGalleryPost, activity.getString(R.string.transition_test));
+                        activity.startActivityForResult(intent, 1001, options.toBundle());
+                    }
+                }
+            });
+
+            uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
+                @Override
+                public void onTapClick(View v) {
+//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
+
+                    AppConfig.appGalleryWishesFullScreenPosts.clear();
+
+                    for (int i = 0; i < galleryPostArrayList.size(); i++) {
+                        if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_video) {
+                            if (i == position) {
+                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
+                            }
+                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        } else if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_mv) {
+                            if (i == position) {
+                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
+                            }
+                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        }
+                    }
+
+                    if (Build.VERSION.SDK_INT < 21) {
+                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
+                        intent.putExtra("_id", galleryPost._id);
+                        intent.putExtra("position", setPosition);
+                        activity.startActivity(intent);
+                    } else {
+                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
+                        intent.putExtra("_id", galleryPost._id);
+                        intent.putExtra("position", setPosition);
+                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, v, activity.getString(R.string.transition_test));
+                        activity.startActivityForResult(intent, 1001, options.toBundle());
+                    }
+                }
+            });
+
+            /*uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
 //                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
@@ -4411,7 +4497,67 @@ public class AllTypeOfViews {
                         MainActivity.ourContext.startActivityForResult(intent, 700, options.toBundle());
                     }
                 }
-            });
+            });*/
+        }
+    }
+
+    public static class GalleryWishesFullScreenSingleMVPostHolder extends RecyclerView.ViewHolder {
+        private final TextView aeTvTitle;
+        private final TextView acknowledge;
+        private final ImageView uImgFullScreenSingleVideoThumbnail;
+        private final VideoView videoView;
+        private final TextView aeMedia;
+
+        public GalleryWishesFullScreenSingleMVPostHolder(View inflate) {
+            super(inflate);
+            aeTvTitle = (TextView) inflate.findViewById(R.id.aeTvTitle);
+            acknowledge = (TextView) inflate.findViewById(R.id.aeMedia);
+            uImgFullScreenSingleVideoThumbnail = (ImageView) inflate.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
+            videoView = (android.widget.VideoView) inflate.findViewById(R.id.video_view);
+            aeMedia = (TextView) itemView.findViewById(R.id.aeMedia);
+        }
+
+        public void onBindView(GalleryWishesFullScreenOnlyVideoAdapter galleryWishesFullScreenOnlyVideoAdapter, ArrayList<GalleryWishesPost.Result> appGalleryWishesFullScreenPosts, GalleryWishesPost.Result result, int position) {
+            AETemplateInfo var17 = new AETemplateInfo();
+            var17.I(result.media_file_base_url + result.media_file_short_url);
+            var17.mine(result.media_thumbnail_base_url + result.media_thumbnail_short_url);
+            var17.acknowledge(result.message);
+            var17.darkness("1569320358");
+            var17.This((float) result.width / (float) result.height);
+            var17.thing(result.media_base_url + result.media_short_url);
+            var17.This(result.picture_need, result.text_need, result.video_need);
+
+            aeTvTitle.setText(result.message);
+
+            This(aeMedia, var17);
+
+            Glide.with(GalleryWishesFullScreenOnlyVideoActivity.ourContext)
+                    .load(ApiConfig.parseUrl(result.media_thumbnail_base_url + result.media_thumbnail_short_url))
+                    .into(uImgFullScreenSingleVideoThumbnail);
+
+            videoView.setVideoURI(Uri.parse(ApiConfig.parseUrl(result.media_base_url + "" + result.media_short_url)));
+
+        }
+
+        private void This(TextView aeMedia, AETemplateInfo mine) {
+            int var1 = 1;
+            StringBuilder var2 = new StringBuilder();
+            if (mine.darkness() > 0) {
+                var2.append(var1).append(". ").append(GalleryWishesFullScreenOnlyVideoActivity.ourContext.getString(com.rd.veuisdk.R.string.ae_media_word, new Object[]{mine.darkness()})).append(" \n");
+                ++var1;
+            }
+
+            if (mine.of() > 0) {
+                var2.append(var1).append(". ").append(GalleryWishesFullScreenOnlyVideoActivity.ourContext.getString(com.rd.veuisdk.R.string.ae_media_image, new Object[]{mine.of()})).append(" \n");
+                ++var1;
+            }
+
+            if (mine.I() > 0) {
+                var2.append(var1).append(". ").append(GalleryWishesFullScreenOnlyVideoActivity.ourContext.getString(com.rd.veuisdk.R.string.ae_mode_media, new Object[]{mine.I()})).append(" \n");
+                ++var1;
+            }
+
+            aeMedia.setText(var2.toString());
         }
     }
 }

@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import androidx.appcompat.content.res.AppCompatResources.getDrawable
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.appbar.AppBarLayout
 import com.videoplayer.*
 import com.reload.snappily.MainActivity
 import com.reload.snappily.R
@@ -43,6 +44,12 @@ class GalleryFragment : Fragment {
 
     companion object {
         @SuppressLint("StaticFieldLeak")
+        private lateinit var mRecyclerViewGallery: AdvRecyclerView
+
+        @SuppressLint("StaticFieldLeak")
+        private lateinit var uAppBarLayout: AppBarLayout
+
+        @SuppressLint("StaticFieldLeak")
         private var ourInstance: GalleryFragment? = null
 
         /**
@@ -66,6 +73,14 @@ class GalleryFragment : Fragment {
             }
             return ourInstance!!*/
             return GalleryFragment(contactsName, contactsNumber, ourContext)
+        }
+
+        @JvmStatic
+        fun onScrollToPosition(result: Int) {
+            if (result >= 5) {
+                uAppBarLayout.setExpanded(false, true)
+                mRecyclerViewGallery.scrollToPosition(result)
+            }
         }
     }
 
@@ -91,8 +106,6 @@ class GalleryFragment : Fragment {
         return inflater.inflate(R.layout.fragment_gallery, container, false)
     }
 
-    private lateinit var mRecyclerViewGallery: AdvRecyclerView
-
     private lateinit var mSwipeRefreshLayoutForGallery: SwipeRefreshLayout
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -102,6 +115,8 @@ class GalleryFragment : Fragment {
          val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
          MainActivity.drawer.addDrawerListener(toggle)
          toggle.syncState()*/
+
+        uAppBarLayout = view.findViewById<View>(R.id.mAppBarLayout) as AppBarLayout
 
         mImgUserProfilePicture = view.findViewById<View>(R.id.uImgUserProfilePicture) as CircleImageView
         mRecyclerViewGallery = view.findViewById<View>(R.id.uRecyclerViewGallery) as AdvRecyclerView
@@ -353,18 +368,24 @@ class GalleryFragment : Fragment {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == 1001 && resultCode == Activity.RESULT_OK) {
-            val result = data!!.getIntExtra("result", 0)
-            val _id = data.getLongExtra("_id", 0)
-            if (result != 0) {
-                for (i in mGalleryAdapter.galleryPostArrayList.indices) {
-                    if (mGalleryAdapter.galleryPostArrayList.get(i)._id == _id) {
-                        mRecyclerViewGallery.postDelayed(Runnable {
-                            mAppBarLayout.setExpanded(false, true)
-                            mRecyclerViewGallery.smoothScrollToPosition(i)
-                        }, 200)
-                    }
+//            val result = data!!.getIntExtra("result", 0)
+//            val _id = data.getLongExtra("_id", 0)
+//            if (result >= 0) {
+            /*for (i in mGalleryAdapter.galleryPostArrayList.indices) {
+                if (mGalleryAdapter.galleryPostArrayList.get(i)._id == _id) {
+                    mRecyclerViewGallery.postDelayed(Runnable {
+                        mAppBarLayout.setExpanded(false, true)
+                        mRecyclerViewGallery.smoothScrollToPosition(i)
+                    }, 200)
                 }
-            }
+            }*/
+
+            /*mRecyclerViewGallery.postDelayed(Runnable {
+                mAppBarLayout.setExpanded(false, true)
+                mRecyclerViewGallery.smoothScrollToPosition(result)
+            }, 200)*/
+//                mAppBarLayout.setExpanded(false, true)
+//            }
         } else {
             super.onActivityResult(requestCode, resultCode, data)
         }

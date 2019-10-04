@@ -109,7 +109,7 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
         ((Activity) var0).startActivityForResult(var5, var4);
     }
 
-    static void This(Context var0, int var1, int var2, int var3, int var4) {
+    public static void This(Context var0, int var1, int var2, int var3, int var4) {
         Intent var5 = new Intent(var0, SelectMediaActivity.class);
         var5.putExtra("PARAM_AE_MEDIA_detail", true);
         var5.putExtra("ae_media_pic_num", var1);

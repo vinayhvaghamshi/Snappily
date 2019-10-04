@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AnimationUtils
 import android.widget.Toast
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -289,6 +290,8 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                     mRecyclerViewStories.visibility = ConstraintLayout.GONE
 
                     mBtnWhatsAppScanner.setOnClickListener {
+                        mBtnWhatsAppScanner.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_scan_whats_app))
+
                         AppConfig.storage_permission_for_whatsapp_stories = true
 
                         if (Permissions().FragmentForRequestReadExternalStorage(activity!!, this)) {
@@ -412,6 +415,8 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                     mRecyclerViewStories.visibility = ConstraintLayout.GONE
 
                     mBtnWhatsAppScanner.setOnClickListener {
+                        mBtnWhatsAppScanner.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_scan_whats_app))
+
                         Toast.makeText(MainActivity.ourContext, "WhatsApp is not active!!", Toast.LENGTH_LONG).show()
                     }
                 }
@@ -426,6 +431,8 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
             mRecyclerViewStories.visibility = ConstraintLayout.GONE
 
             mBtnWhatsAppScanner.setOnClickListener {
+                mBtnWhatsAppScanner.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_scan_whats_app))
+
                 AppConfig.storage_permission_for_whatsapp_stories = true
 
                 if (Permissions().FragmentForRequestReadExternalStorage(activity!!, this)) {

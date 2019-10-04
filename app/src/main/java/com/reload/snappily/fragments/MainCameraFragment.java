@@ -183,6 +183,7 @@ public class MainCameraFragment extends Fragment {
         uTxtTurnOnCamera.setOnClickListener(new OnTapListener() {
             @Override
             public void onTapClick(View v) {
+                uTxtTurnOnCamera.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
                 new Permissions().RequestCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this);
             }
         });

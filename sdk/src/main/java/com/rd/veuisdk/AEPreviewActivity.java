@@ -237,7 +237,7 @@ public class AEPreviewActivity extends BaseActivity {
         AEPreviewActivity.this.By = new ArrayList();
     }
 
-    static void This(Context var0, AETemplateInfo var1, ArrayList<MediaObject> var2, int var3) {
+    public static void This(Context var0, AETemplateInfo var1, ArrayList<MediaObject> var2, int var3) {
         Intent var4 = new Intent(var0, AEPreviewActivity.class);
         var4.putExtra("ae_Info", var1);
         var4.putExtra("ae_Info_media", var2);

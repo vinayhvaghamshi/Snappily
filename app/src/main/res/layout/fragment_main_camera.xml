@@ -59,6 +59,7 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/xml_for_button_for_scan_whatsapp_status"
             android:fontFamily="sans-serif-medium"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:text="Turn On"
             android:textColor="#FFFFFF"
             android:textSize="20sp"
@@ -66,7 +67,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView14"
-            tools:ignore="HardcodedText" />
+            tools:ignore="HardcodedText,UnusedAttribute" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <FrameLayout

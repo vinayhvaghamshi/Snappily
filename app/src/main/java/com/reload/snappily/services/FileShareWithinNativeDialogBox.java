@@ -127,22 +127,26 @@ public class FileShareWithinNativeDialogBox {
 
     private void onCompletedAndReadyToShareTheFile(String action, File destinationFile, String message, boolean downloadComplete) {
         if (downloadComplete) {
-            if (AppConfig.post_board_download_action_image.equals(action)) {
-                Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-                sharingIntent.setType("text/plain");
-                sharingIntent.putExtra(Intent.EXTRA_TITLE, MainActivity.ourContext.getString(R.string.share_extra_title));
-                sharingIntent.putExtra(Intent.EXTRA_SUBJECT, MainActivity.ourContext.getString(R.string.share_extra_subject));
-                sharingIntent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(destinationFile));
-                sharingIntent.putExtra(Intent.EXTRA_TEXT, message);
-                MainActivity.ourContext.startActivity(Intent.createChooser(sharingIntent, "Share with"));
-            } else if (AppConfig.post_board_download_action_video.equals(action)) {
-                Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-                sharingIntent.setType("text/plain");
-                sharingIntent.putExtra(Intent.EXTRA_TITLE, MainActivity.ourContext.getString(R.string.share_extra_title));
-                sharingIntent.putExtra(Intent.EXTRA_SUBJECT, MainActivity.ourContext.getString(R.string.share_extra_subject));
-                sharingIntent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(destinationFile));
-                sharingIntent.putExtra(Intent.EXTRA_TEXT, message);
-                MainActivity.ourContext.startActivity(Intent.createChooser(sharingIntent, "Share with"));
+            try {
+                if (AppConfig.post_board_download_action_image.equals(action)) {
+                    Intent sharingIntent = new Intent(Intent.ACTION_SEND);
+                    sharingIntent.setType("text/plain");
+                    sharingIntent.putExtra(Intent.EXTRA_TITLE, MainActivity.ourContext.getString(R.string.share_extra_title));
+                    sharingIntent.putExtra(Intent.EXTRA_SUBJECT, MainActivity.ourContext.getString(R.string.share_extra_subject));
+                    sharingIntent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(destinationFile));
+                    sharingIntent.putExtra(Intent.EXTRA_TEXT, message);
+                    MainActivity.ourContext.startActivity(Intent.createChooser(sharingIntent, "Share with"));
+                } else if (AppConfig.post_board_download_action_video.equals(action)) {
+                    Intent sharingIntent = new Intent(Intent.ACTION_SEND);
+                    sharingIntent.setType("text/plain");
+                    sharingIntent.putExtra(Intent.EXTRA_TITLE, MainActivity.ourContext.getString(R.string.share_extra_title));
+                    sharingIntent.putExtra(Intent.EXTRA_SUBJECT, MainActivity.ourContext.getString(R.string.share_extra_subject));
+                    sharingIntent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(destinationFile));
+                    sharingIntent.putExtra(Intent.EXTRA_TEXT, message);
+                    MainActivity.ourContext.startActivity(Intent.createChooser(sharingIntent, "Share with"));
+                }
+            } catch (Exception ignored) {
+
             }
         }
         SDKUtils.onVideoExport(MainActivity.ourContext, destinationFile.toString());

@@ -12,6 +12,7 @@ import com.rd.http.MD5;
 import com.rd.lib.utils.CoreUtils;
 import com.rd.lib.utils.HttpUtils;
 //import com.rd.lib.utils.//LogUtil;
+import com.rd.lib.utils.LogUtil;
 import com.rd.lib.utils.ThreadPoolUtils;
 
 import java.io.File;
@@ -148,7 +149,12 @@ public class DownLoadUtils {
         } else {
             File var3 = new File(Environment.getExternalStorageDirectory(), "TempDownLoad/");
             DownLoadUtils.this.This(var3);
-            File var4 = new File(var3.getAbsolutePath(), String.format("%s_.%s", MD5.getMD5(var1), var2));
+            File dir = new File(Environment.getExternalStorageDirectory().getAbsolutePath() + "/Android/data/com.reload.snappily/files/rdve/ae/");
+            if (!dir.exists() || !dir.isDirectory()) {
+                dir.mkdirs();
+            }
+            String NewString = var2.replaceAll("null/", "");
+            File var4 = new File(dir, NewString);
             return var4.toString();
         }
     }
@@ -202,6 +208,7 @@ public class DownLoadUtils {
             if (var4 >= 200 && var4 < 400) {
                 String var5 = DownLoadUtils.this.This(DownLoadUtils.this.darkness, DownLoadUtils.this.I);
                 File var6 = new File(var5 + ".io");
+
                 if (var6.exists()) {
                     try {
                         var6.delete();

@@ -8,16 +8,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.VideoView;
 
 import com.dingmouren.layoutmanagergroup.viewpager.OnViewPagerListener;
@@ -35,18 +38,36 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.InstanceIdResult;
+import com.rd.downfile.utils.DownLoadUtils;
+import com.rd.downfile.utils.IDownListener;
+import com.rd.http.MD5;
+import com.rd.lib.utils.CoreUtils;
+import com.rd.veuisdk.AEPreviewActivity;
+import com.rd.veuisdk.SelectMediaActivity;
+import com.rd.veuisdk.ae.doo;
+import com.rd.veuisdk.ae.model.AETemplateInfo;
+import com.rd.veuisdk.ui.forr;
+import com.rd.veuisdk.utils.importt;
+import com.rd.veuisdk.utils.returnn;
+import com.rd.veuisdk.utils.voidd;
 import com.reload.snappily.adapters.GalleryWishesFullScreenOnlyVideoAdapter;
 import com.reload.snappily.configs.ApiConfig;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.connections.RetrofitConnection;
+import com.reload.snappily.fragments.GalleryFragment;
 import com.reload.snappily.libs.AdvTextView;
 import com.reload.snappily.libs.OnTapListener;
 import com.reload.snappily.models.AppUser;
+import com.reload.snappily.services.Permissions;
 import com.reload.snappily.session.SessionManager;
 import com.snappily.utils.DateUtils;
 
 import org.jetbrains.annotations.NotNull;
+import org.json.JSONException;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Date;
 
 import retrofit2.Call;
@@ -65,6 +86,10 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
     private ProgressBar uProgressBarHorizontalFullScreenVideoView;
     private int onPageSelected = 0;
     private int returnValue;
+    protected boolean isRunning = false;
+    private DownLoadUtils V;
+    private forr Tempest;
+    private AETemplateInfo mine;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -106,11 +131,12 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
         mLayoutManager.setOnViewPagerListener(new OnViewPagerListener() {
             @Override
             public void onInitComplete() {
-                playVideo(0);
+                playVideo(getIntent().getIntExtra("position", 0));
             }
 
             @Override
             public void onPageRelease(boolean isNext, int position) {
+                GalleryFragment.onScrollToPosition(position);
                 returnValue = position;
                 int index = 0;
                 if (isNext) {
@@ -134,7 +160,6 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
         videoView = (VideoView) itemView.findViewById(R.id.video_view);
         imgPlay = (RelativeLayout) itemView.findViewById(R.id.img_play);
         final ImageView uImgFullScreenSingleVideoThumbnail = (ImageView) itemView.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
-        AdvTextView uTxtMusicAlbumName = (AdvTextView) itemView.findViewById(R.id.uTxtMusicAlbumName);
 
         if (videoView != null) {
             videoView.start();
@@ -205,12 +230,47 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                 }
             });
 
-            uTxtMusicAlbumName.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    uTxtMusicAlbumName.setSelected(true);
+            if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_video) {
+                try {
+                    AdvTextView uTxtMusicAlbumName = (AdvTextView) itemView.findViewById(R.id.uTxtMusicAlbumName);
+
+                    uTxtMusicAlbumName.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            uTxtMusicAlbumName.setSelected(true);
+                        }
+                    }, 1000);
+                } catch (Exception ignored) {
                 }
-            }, 1000);
+            } else if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_mv) {
+                mine = new AETemplateInfo();
+                mine.I(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_file_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_file_short_url);
+                mine.mine(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_thumbnail_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_thumbnail_short_url);
+                mine.acknowledge(AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                mine.darkness("1569320358");
+                mine.This((float) AppConfig.appGalleryWishesFullScreenPosts.get(position).width / (float) AppConfig.appGalleryWishesFullScreenPosts.get(position).height);
+                mine.thing(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_short_url);
+                mine.This(AppConfig.appGalleryWishesFullScreenPosts.get(position).picture_need, AppConfig.appGalleryWishesFullScreenPosts.get(position).text_need, AppConfig.appGalleryWishesFullScreenPosts.get(position).video_need);
+
+//                TextView aeMedia = (TextView) itemView.findViewById(R.id.aeMedia);
+
+                String var2 = This(mine);
+                if (voidd.isExist(var2)) {
+                    mine = this.thing(var2);
+                }
+//                this.This(aeMedia);
+
+                com.rd.lib.ui.ExtButton btnPreview = (com.rd.lib.ui.ExtButton) itemView.findViewById(R.id.btnPreview);
+                btnPreview.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View var1) {
+                        if (new Permissions().checkCameraAllPermission(GalleryWishesFullScreenOnlyVideoActivity.this)) {
+                            thing(mine);
+                        } else {
+                            new Permissions().RequestCameraAllPermission(GalleryWishesFullScreenOnlyVideoActivity.this);
+                        }
+                    }
+                });
+            }
 
             if (AppConfig.appGalleryWishesFullScreenPosts.size() == (position + 1) || AppConfig.appGalleryWishesFullScreenPosts.size() == (getIntent().getIntExtra("position", 0) + 1)) {
                 onPageSelected++;
@@ -226,6 +286,9 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
     @Override
     protected void onPause() {
         super.onPause();
+        if (null != this.V) {
+            this.V.setCancel();
+        }
         setPauseCurrentVideo();
     }
 
@@ -350,5 +413,139 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                 Log.d("Hidden", t.getMessage() + " and " + t.toString() + " and " + call.toString());
             }
         });
+    }
+
+    protected void onToast(String var1) {
+        returnn.This(this, (String) null, var1, 0);
+    }
+
+    private void thing(final AETemplateInfo var1) {
+        if (TextUtils.isEmpty(var1.i())) {
+            if (CoreUtils.checkNetworkInfo(this) == 0) {
+                this.onToast(this.getString(R.string.please_check_network));
+            } else {
+                String var2 = This(var1);
+                this.getWindow().addFlags(128);
+                this.V = new DownLoadUtils(this, (long) var1.From().hashCode(), var1.From(), var2);
+                this.Tempest = returnn.This(this, R.string.dialog_download_ing, false, false, new DialogInterface.OnCancelListener() {
+                    public void onCancel(DialogInterface var1) {
+                        if (null != GalleryWishesFullScreenOnlyVideoActivity.this.V) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.V.setCancel();
+                            GalleryWishesFullScreenOnlyVideoActivity.this.V = null;
+                        }
+
+                        GalleryWishesFullScreenOnlyVideoActivity.this.Tempest = null;
+                    }
+                });
+                this.Tempest.This(100);
+                this.Tempest.thing(1);
+                this.V.DownFile(new IDownListener() {
+                    public void onFailed(long var1x, int var3) {
+                        if (null != GalleryWishesFullScreenOnlyVideoActivity.this.Tempest) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest.dismiss();
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest = null;
+                        }
+
+                        GalleryWishesFullScreenOnlyVideoActivity.this.V = null;
+                        if (var3 == -1) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.onToast(GalleryWishesFullScreenOnlyVideoActivity.this.getString(R.string.please_check_network));
+                        } else {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.onToast(GalleryWishesFullScreenOnlyVideoActivity.this.getString(R.string.download_failed));
+                        }
+
+                    }
+
+                    public void Canceled(long var1x) {
+                        if (null != GalleryWishesFullScreenOnlyVideoActivity.this.Tempest) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest.dismiss();
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest = null;
+                        }
+
+                        GalleryWishesFullScreenOnlyVideoActivity.this.V = null;
+                        if (GalleryWishesFullScreenOnlyVideoActivity.this.isRunning) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.onToast(GalleryWishesFullScreenOnlyVideoActivity.this.getString(R.string.download_failed));
+                        }
+
+                    }
+
+                    public void onProgress(long var1x, int var3) {
+                        if (null != GalleryWishesFullScreenOnlyVideoActivity.this.Tempest) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest.thing(var3);
+                        }
+
+                    }
+
+                    public void Finished(long var1x, String var3) {
+                        if (null != GalleryWishesFullScreenOnlyVideoActivity.this.Tempest) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest.thing(100);
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest.dismiss();
+                            GalleryWishesFullScreenOnlyVideoActivity.this.Tempest = null;
+                        }
+
+                        GalleryWishesFullScreenOnlyVideoActivity.this.V = null;
+                        File var4 = new File(GalleryWishesFullScreenOnlyVideoActivity.This(var1));
+                        if (var4.exists()) {
+                            GalleryWishesFullScreenOnlyVideoActivity.this.mine = GalleryWishesFullScreenOnlyVideoActivity.this.thing(var4.getAbsolutePath());
+                            if (GalleryWishesFullScreenOnlyVideoActivity.this.isRunning) {
+                                GalleryWishesFullScreenOnlyVideoActivity.this.thing(GalleryWishesFullScreenOnlyVideoActivity.this.mine);
+                            }
+                        }
+
+                    }
+                });
+            }
+        } else if (var1.of() == 0 && var1.I() == 0) {
+            AEPreviewActivity.This(this, var1, (ArrayList) null, 600);
+        } else {
+            SelectMediaActivity.This(this, var1.of(), var1.darkness(), var1.I(), 601);
+        }
+    }
+
+    private AETemplateInfo thing(String var1) {
+        AETemplateInfo var2 = null;
+
+        try {
+            var2 = doo.This(var1);
+            var2.acknowledge(this.mine.Tempest());
+            var2.mine(this.mine.V());
+            var2.This(var1);
+            var2.This(this.mine.This());
+            var2.This(this.mine.of(), this.mine.darkness(), this.mine.I());
+            var2.thing(this.mine.thing());
+            var2.I(this.mine.From());
+            var2.darkness(this.mine.mine());
+            return var2;
+        } catch (JSONException var4) {
+            var4.printStackTrace();
+        } catch (IOException var5) {
+            var5.printStackTrace();
+        }
+
+        return null;
+    }
+
+    private void This(TextView aeMedia) {
+        int var1 = 1;
+        StringBuffer var2 = new StringBuffer();
+        if (this.mine.darkness() > 0) {
+            var2.append(var1 + ". " + this.getString(com.rd.veuisdk.R.string.ae_media_word, new Object[]{this.mine.darkness()}) + " \n");
+            ++var1;
+        }
+
+        if (this.mine.of() > 0) {
+            var2.append(var1 + ". " + this.getString(com.rd.veuisdk.R.string.ae_media_image, new Object[]{this.mine.of()}) + " \n");
+            ++var1;
+        }
+
+        if (this.mine.I() > 0) {
+            var2.append(var1 + ". " + this.getString(com.rd.veuisdk.R.string.ae_mode_media, new Object[]{this.mine.I()}) + " \n");
+            ++var1;
+        }
+
+        aeMedia.setText(var2.toString());
+    }
+
+    static String This(AETemplateInfo var0) {
+        return importt.V() + "/" + MD5.getMD5(var0.From()) + var0.mine() + ".zip";
     }
 }
