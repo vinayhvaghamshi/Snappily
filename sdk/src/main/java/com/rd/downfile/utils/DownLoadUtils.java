@@ -146,7 +146,7 @@ public class DownLoadUtils {
     private String This(String var1, String var2) {
         if (!TextUtils.isEmpty(var2) && var2.startsWith("/")) {
             return var2;
-        } else {
+        } else if (var1.contains(".zip") && var2.contains(".zip")) {
             File var3 = new File(Environment.getExternalStorageDirectory(), "TempDownLoad/");
             DownLoadUtils.this.This(var3);
             File dir = new File(Environment.getExternalStorageDirectory().getAbsolutePath() + "/Android/data/com.reload.snappily/files/rdve/ae/");
@@ -155,6 +155,11 @@ public class DownLoadUtils {
             }
             String NewString = var2.replaceAll("null/", "");
             File var4 = new File(dir, NewString);
+            return var4.toString();
+        } else {
+            File var3 = new File(Environment.getExternalStorageDirectory(), "TempDownLoad/");
+            DownLoadUtils.this.This(var3);
+            File var4 = new File(var3.getAbsolutePath(), String.format("%s_.%s", MD5.getMD5(var1), var2));
             return var4.toString();
         }
     }

@@ -21,7 +21,8 @@
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="10dp"
+            android:padding="6dp"
             android:src="@drawable/bottom_menu_cancel"
             tools:ignore="ContentDescription" />
 
@@ -43,7 +44,12 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/btnAddMusic"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:paddingStart="5dp"
+                    android:paddingLeft="5dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="5dp"
+                    tools:ignore="RtlHardcoded">
 
                     <ImageView
                         android:id="@+id/btnAddMusic1"
@@ -102,7 +108,8 @@
                         android:layout_height="10dp"
                         android:layout_gravity="center"
                         android:scrollHorizontally="false"
-                        android:src="@drawable/edit_music_icon" />
+                        android:src="@drawable/edit_music_icon"
+                        tools:ignore="ContentDescription" />
 
 
                     <TextView
@@ -112,12 +119,13 @@
                         android:layout_gravity="center"
                         android:layout_margin="0dp"
                         android:gravity="center"
-                        android:paddingLeft="4dp"
+                        android:paddingStart="4dp"
                         android:paddingTop="5dp"
                         android:paddingBottom="5dp"
                         android:scrollHorizontally="false"
                         android:textColor="#b3ffffff"
-                        android:textSize="@dimen/text_size_12" />
+                        android:textSize="@dimen/text_size_12"
+                        tools:ignore="RtlSymmetry,SpUsage" />
 
 
                     <ImageView
@@ -126,11 +134,13 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center"
-                        android:paddingLeft="4dp"
+                        android:paddingStart="4dp"
                         android:scaleType="centerInside"
                         android:scrollHorizontally="false"
-                        android:src="@drawable/edit_text_music_del" />
+                        android:src="@drawable/edit_text_music_del"
+                        tools:ignore="ContentDescription,RtlSymmetry" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -155,9 +165,10 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/record_timer_back"
                 android:gravity="center_vertical"
-                android:paddingLeft="20dp"
+                android:paddingStart="20dp"
                 android:textSize="@dimen/text_size_18"
-                android:visibility="invisible" />
+                android:visibility="invisible"
+                tools:ignore="SpUsage" />
         </com.rd.lib.ui.RotateRelativeLayout>
     </RelativeLayout>
 

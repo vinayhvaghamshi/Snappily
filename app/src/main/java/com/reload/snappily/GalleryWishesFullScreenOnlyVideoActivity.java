@@ -357,10 +357,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                         com.rd.lib.ui.ExtButton btnPreview = (com.rd.lib.ui.ExtButton) itemView.findViewById(R.id.btnPreview);
                         btnPreview.setOnClickListener(new View.OnClickListener() {
                             public void onClick(View var1) {
-                                if (new Permissions().checkCameraAllPermission(GalleryWishesFullScreenOnlyVideoActivity.this)) {
+                                setPauseCurrentVideo();
+                                if (new Permissions().checkStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity.this)) {
                                     thing(mine);
                                 } else {
-                                    new Permissions().RequestCameraAllPermission(GalleryWishesFullScreenOnlyVideoActivity.this);
+                                    new Permissions().RequestStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity.this);
                                 }
                             }
                         });
