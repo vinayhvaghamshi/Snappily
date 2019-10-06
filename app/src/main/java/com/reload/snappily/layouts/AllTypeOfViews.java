@@ -3692,15 +3692,15 @@ public class AllTypeOfViews {
         private final ImageView uImgFullScreenSingleVideoThumbnail;
         private final AdvTextView uTxtPostMessage;
         private final ShineButton uImgGalleryPostLike;
-        private final TextView uTxtGalleryPostLike;
-        private final VideoView videoView;
-        private final RelativeLayout img_play;
+        private final AdvTextView uTxtGalleryPostLike;
+        //        private final VideoView videoView;
+//        private final RelativeLayout img_play;
         private final AdvTextView uTxtMusicAlbumName;
         private final ImageView uImgGalleryPostDownload;
-        private final TextView uTxtGalleryPostDownload;
+        private final AdvTextView uTxtGalleryPostDownload;
         private final ImageView uImgGalleryPostShare;
-        private final TextView uTxtGalleryPostShare;
-        private final TextView uTxtGalleryPostComment;
+        private final AdvTextView uTxtGalleryPostShare;
+        private final AdvTextView uTxtGalleryPostComment;
 
         public GalleryWishesFullScreenSingleVideoPostHolder(View inflate) {
             super(inflate);
@@ -3708,14 +3708,14 @@ public class AllTypeOfViews {
             uImgFullScreenSingleVideoThumbnail = (ImageView) inflate.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
             uTxtPostMessage = (AdvTextView) inflate.findViewById(R.id.uTxtPostMessage);
             uImgGalleryPostLike = (ShineButton) inflate.findViewById(R.id.uImgGalleryPostLike);
-            uTxtGalleryPostLike = (TextView) inflate.findViewById(R.id.uTxtGalleryPostLike);
+            uTxtGalleryPostLike = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostLike);
             uImgGalleryPostDownload = (ImageView) inflate.findViewById(R.id.uImgGalleryPostDownload);
-            uTxtGalleryPostDownload = (TextView) inflate.findViewById(R.id.uTxtGalleryPostDownload);
+            uTxtGalleryPostDownload = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostDownload);
             uImgGalleryPostShare = (ImageView) inflate.findViewById(R.id.uImgGalleryPostShare);
-            uTxtGalleryPostShare = (TextView) inflate.findViewById(R.id.uTxtGalleryPostShare);
-            uTxtGalleryPostComment = (TextView) inflate.findViewById(R.id.uTxtGalleryPostComment);
-            videoView = (VideoView) inflate.findViewById(R.id.video_view);
-            img_play = (RelativeLayout) inflate.findViewById(R.id.img_play);
+            uTxtGalleryPostShare = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostShare);
+            uTxtGalleryPostComment = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostComment);
+//            videoView = (VideoView) inflate.findViewById(R.id.video_view);
+//            img_play = (RelativeLayout) inflate.findViewById(R.id.img_play);
         }
 
         @SuppressLint("SetTextI18n")
@@ -3727,14 +3727,35 @@ public class AllTypeOfViews {
             uTxtPostMessage.setEmojiText(result.message + "", 16, 17);
 
             uImgGalleryPostLike.setChecked(result.is_liked);
-            uTxtGalleryPostLike.setText(new AppUtils().getConvertDecimalFormat(result.count_likes) + "");
-            uTxtGalleryPostDownload.setText(new AppUtils().getConvertDecimalFormat(result.count_downloads) + "");
-            uTxtGalleryPostShare.setText(new AppUtils().getConvertDecimalFormat(result.count_shares) + "");
-            uTxtGalleryPostComment.setText(new AppUtils().getConvertDecimalFormat(result.count_comments) + "");
+
+            if (result.count_likes > 0) {
+                uTxtGalleryPostLike.setEmojiText(new AppUtils().getConvertDecimalFormat(100) + "", 16, 17);
+            } else {
+                uTxtGalleryPostLike.setEmojiText("Like", 16, 17);
+            }
+
+            if (result.count_downloads > 0) {
+                uTxtGalleryPostDownload.setEmojiText(new AppUtils().getConvertDecimalFormat(result.count_downloads) + "", 16, 17);
+            } else {
+                uTxtGalleryPostDownload.setEmojiText("Download", 12, 12);
+            }
+
+            if (result.count_shares > 0) {
+                uTxtGalleryPostShare.setEmojiText(new AppUtils().getConvertDecimalFormat(1000) + "", 16, 17);
+
+            } else {
+                uTxtGalleryPostShare.setEmojiText("Share", 16, 17);
+            }
+
+            if (result.count_comments > 0) {
+                uTxtGalleryPostComment.setEmojiText(new AppUtils().getConvertDecimalFormat(result.count_comments) + "", 16, 17);
+            } else {
+                uTxtGalleryPostComment.setEmojiText("Comment", 12, 12);
+            }
 
             uTxtMusicAlbumName.setTextForMarquee(result.music_album_name + "");
 
-            videoView.setVideoURI(Uri.parse(ApiConfig.parseUrl(result.media_base_url + "" + result.media_short_url)));
+//            videoView.setVideoURI(Uri.parse(ApiConfig.parseUrl(result.media_base_url + "" + result.media_short_url)));
 
             uImgGalleryPostDownload.setOnClickListener(new OnTapListener() {
                 @Override
@@ -3744,7 +3765,12 @@ public class AllTypeOfViews {
                     if (new Permissions().onlyCheckWriteExternalStorage(GalleryWishesFullScreenOnlyVideoActivity.ourContext)) {
                         if (!result.is_download_updated) {
                             result.count_downloads = result.count_downloads + 1;
-                            uTxtGalleryPostDownload.setText(new AppUtils().getConvertDecimalFormat(result.count_downloads) + "");
+                            if (result.count_downloads > 0) {
+                                uTxtGalleryPostDownload.setTextSize(17);
+                                uTxtGalleryPostDownload.setText(new AppUtils().getConvertDecimalFormat(result.count_downloads) + "");
+                            } else {
+                                uTxtGalleryPostDownload.setEmojiText("Download", 12, 12);
+                            }
                         }
 
                         AppDownload appDownload = new AppDownload();
@@ -4505,7 +4531,7 @@ public class AllTypeOfViews {
         private final TextView aeTvTitle;
         private final TextView acknowledge;
         private final ImageView uImgFullScreenSingleVideoThumbnail;
-        private final VideoView videoView;
+        //        private final VideoView videoView;
         private final TextView aeMedia;
 
         public GalleryWishesFullScreenSingleMVPostHolder(View inflate) {
@@ -4513,7 +4539,7 @@ public class AllTypeOfViews {
             aeTvTitle = (TextView) inflate.findViewById(R.id.aeTvTitle);
             acknowledge = (TextView) inflate.findViewById(R.id.aeMedia);
             uImgFullScreenSingleVideoThumbnail = (ImageView) inflate.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
-            videoView = (android.widget.VideoView) inflate.findViewById(R.id.video_view);
+//            videoView = (android.widget.VideoView) inflate.findViewById(R.id.video_view);
             aeMedia = (TextView) itemView.findViewById(R.id.aeMedia);
         }
 
@@ -4535,8 +4561,7 @@ public class AllTypeOfViews {
                     .load(ApiConfig.parseUrl(result.media_thumbnail_base_url + result.media_thumbnail_short_url))
                     .into(uImgFullScreenSingleVideoThumbnail);
 
-            videoView.setVideoURI(Uri.parse(ApiConfig.parseUrl(result.media_base_url + "" + result.media_short_url)));
-
+//            videoView.setVideoURI(Uri.parse(ApiConfig.parseUrl(result.media_base_url + "" + result.media_short_url)));
         }
 
         private void This(TextView aeMedia, AETemplateInfo mine) {

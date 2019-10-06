@@ -5,18 +5,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_gravity="center"
-    android:background="#000000">
+    android:background="#000000"
+    android:keepScreenOn="true">
 
-    <VideoView
-        android:id="@+id/video_view"
+    <com.google.android.exoplayer2.ui.PlayerView
+        android:id="@+id/playerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clickable="false"
         android:focusable="false"
+        android:keepScreenOn="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:resize_mode="fill"
+        app:use_controller="false" />
 
     <ImageView
         android:id="@+id/uImgFullScreenSingleVideoThumbnail"
@@ -34,9 +38,32 @@
         tools:ignore="ContentDescription" />
 
     <RelativeLayout
+        android:id="@+id/img_play"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_centerInParent="true"
+            android:alpha="0.7"
+            android:src="@drawable/ic_play_arrow_black_100dp"
+            tools:ignore="ContentDescription" />
+    </RelativeLayout>
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="150dp"
         android:background="@drawable/drawable_shape_gradient_main_activity_bottom"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -45,19 +72,24 @@
         android:layout_width="100dp"
         android:layout_height="match_parent"
         android:background="@drawable/drawable_shape_gradient_main_activity_bottom_1"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayout24"
-        android:layout_width="45dp"
+        android:layout_width="55dp"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
-        android:layout_marginEnd="14dp"
+        android:layout_marginEnd="8dp"
         android:layout_marginBottom="32dp"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center_horizontal"
+        android:longClickable="true"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -79,14 +111,17 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:id="@+id/constraintLayout2"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="15dp"
+            android:gravity="center"
+            android:orientation="vertical"
             android:visibility="visible"
             app:layout_constraintBottom_toTopOf="@+id/constraintLayout12"
             app:layout_constraintEnd_toEndOf="parent"
@@ -97,7 +132,6 @@
                 android:id="@+id/uImgGalleryPostLike"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
-                android:layout_centerInParent="true"
                 android:src="@android:color/white"
                 app:allow_random_color="false"
                 app:big_shine_color="#9b0003"
@@ -105,10 +139,6 @@
                 app:btn_fill_color="#9b0003"
                 app:click_animation_duration="200"
                 app:enable_flashing="false"
-                app:layout_constraintBottom_toTopOf="@+id/uTxtGalleryPostLike"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
                 app:shine_animation_duration="1500"
                 app:shine_count="8"
                 app:shine_turn_angle="10"
@@ -116,26 +146,25 @@
                 app:small_shine_color="@android:color/white"
                 app:small_shine_offset_angle="20" />
 
-            <TextView
+            <com.reload.snappily.libs.AdvTextView
                 android:id="@+id/uTxtGalleryPostLike"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
+                android:layout_height="25dp"
+                android:layout_marginTop="-1dp"
+                android:singleLine="true"
                 android:text="0"
                 android:textColor="@android:color/white"
                 android:textSize="13sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/uImgGalleryPostLike"
                 tools:ignore="HardcodedText" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:id="@+id/constraintLayout12"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="15dp"
+            android:gravity="center"
+            android:orientation="vertical"
             app:layout_constraintBottom_toTopOf="@+id/constraintLayout21"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -145,33 +174,28 @@
                 android:id="@+id/uImgGalleryPostComment"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
-                android:layout_centerInParent="true"
                 android:src="@drawable/ic_comment_for_full_screen"
-                app:layout_constraintBottom_toTopOf="@+id/uTxtGalleryPostComment"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="ContentDescription" />
 
-            <TextView
+            <com.reload.snappily.libs.AdvTextView
                 android:id="@+id/uTxtGalleryPostComment"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
+                android:layout_height="25dp"
+                android:layout_marginTop="-2dp"
+                android:singleLine="true"
                 android:text="0"
                 android:textColor="@android:color/white"
                 android:textSize="13sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/uImgGalleryPostComment" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:id="@+id/constraintLayout21"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="vertical"
             app:layout_constraintBottom_toTopOf="@+id/constraintLayout20"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -182,33 +206,27 @@
                 android:layout_width="45dp"
                 android:layout_height="45dp"
                 android:src="@drawable/ic_file_download_black_40dp"
-                app:layout_constraintBottom_toTopOf="@+id/uTxtGalleryPostDownload"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="ContentDescription" />
 
-            <TextView
+            <com.reload.snappily.libs.AdvTextView
                 android:id="@+id/uTxtGalleryPostDownload"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
+                android:layout_height="25dp"
+                android:layout_marginTop="-8dp"
+                android:singleLine="true"
                 android:text="0"
                 android:textColor="@android:color/white"
                 android:textSize="13sp"
-                android:visibility="visible"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/uImgGalleryPostDownload"
                 tools:ignore="HardcodedText" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:id="@+id/constraintLayout20"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="15dp"
+            android:gravity="center"
+            android:orientation="vertical"
             app:layout_constraintBottom_toTopOf="@+id/constraintLayout211"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -219,26 +237,19 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:src="@drawable/share_icon"
-                app:layout_constraintBottom_toTopOf="@+id/uTxtGalleryPostShare"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="ContentDescription" />
 
-            <TextView
+            <com.reload.snappily.libs.AdvTextView
                 android:id="@+id/uTxtGalleryPostShare"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="25dp"
+                android:layout_marginTop="-5dp"
+                android:singleLine="true"
                 android:text="0"
                 android:textColor="@android:color/white"
                 android:textSize="13sp"
-                android:visibility="visible"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/uImgGalleryPostShare"
                 tools:ignore="HardcodedText" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayout211"
@@ -270,6 +281,9 @@
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="32dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:longClickable="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/constraintLayout24"
         app:layout_constraintStart_toStartOf="parent">
@@ -332,24 +346,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <RelativeLayout
-        android:id="@+id/img_play"
-        android:layout_width="175dp"
-        android:layout_height="175dp"
-        android:alpha="0"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_centerInParent="true"
-            android:alpha="0.7"
-            android:src="@drawable/ic_play_arrow_black_100dp"
-            tools:ignore="ContentDescription" />
-    </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

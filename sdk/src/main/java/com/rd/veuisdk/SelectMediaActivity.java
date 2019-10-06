@@ -37,6 +37,7 @@ import com.rd.veuisdk.R.color;
 import com.rd.veuisdk.R.id;
 import com.rd.veuisdk.R.layout;
 import com.rd.veuisdk.R.string;
+import com.rd.veuisdk.ae.model.AETemplateInfo;
 import com.rd.veuisdk.dooo.charr;
 import com.rd.veuisdk.dooo.elsee.iff;
 import com.rd.veuisdk.fragment.importt;
@@ -82,6 +83,7 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
     private View s;
     private boolean a = false;
     private Runnable name;
+    private AETemplateInfo mine_1;
 
     public SelectMediaActivity() {
     }
@@ -115,6 +117,16 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
         var5.putExtra("ae_media_pic_num", var1);
         var5.putExtra("ae_media_text_num", var2);
         var5.putExtra("ae_media_video_num", var3);
+        ((Activity) var0).startActivityForResult(var5, var4);
+    }
+
+    public static void This(Context var0, int var1, int var2, int var3, AETemplateInfo mine, int var4) {
+        Intent var5 = new Intent(var0, SelectMediaActivity.class);
+        var5.putExtra("PARAM_AE_MEDIA_detail", true);
+        var5.putExtra("ae_media_pic_num", var1);
+        var5.putExtra("ae_media_text_num", var2);
+        var5.putExtra("ae_media_video_num", var3);
+        var5.putExtra("ae_Info", mine);
         ((Activity) var0).startActivityForResult(var5, var4);
     }
 
@@ -167,6 +179,7 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
             SelectMediaActivity.this.Hamlet = var2.getIntExtra("ae_media_pic_num", -1);
             SelectMediaActivity.this.II = var2.getIntExtra("ae_media_text_num", -1);
             SelectMediaActivity.this.ii = var2.getIntExtra("ae_media_video_num", -1);
+            SelectMediaActivity.this.mine_1 = (AETemplateInfo) var2.getParcelableExtra("ae_Info");
         }
 
         SelectMediaActivity.this.This = var2.getBooleanExtra("action_append", false);
@@ -693,6 +706,9 @@ public class SelectMediaActivity extends BaseActivity implements iff, com.rd.veu
                             var1.putParcelableArrayListExtra("extra_media_list", this.This);
                             if (SelectMediaActivity.this.This) {
                                 SelectMediaActivity.this.setResult(-1, var1);
+
+                                AEPreviewActivity.This(SelectMediaActivity.this, SelectMediaActivity.this.mine_1, this.This, 600);
+
                                 SelectMediaActivity.this.finish();
                             } else {
                                 var1.putParcelableArrayListExtra("intent_extra_scene", this.thing);
