@@ -65,9 +65,9 @@ public class GalleryPostSingleWideSkyScraperGoogleAds extends RelativeLayout {
         View view = inflater.inflate(R.layout.layout_ads_small, null);
         GalleryPostSingleWideSkyScraperGoogleAds.this.addView(view);
 
-        new Thread() {
-            @Override
-            public void run() {
+//        new Thread() {
+//            @Override
+//            public void run() {
                 final AdView mAdView = new AdView(context);
                 mAdView.setAdSize(AdSize.WIDE_SKYSCRAPER);
 
@@ -173,6 +173,6 @@ public class GalleryPostSingleWideSkyScraperGoogleAds extends RelativeLayout {
                     }
                 });
             }
-        }.start();
-    }
+//        }.start();
+//    }
 }

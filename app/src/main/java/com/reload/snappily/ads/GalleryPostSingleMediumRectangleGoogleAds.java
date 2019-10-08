@@ -23,6 +23,7 @@ import com.reload.snappily.R;
 public class GalleryPostSingleMediumRectangleGoogleAds extends RelativeLayout {
 
     private String hashTag = GalleryPostSingleMediumRectangleGoogleAds.class.getSimpleName();
+    private AdRequest adRequest;
 
     public GalleryPostSingleMediumRectangleGoogleAds(Context context) {
         super(context);
@@ -54,11 +55,11 @@ public class GalleryPostSingleMediumRectangleGoogleAds extends RelativeLayout {
         View view = inflater.inflate(R.layout.layout_ads_small, null);
         GalleryPostSingleMediumRectangleGoogleAds.this.addView(view);
 
-        new Thread() {
+        /*new Thread() {
             private AdRequest adRequest;
 
             @Override
-            public void run() {
+            public void run() {*/
                 final AdView mAdView = new AdView(context);
                 mAdView.setAdSize(AdSize.MEDIUM_RECTANGLE);
 
@@ -163,8 +164,8 @@ public class GalleryPostSingleMediumRectangleGoogleAds extends RelativeLayout {
                         });*/
                     }
                 });
-            }
-        }.start();
+            /*}
+        }.start();*/
     }
 }
     /*final com.google.android.gms.ads.doubleclick.PublisherAdView publisherAdView = new com.google.android.gms.ads.doubleclick.PublisherAdView(context);
