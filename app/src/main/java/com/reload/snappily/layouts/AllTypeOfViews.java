@@ -1218,7 +1218,6 @@ public class AllTypeOfViews {
         private final ConstraintSet set;
         private final CardView uCardViewMainForGalleryPost;
 
-
         public DescriptionWithSingleImagePostGalleryHolder(View inflate) {
             super(inflate);
             uCardViewMainForGalleryPost = (CardView) inflate.findViewById(R.id.uCardViewMainForGalleryPost);
