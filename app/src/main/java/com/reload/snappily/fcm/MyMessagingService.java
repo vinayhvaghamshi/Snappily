@@ -18,11 +18,6 @@ package com.reload.snappily.fcm;
  * limitations under the License.
  */
 
-import android.content.Intent;
-import android.util.Log;
-
-import androidx.core.app.ActivityOptionsCompat;
-
 import com.firebase.jobdispatcher.FirebaseJobDispatcher;
 import com.firebase.jobdispatcher.GooglePlayDriver;
 import com.firebase.jobdispatcher.Job;
