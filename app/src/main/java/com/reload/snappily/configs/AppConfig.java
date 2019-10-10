@@ -218,6 +218,8 @@ public class AppConfig {
     public static final int request_Permission_camera_camera_and_all = 113;
     public static final int request_Permission_camera_camera = 114;
     public static final int request_Permission_camera_audio = 115;
+    public static final int request_Permission_storage_for_best_wishes = 116;
+    public static final int request_Permission_storage_for_mv_templates = 117;
 
     public static final ArrayList<AppMessageSuggestion> appMessageSuggestions = new java.util.ArrayList<AppMessageSuggestion>();
 

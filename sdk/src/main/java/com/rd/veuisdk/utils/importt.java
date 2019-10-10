@@ -246,30 +246,37 @@ public class importt {
     }
 
     public static String thing(String var0, String var1) {
-        File var2 = new File(I());
-        This(var2);
-        return TextUtils.isEmpty(var0) ? (new File(var2, var1)).toString() : (new File(var2, String.format("%s_%s", var0, var1))).toString();
+        if (I() != null || !I().equals("")) {
+            File var2 = new File(I());
+            This(var2);
+            return TextUtils.isEmpty(var0) ? (new File(var2, var1)).toString() : (new File(var2, String.format("%s_%s", var0, var1))).toString();
+        } else {
+            return "";
+        }
     }
 
     public static void darkness(final String var0) {
-        File var1 = new File(This());
-        File[] var2 = var1.listFiles(new FilenameFilter() {
-            public boolean accept(File var1, String var2) {
-                return var2.startsWith(var0);
-            }
-        });
-        if (var2 != null && var2.length > 0) {
-            File[] var3 = var2;
-            int var4 = var2.length;
+        if (This() != null) {
+            if (!This().equals("")) {
+                File var1 = new File(This());
+                File[] var2 = var1.listFiles(new FilenameFilter() {
+                    public boolean accept(File var1, String var2) {
+                        return var2.startsWith(var0);
+                    }
+                });
+                if (var2 != null && var2.length > 0) {
+                    File[] var3 = var2;
+                    int var4 = var2.length;
 
-            for (int var5 = 0; var5 < var4; ++var5) {
-                File var6 = var3[var5];
-                if (var6.exists()) {
-                    var6.delete();
+                    for (int var5 = 0; var5 < var4; ++var5) {
+                        File var6 = var3[var5];
+                        if (var6.exists()) {
+                            var6.delete();
+                        }
+                    }
                 }
             }
         }
-
     }
 
     public static String be() {

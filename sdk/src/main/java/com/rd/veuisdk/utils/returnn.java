@@ -31,7 +31,7 @@ public class returnn {
     private static forr This;
     private static Handler thing = new Handler(Looper.getMainLooper());
     private static SoftReference<Toast> of = null;
-    private static Object darkness = new Object();
+    private static final Object darkness = new Object();
     private static SoftReference<Toast> I = null;
     private static Object acknowledge = new Object();
 
@@ -136,10 +136,6 @@ public class returnn {
                     public void run() {
                         synchronized (returnn.darkness) {
                             if (returnn.of != null) {
-                                if (VERSION.SDK_INT < 14 && returnn.of.get() != null) {
-                                    ((Toast) returnn.of.get()).cancel();
-                                }
-
                                 if (returnn.of.get() != null) {
                                     returnn.I(var0, var1, var2, var3);
                                 } else {
@@ -148,11 +144,9 @@ public class returnn {
                             } else {
                                 returnn.darkness(var0, var1, var2, var3);
                             }
-
                             if (returnn.of.get() != null) {
                                 ((Toast) returnn.of.get()).show();
                             }
-
                         }
                     }
                 });

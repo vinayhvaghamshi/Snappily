@@ -53,7 +53,6 @@ import retrofit2.Callback
 import retrofit2.Response
 import java.util.*
 
-
 class MainActivity : AppCompatActivity() {
 
     companion object {
@@ -545,6 +544,10 @@ class MainActivity : AppCompatActivity() {
             }
 //            }
             return
+        } else if (requestCode == AppConfig.request_Permission_storage_for_best_wishes) {
+            for (fragment in supportFragmentManager.fragments) {
+                fragment.onRequestPermissionsResult(requestCode, permissions, intArrayOf())
+            }
         } else {
             super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         }

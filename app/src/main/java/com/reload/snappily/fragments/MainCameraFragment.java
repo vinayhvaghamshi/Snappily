@@ -955,6 +955,7 @@ public class MainCameraFragment extends Fragment {
         } else {
             uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
             uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+            super.onDestroy();
         }
     }
 

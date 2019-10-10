@@ -84,6 +84,7 @@ import com.reload.snappily.adapters.GalleryWishesFullScreenOnlyVideoAdapter;
 import com.reload.snappily.call_backs.GalleryFragmentScrollCallBacks;
 import com.reload.snappily.configs.ApiConfig;
 import com.reload.snappily.configs.AppConfig;
+import com.reload.snappily.configs.AppRegister;
 import com.reload.snappily.connections.RetrofitConnection;
 import com.reload.snappily.fragments.GalleryFragment;
 import com.reload.snappily.libs.AdvTextView;
@@ -371,6 +372,16 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
         }
     }
 
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        if (requestCode == AppConfig.request_Permission_storage_for_mv_templates) {
+            AppRegister.initializeSdk(GalleryWishesFullScreenOnlyVideoActivity.this);
+            thing(mine);
+        } else {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        }
+    }
+
     private MediaSource buildMediaSource(Uri uri) {
         /*@C.ContentType int type = Util.inferContentType(uri);
         switch (type) {
@@ -543,7 +554,7 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
     }
 
     protected void onToast(String var1) {
-        returnn.This(this, (String) null, var1, 0);
+        returnn.This(this, "", var1, 0);
     }
 
     private void thing(final AETemplateInfo var1) {

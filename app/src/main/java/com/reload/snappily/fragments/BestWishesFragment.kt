@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.*
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,6 +21,7 @@ import com.reload.snappily.adapters.MainPostBoardAdapter
 import com.reload.snappily.adapters.StoryAdapter
 import com.reload.snappily.configs.ApiConfig
 import com.reload.snappily.configs.AppConfig
+import com.reload.snappily.configs.AppRegister
 import com.reload.snappily.connections.RetrofitConnection
 import com.reload.snappily.core_of_snappily.StartVideoEditor
 import com.reload.snappily.databases.DataProvider
@@ -199,10 +199,15 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                 fragmentTransaction.commit()*/
 
 //                StartVideoEditor().startCameraAndMediaAndEdit(MainActivity.ourContext, v)
-                com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(v, activity)
 //                StartVideoEditor().startSelectMediaAndEdit(MainActivity.ourContext,v)
 
 //                InterstitialAdsFacebook.getInstance(MainActivity.ourContext)
+
+                if (Permissions().checkStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)) {
+                    com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
+                } else {
+                    Permissions().RequestStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)
+                }
             }
         })
     }
@@ -505,6 +510,13 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         when (requestCode) {
+            AppConfig.request_Permission_storage_for_best_wishes -> {
+                if (Permissions().checkStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)) {
+                    AppRegister.initializeSdk(MainActivity.ourContext)
+                    com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
+                }
+                return
+            }
             AppConfig.request_Permission_read_external_storage -> {
                 if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                     if (AppConfig.storage_permission_for_whatsapp_stories == true) {

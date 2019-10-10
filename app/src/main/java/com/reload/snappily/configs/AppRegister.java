@@ -25,7 +25,7 @@ public class AppRegister {
 //        SdkEntry.initialize(App.this, mStrCustomPath, APP_KEY, APP_SECRET,  new SdkHandler().getCallBack());
 
         // 自定义Crash handler,实际项目可不加入
-        MyCrashHandler.getInstance().init(context);
+//        MyCrashHandler.getInstance().init(context);
         FaceHandler.initialize(context);
 //        ApiConfig.getInstance("http://192.168.15.231:8080/");
     }

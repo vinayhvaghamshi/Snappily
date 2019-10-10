@@ -51,13 +51,11 @@ public class intt {
                 }
             }
         }
-
         return var3;
     }
 
     private static String darkness(String var0, String var1, int var2) {
         JSONObject var3 = new JSONObject();
-
         try {
             var3.put("timeunix", var0);
             var3.put("DirPath", var1);
@@ -123,11 +121,14 @@ public class intt {
         if (!switchh.This(var0) || null != (var1 = CoreUtils.getMetrics()) && (float) var1.widthPixels / (float) var1.heightPixels < 0.5625F) {
             This = 1.0F;
         }
-
     }
 
     public static boolean of() {
-        return thing.getBoolean("isfirstshow_audio", true);
+        if (thing != null) {
+            return thing.getBoolean("isfirstshow_audio", true);
+        } else {
+            return true;
+        }
     }
 
     public static void darkness() {

@@ -49,6 +49,30 @@ public class Permissions {
         }
     }
 
+    public boolean checkStorageForBestWishesMakerPermission(@NotNull FragmentActivity context, @NotNull Fragment fragment) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    public void RequestStorageForBestWishesMakerPermission(@NotNull FragmentActivity context, @NotNull Fragment fragment) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                if (context.shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)) {
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_best_wishes);
+                } else {
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_best_wishes);
+                }
+            }
+        }
+    }
+
     public boolean checkStorageForMVTemplatesPermission(@NotNull GalleryWishesFullScreenOnlyVideoActivity context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
@@ -65,9 +89,9 @@ public class Permissions {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                 if (context.shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_camera_camera_and_all);
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_mv_templates);
                 } else {
-                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_camera_camera_and_all);
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_mv_templates);
                 }
             }
         }
