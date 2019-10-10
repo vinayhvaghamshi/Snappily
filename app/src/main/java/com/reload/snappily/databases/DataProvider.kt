@@ -146,7 +146,7 @@ class DataProvider {
                 messageItem.longitude = c.getDouble(20)
                 messageItem.type = c.getInt(21)
 
-                Log.d(hashTag, messageItem.data + " AND " + c.getString(4))
+//                Log.d(hashTag, messageItem.data + " AND " + c.getString(4))
                 ListOfMessages.add(messageItem)
             }
         }

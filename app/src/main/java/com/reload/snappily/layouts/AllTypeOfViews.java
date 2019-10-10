@@ -2458,7 +2458,7 @@ public class AllTypeOfViews {
 
                 @Override
                 public void onError(Ad ad, AdError adError) {
-                    Log.d("Hidden", ad.getPlacementId() + " Ad failed to load: " + adError.getErrorMessage() + " and " + adError.toString());
+                    //Log.d("Hidden", ad.getPlacementId() + " Ad failed to load: " + adError.getErrorMessage() + " and " + adError.toString());
                 }
 
                 @Override

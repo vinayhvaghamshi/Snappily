@@ -275,8 +275,7 @@ public class elsee {
                     } catch (Exception ex) {
                         Log.d("EffectManager", ex.getMessage() + " and " + ex.toString());
                     }
-
-                    Log.d("EffectManager", "path:" + from + ",id: " + if1.This());
+//                    Log.d("EffectManager", "path:" + from + ",id: " + if1.This());
                 }
             } catch (JSONException ex) {
                 ex.printStackTrace();

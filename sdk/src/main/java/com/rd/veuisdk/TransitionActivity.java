@@ -82,7 +82,7 @@ public class TransitionActivity extends BaseActivity {
                         TransitionActivity.this.This(i);
                     }
                 }
-                Log.d("NewHidden", this.thing.getTitle() + " and " + this.thing.getType() + " and " + this.thing + " and " + this.I);
+                //Log.d("NewHidden", this.thing.getTitle() + " and " + this.thing.getType() + " and " + this.thing + " and " + this.I);
             } else {
                 Log.d("NewHidden", "OKk error");
             }

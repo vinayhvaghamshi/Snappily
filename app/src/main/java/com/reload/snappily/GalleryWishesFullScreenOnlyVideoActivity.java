@@ -258,7 +258,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
 
                                 case Player.STATE_ENDED:
                                     player.seekTo(0);
+                                    /* player.setPlayWhenReady(true);*/
+//                                    resumePlayer();
+                                    /*imgPlay.animate().alpha(0f).start();
                                     player.setPlayWhenReady(true);
+                                    player.getPlaybackState();*/
                                     break;
 
                                 case Player.STATE_IDLE:

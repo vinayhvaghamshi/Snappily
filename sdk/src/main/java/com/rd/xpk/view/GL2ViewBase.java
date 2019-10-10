@@ -988,7 +988,7 @@ public abstract class GL2ViewBase extends SurfaceView implements Callback {
         }
 
         public static void This(String var0, String var1, int var2) {
-            Log.w(var0, thing(var1, var2));
+            //Log.w(var0, thing(var1, var2));
         }
 
         public static String thing(String var0, int var1) {

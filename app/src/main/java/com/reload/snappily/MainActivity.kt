@@ -330,7 +330,7 @@ class MainActivity : AppCompatActivity() {
 
         updateConstraints(R.layout.layout_custom_navigation_home)
 
-        Jzvd.goOnPlayOnPause()
+        Jzvd.releaseAllVideos()
         viewPager.currentItem = 2
 
         val uImgNavigationDownload = findViewById<ConstraintLayout>(R.id.uImgNavigationChgDownload1)
@@ -338,7 +338,7 @@ class MainActivity : AppCompatActivity() {
             if (selectedView !== uImgNavigationDownload) {
                 updateConstraints(R.layout.layout_custom_navigation_chat)
 
-                Jzvd.goOnPlayOnPause()
+                Jzvd.releaseAllVideos()
                 viewPager.currentItem = 0
 
                 selectedView = uImgNavigationDownload
@@ -352,7 +352,7 @@ class MainActivity : AppCompatActivity() {
             if (selectedView !== uImgNavigationHome) {
                 updateConstraints(R.layout.layout_custom_navigation_download)
 
-                Jzvd.goOnPlayOnPause()
+                Jzvd.releaseAllVideos()
                 viewPager.currentItem = 1
 
                 selectedView = uImgNavigationHome
@@ -366,7 +366,7 @@ class MainActivity : AppCompatActivity() {
             if (selectedView !== uImgNavigationCamera) {
                 updateConstraints(R.layout.layout_custom_navigation_home)
 
-                Jzvd.goOnPlayOnPause()
+                Jzvd.releaseAllVideos()
                 viewPager.currentItem = 2
 
                 selectedView = uImgNavigationCamera
@@ -380,7 +380,7 @@ class MainActivity : AppCompatActivity() {
             if (selectedView !== uImgNavigationTileGallery) {
                 updateConstraints(R.layout.layout_custom_navigation_tile_gallery)
 
-                Jzvd.goOnPlayOnPause()
+                Jzvd.releaseAllVideos()
                 viewPager.currentItem = 3
 
                 selectedView = uImgNavigationTileGallery
