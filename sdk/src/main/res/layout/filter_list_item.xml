@@ -10,7 +10,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginLeft="4dp"
-        android:layout_marginRight="4dp">
+        android:layout_marginRight="4dp"
+        android:background="@drawable/ic_mv_background_oval">
 
         <com.rd.veuisdk.ui.ExtCircleImageView
             android:id="@+id/ivItemImage"

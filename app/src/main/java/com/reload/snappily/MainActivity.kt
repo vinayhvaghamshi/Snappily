@@ -40,11 +40,13 @@ import com.reload.snappily.ads.RewardedAdsFacebook
 import com.reload.snappily.configs.AppConfig
 import com.reload.snappily.connections.RetrofitConnection
 import com.reload.snappily.core_of_snappily.StartVideoEditor
+import com.reload.snappily.databases.DataProvider
 import com.reload.snappily.fragments.*
 import com.reload.snappily.libs.FullScreenViewPager
 import com.reload.snappily.models.AppUser
 import com.reload.snappily.services.Permissions
 import com.reload.snappily.session.SessionManager
+import com.snappily.call_backs.StoreVideoToLocalCallBacks
 import com.snappily.databases.DatabaseHelper
 import com.videoplayer.*
 import kotlinx.android.synthetic.main.activity_main.*
@@ -500,6 +502,8 @@ class MainActivity : AppCompatActivity() {
         subscribeToTopic()
 
 //        InterstitialAds.getInstance(this@MainActivity)
+
+        StoreVideoToLocalCallBacks.setOnStoreVideoToLocalCallBacksListener { download -> DataProvider.getInstance().addToDatabaseNewDownload(download) }
     }
 
     override fun onResume() {

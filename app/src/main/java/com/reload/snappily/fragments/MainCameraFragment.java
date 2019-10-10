@@ -489,7 +489,6 @@ public class MainCameraFragment extends Fragment {
     private final int ALBUM_REQUEST_CODE = 11;
     private VEOSDBuilder osd = null;
 
-
     private void onCreateCameraView() {
         AppRegister.initializeSdk(getActivity());
 
@@ -627,8 +626,6 @@ public class MainCameraFragment extends Fragment {
         com.rd.veuisdk.utils.intt.This(3000, 3);
 
         ResetCameraCallBacks.setOnResetCameraListener(position -> resetVideo());
-
-        StoreVideoToLocalCallBacks.setOnStoreVideoToLocalCallBacksListener(download -> DataProvider.Companion.getInstance().addToDatabaseNewDownload(download));
     }
 
     private void onCheckLock(boolean var1) {

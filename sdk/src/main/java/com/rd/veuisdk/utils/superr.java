@@ -43,7 +43,7 @@ public class superr {
         }
     }
 
-    public static List This(Context var0, String var1, String var2) {
+    public static List<elsee> This(Context var0, String var1, String var2) {
         String var3 = null;
         File var4 = new File(var0.getCacheDir(), MD5.getMD5(var1 + var2) + ".txt");
         if (CoreUtils.checkNetworkInfo(var0) != 0) {

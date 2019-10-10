@@ -22,6 +22,7 @@ import com.rd.lib.utils.ThreadPoolUtils;
 import com.rd.net.RdHttpClient;
 import com.rd.vecore.RdVECore;
 import com.rd.vecore.models.MVInfo;
+import com.rd.veuisdk.R;
 import com.rd.veuisdk.newww.AppConfig;
 import com.rd.veuisdk.tryy;
 import com.rd.veuisdk.R.drawable;
@@ -58,7 +59,7 @@ public class breakk extends forr {
     private Context From;
     private tryy The;
     private finall Tempest;
-    private final String V = "http://d.56show.com/filemanage/public/filemanage/file/appData";
+    //    private final String V = "http://d.56show.com/filemanage/public/filemanage/file/appData";
     private boolean i = false;
     private HorizontalListViewFresco Though;
     private int thiss = 0;
@@ -66,7 +67,7 @@ public class breakk extends forr {
     private File madness;
     private ArrayList<Long> yet = null;
     private boolean there = false;
-    private ArrayList<elsee> is = new ArrayList();
+    private ArrayList<elsee> is = new ArrayList<>();
     private final int method = 51;
     private final int in = 53;
     private final int t = 59;
@@ -83,7 +84,8 @@ public class breakk extends forr {
     public breakk(boolean var1, String var2, boolean var3) {
         breakk.this.i = var1;
         if (TextUtils.isEmpty(var2)) {
-            breakk.this.acknowledge = "http://d.56show.com/filemanage/public/filemanage/file/appData";
+//            breakk.this.acknowledge = "http://d.56show.com/filemanage/public/filemanage/file/appData";
+            breakk.this.acknowledge = AppConfig.getMV_Prop_Short_Video_Url;
             breakk.this.i = false;
         } else {
             breakk.this.acknowledge = var2.trim();
@@ -108,7 +110,7 @@ public class breakk extends forr {
     public View onCreateView(LayoutInflater var1, ViewGroup var2, Bundle var3) {
         breakk.this.I();
         breakk.this.This();
-        breakk.this.of = var1.inflate(layout.fragment_video_short_mv, (ViewGroup) null);
+        breakk.this.of = var1.inflate(R.layout.fragment_video_short_mv, (ViewGroup) null);
         breakk.this.Though = (HorizontalListViewFresco) breakk.this.This(id.lvListView);
         breakk.this.Though.This(breakk.this.be);
         breakk.this.Though.thing(false);
@@ -226,7 +228,7 @@ public class breakk extends forr {
 
     private void This(int var1, final elsee var2) {
         if (null == breakk.this.yet) {
-            breakk.this.yet = new ArrayList();
+            breakk.this.yet = new ArrayList<>();
         }
 
         if (!breakk.this.yet.contains((long) var1)) {
@@ -262,7 +264,6 @@ public class breakk extends forr {
 
                         breakk.this.yet.remove(var1);
                     }
-
                 }
 
                 public void Canceled(long var1) {
@@ -271,7 +272,6 @@ public class breakk extends forr {
                         breakk.this.s.obtainMessage(-58, (int) var1, 0).sendToTarget();
                         breakk.this.yet.remove(var1);
                     }
-
                 }
             });
             if (breakk.this.I && null != breakk.this.s) {
@@ -281,7 +281,6 @@ public class breakk extends forr {
         } else {
             Log.e(breakk.this.thing, "download " + var2.of() + "  is mDownloading");
         }
-
     }
 
     private void thing() {
@@ -308,18 +307,16 @@ public class breakk extends forr {
                         breakk.this.s.obtainMessage(53).sendToTarget();
                     }
                 }
-
             }
         });
     }
 
     private void of() {
-        List var1 = superr.This(breakk.this.getContext(), breakk.this.acknowledge, "mv");
+        List<elsee> var1 = superr.This(breakk.this.getContext(), breakk.this.acknowledge, "mv");
         breakk.this.is.clear();
         if (null != var1) {
             breakk.this.This(var1);
         }
-
     }
 
     /**
@@ -359,7 +356,6 @@ public class breakk extends forr {
                 var4.printStackTrace();
             }
         }
-
     }
 
     private void This(String var1) {
@@ -425,7 +421,6 @@ public class breakk extends forr {
                 breakk.this.is.add(var17);
             }
         }
-
     }
 
     /**
@@ -433,12 +428,11 @@ public class breakk extends forr {
      */
     @Deprecated
     private void thing(String var1) {
-        ArrayList var2 = breakk.this.of(var1);
+        ArrayList<elsee> var2 = breakk.this.of(var1);
         breakk.this.is.clear();
         if (null != var2) {
-            breakk.this.This((List) var2);
+            breakk.this.This((List<elsee>) var2);
         }
-
     }
 
     /**
@@ -446,7 +440,7 @@ public class breakk extends forr {
      */
     @Deprecated
     private ArrayList<elsee> of(String var1) {
-        ArrayList var2 = null;
+        ArrayList<elsee> var2 = null;
 
         try {
             JSONObject var3 = new JSONObject(var1);
@@ -459,7 +453,7 @@ public class breakk extends forr {
 
                 if (null != var5) {
                     int var6 = var5.length();
-                    var2 = new ArrayList();
+                    var2 = new ArrayList<>();
 
                     for (int var8 = 0; var8 < var6; ++var8) {
                         JSONObject var7 = var5.getJSONObject(var8);
@@ -543,12 +537,11 @@ public class breakk extends forr {
                         if (null != breakk.this.Though) {
                             breakk.this.Though.This();
                             this.This = 0;
-                            breakk.this.Though.This(this.This, drawable.none_filter_n, breakk.this.getString(string.none));
-                            breakk.this.This(id.tvLoading).setVisibility(8);
+                            breakk.this.Though.This(this.This, R.drawable.none_filter_n, breakk.this.getString(string.none));
+                            breakk.this.This(R.id.tvLoading).setVisibility(8);
                         }
                         ++this.This;
                 }
-
             }
         };
     }

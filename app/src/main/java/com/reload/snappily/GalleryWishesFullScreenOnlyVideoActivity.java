@@ -54,6 +54,7 @@ import com.google.android.exoplayer2.upstream.BandwidthMeter;
 import com.google.android.exoplayer2.upstream.DefaultAllocator;
 import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter;
 import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory;
+import com.google.android.exoplayer2.util.RepeatModeUtil;
 import com.google.android.exoplayer2.util.Util;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -217,6 +218,8 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                     player = ExoPlayerFactory.newSimpleInstance(GalleryWishesFullScreenOnlyVideoActivity.this);
                     //adsLoader.setPlayer(player);
                     playerView.setPlayer(player);
+//                    playerView.setRepeatToggleModes(RepeatModeUtil.REPEAT_TOGGLE_MODE_ONE);
+                    player.setRepeatMode(Player.REPEAT_MODE_ONE);
 
                     // This is the MediaSource representing the content media (i.e. not the ad).
 //                String contentUrl = "http://192.168.15.231/openapi/based/video/gallerywishes/3/bolo-har-har-11119(FullScreen_Video_Status).mp4";
@@ -257,7 +260,7 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                                     break;
 
                                 case Player.STATE_ENDED:
-                                    player.seekTo(0);
+//                                    player.seekTo(0);
                                     /* player.setPlayWhenReady(true);*/
 //                                    resumePlayer();
                                     /*imgPlay.animate().alpha(0f).start();

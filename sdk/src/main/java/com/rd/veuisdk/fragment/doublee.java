@@ -920,7 +920,7 @@ public class doublee extends com.rd.veuisdk.fragment.forr {
     @SuppressLint("ResourceType")
     private void I() {
         doublee.this.s = (GridView) doublee.this.of.findViewById(R.id.style_sub);
-        doublee.this.That = (ColorPicker) doublee.this.of.findViewById(id.subtitle_picker);
+        doublee.this.That = (ColorPicker) doublee.this.of.findViewById(R.id.subtitle_picker);
         doublee.this.which = (ColorPicker) doublee.this.of.findViewById(id.subtitle_stroke_picker);
         doublee.this.a = (GridView) doublee.this.of.findViewById(id.gridview_ttf);
         doublee.this.Romeo = (ExtImageView) doublee.this.of.findViewById(id.add_subtitle);

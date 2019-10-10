@@ -364,7 +364,7 @@ public class tryy extends forr {
         if (var4 != null) {
             tryy.this.This(id.btn_effect_time).setVisibility(0);
         } else {
-            tryy.this.This(id.btn_effect_time).setVisibility(8);
+            tryy.this.This(R.id.btn_effect_time).setVisibility(8);
         }
 
         return tryy.this.of;
@@ -450,7 +450,7 @@ public class tryy extends forr {
                     ThreadPoolUtils.executeEx(new Runnable() {
                         public void run() {
                             List var1 = superr.This(tryy.this.getContext(), tryy.this.acknowledge, "specialeffects");
-                            List var2 = com.rd.veuisdk.ifff.forr.This().thing();
+                            List<iff> var2 = com.rd.veuisdk.ifff.forr.This().thing();
                             if (null != var1) {
                                 tryy.this.rose = var1;
                                 int var3 = tryy.this.rose.size();

@@ -88,14 +88,16 @@ public class VideoPlayerActivity extends AppCompatActivity {
 
         MediaMetadataRetriever metaRetriever = new MediaMetadataRetriever();
         metaRetriever.setDataSource(new File(path).toString());
-        appDownload.width = Integer.parseInt(metaRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
+        appDownload.height = Integer.parseInt(metaRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
         appDownload.width = Integer.parseInt(metaRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
 
         appDownload.status = 1;
         appDownload.media_url = new File(path).toString();
         appDownload.time_stamp = new Date().toString();
         appDownload.type = 1113;
-        StoreVideoToLocalCallBacks.onStoreVideoToLocalCallBacksListener.onStoreVideoToLocalCallBacks(appDownload);
+        if (StoreVideoToLocalCallBacks.onStoreVideoToLocalCallBacksListener != null) {
+            StoreVideoToLocalCallBacks.onStoreVideoToLocalCallBacksListener.onStoreVideoToLocalCallBacks(appDownload);
+        }
     }
 
     private void onShareCreatedVideo() {
@@ -105,7 +107,9 @@ public class VideoPlayerActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        ResetCameraCallBacks.onResetCameraListener.onResetCamera(10);
+        if (ResetCameraCallBacks.onResetCameraListener != null) {
+            ResetCameraCallBacks.onResetCameraListener.onResetCamera(10);
+        }
 
         super.onBackPressed();
         this.setResult(AppConfig.back_press_of_video_player_activity);

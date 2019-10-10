@@ -15,7 +15,7 @@
         <com.rd.veuisdk.ui.ExtCircleSimpleDraweeView
             android:id="@+id/ivItemImage"
             style="@style/effectAniButtonStyle"
-            android:background="@null"
+            android:background="@drawable/ic_effect_and_filter_background_oval"
             extCircle:circleBgColor="@color/transparent"
             extCircle:circleBorderColor="@color/main_orange"
             extCircle:circleChecked="false"

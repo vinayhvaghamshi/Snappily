@@ -39,12 +39,12 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
     @SuppressLint("WrongConstant")
     public HorizontalListViewFresco(Context var1, AttributeSet var2) {
         super(var1, var2);
-        HorizontalListViewFresco.this.V = R.layout.filter_list_item;
+//        HorizontalListViewFresco.this.V = R.layout.filter_list_item;
         HorizontalListViewFresco.this.i = false;
         HorizontalListViewFresco.this.Though = false;
         HorizontalListViewFresco.this.be = false;
         HorizontalListViewFresco.this.darkness = (LayoutInflater) var1.getSystemService("layout_inflater");
-        HorizontalListViewFresco.this.acknowledge = new SparseArray();
+        HorizontalListViewFresco.this.acknowledge = new SparseArray<>();
         HorizontalListViewFresco.this.V = R.layout.fresco_list_item;
         Resources var3 = var1.getResources();
         HorizontalListViewFresco.this.This = var3.getColor(color.borderline_color);
@@ -98,7 +98,6 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
             var4.This(var2);
             var4.thing(var3);
         }
-
     }
 
     public void This(int var1, String var2, String var3) {
@@ -111,7 +110,6 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
             var4.This(var2);
             var4.thing(var3);
         }
-
     }
 
     public void This(int var1) {
@@ -270,7 +268,6 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
         if (null != var2 && null != var2 && null != var2.thing) {
             var2.thing.This(100);
         }
-
     }
 
     public void acknowledge(int var1) {
@@ -278,7 +275,6 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
         if (null != var2 && null != var2.thing) {
             var2.thing.This(0);
         }
-
     }
 
     public void mine(int var1) {
@@ -286,7 +282,6 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
         if (null != var2) {
             HorizontalListViewFresco.this.thing(var2.This());
         }
-
     }
 
     public void darkness() {
@@ -316,7 +311,7 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
             return this.darkness;
         }
 
-        public doo(int var2, int var3) {
+        private doo(int var2, int var3) {
             this.thing(var2);
             this.thing.setImageResource(var3);
         }
@@ -325,7 +320,7 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
             this.darkness = HorizontalListViewFresco.this.darkness.inflate(HorizontalListViewFresco.this.V, (ViewGroup) null);
             HorizontalListViewFresco.this.I.addView(this.darkness);
             this.I = var1;
-            this.thing = (ExtCircleSimpleDraweeView) this.darkness.findViewById(id.ivItemImage);
+            this.thing = (ExtCircleSimpleDraweeView) this.darkness.findViewById(R.id.ivItemImage);
             this.thing.thing((int) HorizontalListViewFresco.this.getResources().getDimension(dimen.circlebuttonborderwidth));
             this.of = (TextView) this.darkness.findViewById(id.tvItemCaption);
             this.darkness.setClickable(true);
@@ -336,7 +331,7 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
             });
         }
 
-        public doo(int var2, String var3) {
+        private doo(int var2, String var3) {
             this.thing(var2);
             casee.This(this.thing, var3);
         }
@@ -365,7 +360,6 @@ public class HorizontalListViewFresco extends HorizontalScrollView implements Ro
             } else {
                 this.thing.setChecked(var1);
             }
-
         }
     }
 
