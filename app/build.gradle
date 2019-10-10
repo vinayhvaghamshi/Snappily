@@ -19,16 +19,14 @@ android {
         applicationId "com.reload.snappily"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 2
-        versionName '2.0.1'
+        versionCode 3
+        versionName '2.0.3'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.config
         resConfigs "en"
         multiDexEnabled true
 
-        ndk {
-            abiFilters "armeabi-v7a", "x86"
-        }
+        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
     }
     lintOptions {
         checkReleaseBuilds false
