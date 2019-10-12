@@ -1535,7 +1535,6 @@ public class whilee extends forr {
                 }
             }
         }
-
         return var3;
     }
 
@@ -1546,7 +1545,6 @@ public class whilee extends forr {
         } else {
 //            Log.e(whilee.this.thing, "getSpecialData: repeat post ...");
         }
-
     }
 
     @SuppressLint("WrongConstant")
@@ -1569,7 +1567,6 @@ public class whilee extends forr {
                 }, 200L);
             }
         }
-
     }
 
     private void is() {
@@ -1585,7 +1582,6 @@ public class whilee extends forr {
         if (whilee.this.of()) {
             whilee.this.The.setImageResource(var1);
         }
-
     }
 
     @SuppressLint("WrongConstant")

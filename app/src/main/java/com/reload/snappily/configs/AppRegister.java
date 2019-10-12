@@ -11,7 +11,7 @@ import com.reload.snappily.core_of_snappily.SdkHandler;
 import java.io.File;
 
 public class AppRegister {
-    public static final String APP_KEY = "6ecb39f1c12f1a35";
+    private static final String APP_KEY = "6ecb39f1c12f1a35";
 
     public static void initializeSdk(Context context) {
         // 这里确定是否启用日志，在调试阶段可开启该选项，方便定位问题。
@@ -25,7 +25,7 @@ public class AppRegister {
 //        SdkEntry.initialize(App.this, mStrCustomPath, APP_KEY, APP_SECRET,  new SdkHandler().getCallBack());
 
         // 自定义Crash handler,实际项目可不加入
-//        MyCrashHandler.getInstance().init(context);
+        //MyCrashHandler.getInstance().init(context);
         FaceHandler.initialize(context);
 //        ApiConfig.getInstance("http://192.168.15.231:8080/");
     }

@@ -176,10 +176,19 @@ class GalleryFragment : Fragment {
             }
         })
 
-        GalleryFragmentScrollCallBacks.setOnScrollListener { position ->
-            uAppBarLayout.setExpanded(false, true)
+        GalleryFragmentScrollCallBacks.setOnScrollListener { position, message ->
+            /*uAppBarLayout.setExpanded(false, true)
 //                mRecyclerViewGallery.scrollToPosition(result)
-            mRecyclerViewGallery.smoothScrollToPosition(position)
+            mRecyclerViewGallery.smoothScrollToPosition(position)*/
+
+            /*for (i in mGalleryAdapter.galleryPostArrayList.indices) {
+                if (mGalleryAdapter.galleryPostArrayList.get(i).message != null) {
+                    if (mGalleryAdapter.galleryPostArrayList.get(i).message.equals(message)) {
+                        uAppBarLayout.setExpanded(false, true)
+                        mRecyclerViewGallery.scrollToPosition(i)
+                    }
+                }
+            }*/
         }
     }
 

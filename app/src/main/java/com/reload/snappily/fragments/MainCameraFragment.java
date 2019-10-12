@@ -496,6 +496,7 @@ public class MainCameraFragment extends Fragment {
         this.hasJben_MR2 = CoreUtils.hasJELLY_BEAN_MR2();
         getActivity().getWindow().addFlags(128);
         this.lastEnableBeauty = com.rd.veuisdk.utils.intt.thing();
+//        this.lastEnableBeauty = com.rd.veuisdk.utils.intt.thing1(MainActivity.ourContext);
         this.iListener = new iff();
         this.gotoEdit = false;
         this.editResult = false;

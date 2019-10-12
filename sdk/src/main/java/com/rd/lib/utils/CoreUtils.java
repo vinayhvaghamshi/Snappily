@@ -35,6 +35,7 @@ import android.view.Display;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -52,6 +53,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
+
 import org.json.JSONObject;
 
 public final class CoreUtils {
@@ -88,7 +90,7 @@ public final class CoreUtils {
 
     private static void This() {
         From = new DisplayMetrics();
-        @SuppressLint("WrongConstant") WindowManager var0 = (WindowManager)This.getSystemService("window");
+        @SuppressLint("WrongConstant") WindowManager var0 = (WindowManager) This.getSystemService("window");
         var0.getDefaultDisplay().getMetrics(From);
         mine = From.density;
     }
@@ -174,13 +176,13 @@ public final class CoreUtils {
                 JSONObject var2 = new JSONObject();
 
                 try {
-                    @SuppressLint("WrongConstant") TelephonyManager var3 = (TelephonyManager)var0.getSystemService("phone");
+                    @SuppressLint("WrongConstant") TelephonyManager var3 = (TelephonyManager) var0.getSystemService("phone");
                     var1 = var3.getDeviceId();
                 } catch (Exception var6) {
                     var6.printStackTrace();
                 }
 
-                @SuppressLint("WrongConstant") WifiManager var8 = (WifiManager)var0.getSystemService("wifi");
+                @SuppressLint("WrongConstant") WifiManager var8 = (WifiManager) var0.getSystemService("wifi");
                 String var4 = var8.getConnectionInfo().getMacAddress();
                 var2.put("mac", var4);
                 if (TextUtils.isEmpty(var1)) {
@@ -207,7 +209,7 @@ public final class CoreUtils {
     private static String This(byte[] var0) {
         StringBuilder var1 = new StringBuilder();
 
-        for(int var2 = 0; var2 < var0.length; ++var2) {
+        for (int var2 = 0; var2 < var0.length; ++var2) {
             String var3 = Integer.toHexString(255 & var0[var2]);
             if (var3.length() == 1) {
                 var1.append('0');
@@ -251,7 +253,7 @@ public final class CoreUtils {
     }
 
     public static InetAddress getLocalIpAddress(Context var0) {
-        @SuppressLint("WrongConstant") WifiManager var1 = (WifiManager)var0.getSystemService("wifi");
+        @SuppressLint("WrongConstant") WifiManager var1 = (WifiManager) var0.getSystemService("wifi");
         WifiInfo var2 = var1.getConnectionInfo();
         int var3 = var2.getIpAddress();
 
@@ -268,8 +270,8 @@ public final class CoreUtils {
         List var3 = var2.getInstalledPackages(0);
         ArrayList var4 = new ArrayList();
         if (var3 != null) {
-            for(int var5 = 0; var5 < var3.size(); ++var5) {
-                String var6 = ((PackageInfo)var3.get(var5)).packageName;
+            for (int var5 = 0; var5 < var3.size(); ++var5) {
+                String var6 = ((PackageInfo) var3.get(var5)).packageName;
                 var4.add(var6);
             }
         }
@@ -323,7 +325,7 @@ public final class CoreUtils {
         if (null == var0) {
             return 3;
         } else {
-            @SuppressLint("WrongConstant") ConnectivityManager var1 = (ConnectivityManager)var0.getApplicationContext().getSystemService("connectivity");
+            @SuppressLint("WrongConstant") ConnectivityManager var1 = (ConnectivityManager) var0.getApplicationContext().getSystemService("connectivity");
             NetworkInfo var2 = var1.getActiveNetworkInfo();
             if (var2 != null && var2.isAvailable()) {
                 State var3 = State.UNKNOWN;
@@ -434,7 +436,7 @@ public final class CoreUtils {
         byte[] var2 = var1.digest();
         StringBuffer var3 = new StringBuffer();
 
-        for(int var4 = 0; var4 < var2.length; ++var4) {
+        for (int var4 = 0; var4 < var2.length; ++var4) {
             if (Integer.toHexString(255 & var2[var4]).length() == 1) {
                 var3.append("0").append(Integer.toHexString(255 & var2[var4]));
             } else {
@@ -457,7 +459,7 @@ public final class CoreUtils {
                     InputStream var22 = var0.open(var1);
 
                     int var5;
-                    while((var5 = var22.read(var4)) != -1) {
+                    while ((var5 = var22.read(var4)) != -1) {
                         var3.write(var4, 0, var5);
                     }
 
@@ -496,7 +498,7 @@ public final class CoreUtils {
             return -1L;
         } else {
             InputStream var2 = var0.open(var1);
-            long var3 = (long)var2.available();
+            long var3 = (long) var2.available();
             var2.close();
             return var3;
         }
@@ -533,7 +535,7 @@ public final class CoreUtils {
         try {
             Class var4 = Class.forName("android.os.SystemProperties");
             Method var5 = var4.getMethod("get", String.class);
-            String var6 = (String)var5.invoke(var4, "qemu.hw.mainkeys");
+            String var6 = (String) var5.invoke(var4, "qemu.hw.mainkeys");
             if ("1".equals(var6)) {
                 var1 = false;
             } else if ("0".equals(var6)) {
@@ -547,7 +549,7 @@ public final class CoreUtils {
 
     public static int getVirtualBarHeight(Context var0) {
         int var1 = 0;
-        @SuppressLint("WrongConstant") WindowManager var2 = (WindowManager)var0.getSystemService("window");
+        @SuppressLint("WrongConstant") WindowManager var2 = (WindowManager) var0.getSystemService("window");
         Display var3 = var2.getDefaultDisplay();
         DisplayMetrics var4 = new DisplayMetrics();
 
@@ -574,7 +576,7 @@ public final class CoreUtils {
             String var4 = "";
             StringBuffer var5 = new StringBuffer();
 
-            while((var4 = var3.readLine()) != null) {
+            while ((var4 = var3.readLine()) != null) {
                 var5.append(var4);
             }
 
@@ -587,16 +589,16 @@ public final class CoreUtils {
 
     public static int dip2px(Context var0, float var1) {
         float var2 = var0.getResources().getDisplayMetrics().density;
-        return (int)(var1 * var2 + 0.5F);
+        return (int) (var1 * var2 + 0.5F);
     }
 
     public static int px2dip(Context var0, float var1) {
         float var2 = var0.getResources().getDisplayMetrics().density;
-        return (int)(var1 / var2 + 0.5F);
+        return (int) (var1 / var2 + 0.5F);
     }
 
     public static long getFreeMemory(Context var0) {
-        @SuppressLint("WrongConstant") ActivityManager var3 = (ActivityManager)var0.getSystemService("activity");
+        @SuppressLint("WrongConstant") ActivityManager var3 = (ActivityManager) var0.getSystemService("activity");
         MemoryInfo var4 = new MemoryInfo();
         var3.getMemoryInfo(var4);
         long var1 = var4.availMem / 1024L;
@@ -633,12 +635,12 @@ public final class CoreUtils {
 
             int var2;
             try {
-                while((var2 = var1.read()) > 0) {
-                    var3.append((char)var2);
+                while ((var2 = var1.read()) > 0) {
+                    var3.append((char) var2);
                 }
             } catch (IOException var19) {
                 Object var5 = null;
-                return (String)var5;
+                return (String) var5;
             }
 
             String var4 = var3.toString();
@@ -694,8 +696,8 @@ public final class CoreUtils {
     public static void openGallery(Context var0, int var1) {
         Intent var2 = new Intent("android.intent.action.GET_CONTENT");
         var2.setType("video/*");
-        Intent var3 = Intent.createChooser(var2, (CharSequence)null);
-        ((Activity)var0).startActivityForResult(var3, var1);
+        Intent var3 = Intent.createChooser(var2, (CharSequence) null);
+        ((Activity) var0).startActivityForResult(var3, var1);
     }
 
     @TargetApi(19)
@@ -716,7 +718,7 @@ public final class CoreUtils {
                     if (isDownloadsDocument(var1)) {
                         var2 = DocumentsContract.getDocumentId(var1);
                         Uri var8 = ContentUris.withAppendedId(Uri.parse("content://downloads/public_downloads"), Long.valueOf(var2));
-                        return getDataColumn(var0, var8, (String)null, (String[])null);
+                        return getDataColumn(var0, var8, (String) null, (String[]) null);
                     }
 
                     if (isMediaDocument(var1)) {
@@ -743,7 +745,7 @@ public final class CoreUtils {
                         return var1.getLastPathSegment();
                     }
 
-                    return getDataColumn(var0, var1, (String)null, (String[])null);
+                    return getDataColumn(var0, var1, (String) null, (String[]) null);
                 }
 
                 if ("file".equalsIgnoreCase(var1.getScheme())) {
@@ -763,7 +765,7 @@ public final class CoreUtils {
         String[] var6 = new String[]{var5};
 
         try {
-            var4 = var0.getContentResolver().query(var1, var6, var2, var3, (String)null);
+            var4 = var0.getContentResolver().query(var1, var6, var2, var3, (String) null);
             if (var4 != null && var4.moveToFirst()) {
                 int var7 = var4.getColumnIndexOrThrow(var5);
                 String var8 = var4.getString(var7);
@@ -809,7 +811,7 @@ public final class CoreUtils {
                 try {
                     String var5;
                     try {
-                        while((var5 = var4.readLine()) != null) {
+                        while ((var5 = var4.readLine()) != null) {
                             var6.append(var5);
                             var6.append("\n");
                         }

@@ -177,11 +177,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                 if (returnValue == 0) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 } else if (returnValue != position) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 }
             }
         });

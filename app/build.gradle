@@ -26,20 +26,29 @@ android {
         resConfigs "en"
         multiDexEnabled true
 
-        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
+       // ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
     }
     lintOptions {
         checkReleaseBuilds false
         abortOnError false
     }
+
+    /*splits {
+        abi {
+            reset()
+            include "x86", "armeabi-v7a", "arm64-v8a", "x86_64"
+        }
+    }*/
+
     /*splits {
         abi {
             reset()
             enable true
-            universalApk false  // If true, also generate a universal APK
-            include "armeabi-v7a", "x86"
+            universalApk false
+            include 'armeabi-v7a','arm64-v8a','x86','x86_64'
         }
     }*/
+
     buildTypes {
         debug {
             debuggable true

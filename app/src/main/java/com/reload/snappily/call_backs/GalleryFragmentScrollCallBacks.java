@@ -4,7 +4,7 @@ public class GalleryFragmentScrollCallBacks {
     public static GalleryFragmentScrollCallBacks.OnScrollListener onScrollListener;
 
     public interface OnScrollListener {
-        void onScroll(int position);
+        void onScroll(int position, String message);
     }
 
     public static void setOnScrollListener(GalleryFragmentScrollCallBacks.OnScrollListener onScrollListener) {

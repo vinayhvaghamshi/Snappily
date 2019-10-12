@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.RectF;
 import android.os.Build;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 //import android.util.////LogUtiltil
 
@@ -109,7 +110,7 @@ public final class SdkEntry {
     private static boolean initialize(Context context, String mStrCustomPath, String APP_KEY, String var4, ISdkCallBack iSdkCallBack, IExportCallBack iExportCallBack) {
         if (isInitialized()) {
             SdkEntryHandler.This().This(iSdkCallBack);
-            //Log.w("SdkEntry", "rdveuisdk is initialized");
+            Log.d("AppEntry", "AppEntry is initialized");
             return true;
         } else {
             try {
@@ -126,17 +127,11 @@ public final class SdkEntry {
                 return true;
             } catch (IllegalAccessError var8) {
                 var8.printStackTrace();
-                if (!TextUtils.isEmpty(var8.getMessage())) {
-                    //Log.e("SdkEntry", var8.getMessage());
-                }
-
+                Log.d("AppEntry", var8.getMessage() + " and " + var8.toString());
                 return false;
             } catch (Exception var9) {
                 var9.printStackTrace();
-                if (!TextUtils.isEmpty(var9.getMessage())) {
-                    //Log.e("SdkEntry", var9.getMessage());
-                }
-
+                Log.d("AppEntry", var9.getMessage() + " and " + var9.toString());
                 return false;
             }
         }

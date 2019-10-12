@@ -1,5 +1,6 @@
 package com.rd.recorder.widget;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.opengl.GLDebugHelper;
 import android.os.Build.VERSION;
@@ -251,7 +252,7 @@ public class GLSurfaceView extends SurfaceView implements Callback {
         private void of() {
             if (!this.thing) {
                 try {
-                    Class var1 = Class.forName("android.os.SystemProperties");
+                    @SuppressLint("PrivateApi") Class var1 = Class.forName("android.os.SystemProperties");
                     Method var2 = var1.getMethod("getInt", String.class, Integer.TYPE);
                     this.of = (Integer) var2.invoke(var1, "ro.opengles.version", 0);
                     var2 = null;
@@ -300,7 +301,6 @@ public class GLSurfaceView extends SurfaceView implements Callback {
                 Log.v("GLSurfaceView", this.This.toString());
                 this.This.delete(0, this.This.length());
             }
-
         }
     }
 
@@ -339,7 +339,6 @@ public class GLSurfaceView extends SurfaceView implements Callback {
             } finally {
                 GLSurfaceView.This.This(forr.this);
             }
-
         }
 
         private void From() {
@@ -352,7 +351,6 @@ public class GLSurfaceView extends SurfaceView implements Callback {
                 forr.this.The = false;
                 forr.this.is.I();
             }
-
         }
 
         private void The() {
@@ -361,7 +359,6 @@ public class GLSurfaceView extends SurfaceView implements Callback {
                 forr.this.From = false;
                 GLSurfaceView.This.of(forr.this);
             }
-
         }
 
         private void Tempest() throws InterruptedException {
