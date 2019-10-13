@@ -10,6 +10,23 @@ android {
         versionName "1.0"
     }
 
+    buildTypes {
+        debug {
+            debuggable true
+            minifyEnabled false
+        }
+        release {
+            debuggable false
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
+
+            jniDebuggable false
+            renderscriptDebuggable false
+            pseudoLocalesEnabled false
+            zipAlignEnabled true
+        }
+    }
+
     sourceSets {
         main {
             jniLibs.srcDirs = ['libs']
@@ -44,7 +61,7 @@ dependencies {
     implementation 'com.github.bumptech.glide:glide:4.9.0'
     annotationProcessor 'com.github.bumptech.glide:compiler:4.9.0'
 
-    implementation 'com.github.vinayhsorathiya:AdvVideoPlayer:0.1.1'
+    //implementation 'com.github.vinayhsorathiya:AdvVideoPlayer:0.1.1'
 
     //For Emoji
     implementation 'androidx.emoji:emoji:1.0.0'

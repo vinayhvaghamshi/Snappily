@@ -179,6 +179,4 @@
 
     <include layout="@layout/content_main" />
 
-    <include layout="@layout/camera_filter_more_layout" />
-
 </androidx.drawerlayout.widget.DrawerLayout>

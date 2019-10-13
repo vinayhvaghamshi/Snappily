@@ -19,6 +19,7 @@ package com.reload.snappily.configs;
  */
 
 import android.annotation.SuppressLint;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;

@@ -40,7 +40,12 @@
 -keepclassmembers class com.reload.snappily.models.** {
   *;
 }
+-dontskipnonpubliclibraryclasses
+-dontobfuscate
+-forceprocessing
+-optimizationpasses 5
 
+-keep class * extends android.app.Activity
 -assumenosideeffects class android.util.Log {
   public static *** v(...);
   public static *** d(...);

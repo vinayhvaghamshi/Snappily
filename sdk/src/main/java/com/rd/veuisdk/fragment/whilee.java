@@ -1506,16 +1506,32 @@ public class whilee extends forr {
             public void handleMessage(Message var1) {
                 switch (var1.what) {
                     case 300:
-                        whilee.this.madness(whilee.this.mine.of());
+                        try {
+                            whilee.this.madness(whilee.this.mine.of());
+                        } catch (Exception ignored) {
+
+                        }
                         break;
                     case 568:
-                        whilee.this.k.notifyDataSetChanged();
+                        try {
+                            whilee.this.k.notifyDataSetChanged();
+                        } catch (Exception ignored) {
+
+                        }
                         break;
                     case 1565:
-                        whilee.this.k.This((ArrayList) var1.obj);
+                        try {
+                            whilee.this.k.This((ArrayList<floatt>) var1.obj);
+                        } catch (Exception ignored) {
+
+                        }
                         break;
                     case 45745:
-                        whilee.this.k.This(whilee.this.yet);
+                        try {
+                            whilee.this.k.This(whilee.this.yet);
+                        } catch (Exception ignored) {
+
+                        }
                 }
 
             }

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent">
+
+    <LinearLayout xmlns:extCircle="http://schemas.android.com/apk/res-auto"
+        xmlns:fresco="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        extCircle:layout_constraintBottom_toBottomOf="parent"
+        extCircle:layout_constraintEnd_toEndOf="parent"
+        extCircle:layout_constraintStart_toStartOf="parent"
+        extCircle:layout_constraintTop_toTopOf="parent">
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp">
+
+            <com.rd.veuisdk.ui.ExtCircleSimpleDraweeView
+                android:id="@+id/ivItemImage"
+                android:layout_width="@dimen/filter_list_item_size"
+                android:layout_height="@dimen/filter_list_item_size"
+                android:background="@drawable/ic_mv_background_oval"
+                extCircle:circleBgColor="@color/transparent"
+                extCircle:circleBorderColor="@color/main_orange"
+                extCircle:circleChecked="false"
+                fresco:actualImageScaleType="focusCrop"
+                fresco:failureImageScaleType="centerInside"
+                fresco:placeholderImageScaleType="fitCenter"
+                fresco:roundAsCircle="true" />
+        </RelativeLayout>
+
+        <com.rd.lib.ui.ExtTextView
+            android:id="@+id/tvItemCaption"
+            android:layout_width="@dimen/filter_list_item_size"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:ellipsize="marquee"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:gravity="center"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textColor="@color/borderline_color"
+            android:textIsSelectable="false"
+            android:textSize="@dimen/text_size_12"
+            tools:ignore="EllipsizeMaxLines" />
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

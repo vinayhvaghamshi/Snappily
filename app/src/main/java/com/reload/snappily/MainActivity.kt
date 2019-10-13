@@ -47,9 +47,11 @@ import com.reload.snappily.models.AppUser
 import com.reload.snappily.services.Permissions
 import com.reload.snappily.session.SessionManager
 import com.snappily.call_backs.StoreVideoToLocalCallBacks
+import com.snappily.core_of_snappily.SDKUtils
 import com.snappily.databases.DatabaseHelper
 import com.videoplayer.*
 import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.layout_gallery_post_single_native_ads_native_advanced_google.*
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -71,9 +73,9 @@ class MainActivity : AppCompatActivity() {
         lateinit var drawer: androidx.drawerlayout.widget.DrawerLayout
     }
 
+    private lateinit var bottomSheetDialogForCamera: BottomSheetDialog
     private var onRecordingVideo: Boolean = false
 
-    private lateinit var uRelativeLayoutCameraFilters: RelativeLayout
     private lateinit var uRootLayout: ConstraintLayout
     private lateinit var uRootNavigationDarkNess: RelativeLayout
 
@@ -229,26 +231,39 @@ class MainActivity : AppCompatActivity() {
 //        AppConfig.start(MainActivity.ourContext);
 
 //        SDKUtils.onVideoExport(this@MainActivity,"/storage/emulated/0/Snappily/Media/My Creation/VIDEO_20190725_042756.mp4")
-//        SDKUtils.onPlayVideo(this@MainActivity, "/storage/emulated/0/Snappily/Media/My Creation/VIDEO_20190725_042756.mp4")
+//        SDKUtils.onPlayVideo(this@MainActivity, "/storage/emulated/0/WhatsApp/Media/.Statuses/VIDEO_20191013_110016.mp4")
 
         firebaseAuth = FirebaseAuth.getInstance()
     }
 
+//    Xiaomi Redmi Y2 Android 8.1.0, API 27
+
+    @SuppressLint("InflateParams")
     private fun setReadyForCamera() {
         StartVideoEditor().readyCameraAndMediaAndEdit(this@MainActivity)
 
-        val mBtncloseFilterList = findViewById<View>(com.rd.veuisdk.R.id.btncloseFilterList) as ImageView
+        val view = LayoutInflater.from(this).inflate(R.layout.camera_filter_more_layout, null)
+        bottomSheetDialogForCamera = BottomSheetDialog(this, R.style.BottomSheetDialogForCameraFilterMoreLayout)
+
+        val mBtncloseFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.btncloseFilterList) as ImageView
         mBtncloseFilterList.setOnClickListener { onFilterListCtrlClick() }
 
-        mRlFilterList = findViewById<View>(com.rd.veuisdk.R.id.rlFilterList) as RelativeLayout
-        mRecyclerViewFilter = findViewById<View>(com.rd.veuisdk.R.id.recyclerViewFilter) as RecyclerView
-        camare_filter_s = findViewById<View>(R.id.camare_filter_s) as RadioGroup
-        camare_filter_layout = findViewById<View>(R.id.camare_filter_layout) as com.rd.lib.ui.RotateRelativeLayout
-        fuLayout_parent = findViewById<View>(R.id.fuLayout_parent) as LinearLayout
-        filter_parent_layout = findViewById<View>(R.id.filter_parent_layout) as LinearLayout
-        fuLayout = findViewById<View>(R.id.fuLayout) as LinearLayout
+        mRlFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.rlFilterList) as RelativeLayout
+        mRecyclerViewFilter = view.findViewById<View>(com.rd.veuisdk.R.id.recyclerViewFilter) as RecyclerView
+        camare_filter_s = view.findViewById<View>(R.id.camare_filter_s) as RadioGroup
+        camare_filter_layout = view.findViewById<View>(R.id.camare_filter_layout) as com.rd.lib.ui.RotateRelativeLayout
+        fuLayout_parent = view.findViewById<View>(R.id.fuLayout_parent) as LinearLayout
+        filter_parent_layout = view.findViewById<View>(R.id.filter_parent_layout) as LinearLayout
+        fuLayout = view.findViewById<View>(R.id.fuLayout) as LinearLayout
 
-        uRelativeLayoutCameraFilters = findViewById<View>(R.id.uRelativeLayoutCameraFilters) as RelativeLayout
+        bottomSheetDialogForCamera.setOnShowListener {
+            MainCameraFragment.bShowFitlerListLayout = true
+        }
+        bottomSheetDialogForCamera.setOnDismissListener {
+            MainCameraFragment.bShowFitlerListLayout = false
+        }
+
+        bottomSheetDialogForCamera.setContentView(view)
     }
 
     @SuppressLint("WrongConstant")
@@ -257,9 +272,20 @@ class MainActivity : AppCompatActivity() {
             MainCameraFragment.faceUnityHandler.This(MainCameraFragment.tempOrientation)
         }
 
+        if (MainCameraFragment.bShowFitlerListLayout) {
+            bottomSheetDialogForCamera.dismiss()
+        } else {
+            bottomSheetDialogForCamera.show()
+        }
+        MainCameraFragment.onOrientationFilter()
+
+        /*if (null != MainCameraFragment.faceUnityHandler) {
+            MainCameraFragment.faceUnityHandler.This(MainCameraFragment.tempOrientation)
+        }
+
         val var2 = this.mRlFilterList.layoutParams
         if (var2.height == 0) {
-            if (MainCameraFragment.mBtnBottomLeft.visibility !== 0 || !MainCameraFragment.mBtnBottomLeft.isEnabled) {
+            if (!MainCameraFragment.mBtnBottomLeft.isEnabled) {
                 return
             }
 
@@ -280,19 +306,9 @@ class MainActivity : AppCompatActivity() {
             uRelativeLayoutCameraFilters.isClickable = false
         }
 
-        var var1: TranslateAnimation?
+        val var1: TranslateAnimation?
         if (!MainCameraFragment.bShowFitlerListLayout) {
-            if (MainCameraFragment.mOrientationCompensation === 90) {
-                var1 = TranslateAnimation(1, 0.0f, 1, 1.0f, 1, 0.0f, 1, 0.0f)
-            } else if (MainCameraFragment.mOrientationCompensation === 270) {
-                var1 = TranslateAnimation(1, 0.0f, 1, -1.0f, 1, 0.0f, 1, 0.0f)
-            } else {
-                var1 = TranslateAnimation(1, 0.0f, 1, 0.0f, 1, 0.0f, 1, 1.0f)
-            }
-        } else if (MainCameraFragment.mOrientationCompensation === 90) {
-            var1 = TranslateAnimation(1, 1.0f, 1, 0.0f, 1, 0.0f, 1, 0.0f)
-        } else if (MainCameraFragment.mOrientationCompensation === 270) {
-            var1 = TranslateAnimation(1, -1.0f, 1, 0.0f, 1, 0.0f, 1, 0.0f)
+            var1 = TranslateAnimation(1, 0.0f, 1, 0.0f, 1, 0.0f, 1, 1.0f)
         } else {
             var1 = TranslateAnimation(1, 0.0f, 1, 0.0f, 1, 1.0f, 1, 0.0f)
         }
@@ -315,16 +331,21 @@ class MainActivity : AppCompatActivity() {
 
             }
         })
-        var1.duration = 800L
+        var1.duration = 300L
         this.mRlFilterList.clearAnimation()
         var1.isFillEnabled = true
         var1.fillAfter = true
         this.mRlFilterList.startAnimation(var1)
-        if (MainCameraFragment.bShowFitlerListLayout) {
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            if (!MainCameraFragment.bShowFitlerListLayout) {
+                window.navigationBarColor = this.resources.getColor(R.color.colorNavigationBar)
+            } else {
+                window.navigationBarColor = this.resources.getColor(R.color.edit_menu_bg)
+            }
         }
 
-        var1 = null
-        MainCameraFragment.onOrientationFilter()
+        MainCameraFragment.onOrientationFilter()*/
     }
 
     private fun setCustomBottomNavigation() {
@@ -394,7 +415,7 @@ class MainActivity : AppCompatActivity() {
         ActivateAllBottomNavigationItems()
     }
 
-    public fun updateConstraintsFromFragment() {
+    fun updateConstraintsFromFragment() {
         if (!Permissions().checkCameraAllPermission(this@MainActivity)) {
             uImgNavigationChgCamera.postDelayed(Runnable {
                 uImgNavigationChgCamera.visibility = ImageView.VISIBLE

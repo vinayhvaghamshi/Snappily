@@ -44,6 +44,12 @@ public class MainCameraSelectMusicFragment extends BottomSheetDialogFragment {
         this.recorderActivity_1 = recorderActivity_1;
     }*/
 
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setStyle(STYLE_NORMAL, R.style.SheetDialogMainCameraSelectMusicFragment);
+    }
+
     public static MainCameraSelectMusicFragment newInstance(MainCameraFragment mainCameraFragment, int i) {
         return new MainCameraSelectMusicFragment(mainCameraFragment);
     }

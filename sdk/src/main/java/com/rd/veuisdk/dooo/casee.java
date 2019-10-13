@@ -87,7 +87,7 @@ public class casee extends Adapter<casee.forr> {
 
         View var3 = null;
         if (var2 == 0) {
-            var3 = this.of.inflate(layout.fresco_list_item, var1, false);
+            var3 = this.of.inflate(layout.fresco_list_item_1, var1, false);
         } else {
             var3 = this.of.inflate(layout.fresco_list_item_land, var1, false);
         }

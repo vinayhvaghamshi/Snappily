@@ -808,8 +808,11 @@ public class AEPreviewActivity extends BaseActivity {
     }
 
     protected void onDestroy() {
-        super.onDestroy();
-        AEPreviewActivity.this.unregisterReceiver(AEPreviewActivity.this.Though);
+        try {
+            AEPreviewActivity.this.unregisterReceiver(AEPreviewActivity.this.Though);
+        } catch (Exception ignored) {
+
+        }
         if (!TextUtils.isEmpty(AEPreviewActivity.this.t)) {
             try {
                 (new File(AEPreviewActivity.this.t)).delete();
@@ -824,6 +827,6 @@ public class AEPreviewActivity extends BaseActivity {
             AEPreviewActivity.this.acknowledge.cleanUp();
             AEPreviewActivity.this.acknowledge = null;
         }
-
+        super.onDestroy();
     }
 }

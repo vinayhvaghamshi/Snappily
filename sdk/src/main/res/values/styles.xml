@@ -520,4 +520,19 @@
         <item name="android:popupBackground">#000000</item>
         <item name="android:textColorHighlight">#000000</item>
     </style>
+
+    <style name="SheetDialogMainCameraSelectMusicFragment" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:windowFrame">@null</item>
+
+        <item name="android:statusBarColor" tools:ignore="NewApi">@android:color/transparent</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:navigationBarColor" tools:ignore="NewApi">@color/white</item>
+
+        <item name="android:windowIsFloating">false</item>
+    </style>
 </resources>
