@@ -206,6 +206,8 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
             View itemView = uRecycleViewGalleryWishesFullScreenOnlyVideo.getChildAt(0);
             playerView = (PlayerView) itemView.findViewById(R.id.playerView);
             imgPlay = (RelativeLayout) itemView.findViewById(R.id.img_play);
+            imgPlay.setAlpha(0f);
+
             uImgFullScreenSingleVideoThumbnail = (ImageView) itemView.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
             uImgFullScreenSingleVideoThumbnail.setAlpha(1f);
 

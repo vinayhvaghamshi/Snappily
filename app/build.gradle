@@ -26,28 +26,15 @@ android {
         resConfigs "en"
         multiDexEnabled true
 
-       // ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
+        ndk {
+            abiFilters "armeabi-v7a", "x86"
+        }
     }
+
     lintOptions {
         checkReleaseBuilds false
         abortOnError false
     }
-
-    /*splits {
-        abi {
-            reset()
-            include "x86", "armeabi-v7a", "arm64-v8a", "x86_64"
-        }
-    }*/
-
-    /*splits {
-        abi {
-            reset()
-            enable true
-            universalApk false
-            include 'armeabi-v7a','arm64-v8a','x86','x86_64'
-        }
-    }*/
 
     buildTypes {
         debug {
@@ -56,8 +43,6 @@ android {
         }
         release {
             debuggable false
-//            minifyEnabled false
-
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
@@ -67,35 +52,9 @@ android {
             signingConfig signingConfigs.config
             pseudoLocalesEnabled false
             zipAlignEnabled true
-
-//            minifyEnabled true
-//            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-//            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
-
-            /*debuggable true
-            jniDebuggable false
-            renderscriptDebuggable false
-            signingConfig signingConfigs.config
-            pseudoLocalesEnabled false
-            zipAlignEnabled true
-
-            shrinkResources true*/
         }
-        /*aarRelease {
-            signingConfig signingConfigs.debug
-            debuggable false
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
-            matchingFallbacks = ['release']
-        }
-        dexDebug {
-            signingConfig signingConfigs.debug
-            debuggable true
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
-            matchingFallbacks = ['debug']
-        }*/
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8

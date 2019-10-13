@@ -177,6 +177,11 @@ class GalleryFragment : Fragment {
         })
 
         GalleryFragmentScrollCallBacks.setOnScrollListener { position, message ->
+
+            uAppBarLayout.setExpanded(false, true)
+//                mRecyclerViewGallery.scrollToPosition(result)
+            mRecyclerViewGallery.smoothScrollToPosition(position)
+
             /*uAppBarLayout.setExpanded(false, true)
 //                mRecyclerViewGallery.scrollToPosition(result)
             mRecyclerViewGallery.smoothScrollToPosition(position)*/

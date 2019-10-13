@@ -762,6 +762,7 @@ public class MainCameraFragment extends Fragment {
             case AppConfig.request_Permission_camera_camera_and_all:
                 if (new Permissions().checkCameraAllPermission(getActivity(), this)) {
                     getFragmentManager().beginTransaction().detach(this).attach(this).commit();
+//                    MainActivity.ourContext.getSupportFragmentManager().beginTransaction().detach(this).attach(this).commit();
                     MainActivity.ourContext.updateConstraintsFromFragment();
                 }
 
@@ -2029,6 +2030,8 @@ public class MainCameraFragment extends Fragment {
             public boolean onTouch(View var1, MotionEvent var2) {
                 switch (var2.getAction()) {
                     case 0:
+                        mBtnRecord.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+
                         if (!bSelectPhoto && SystemClock.uptimeMillis() - this.thing >= 1000L && mTotalWidth < m_DisplayWidth) {
                             this.thing = SystemClock.uptimeMillis();
                             even = 1;
@@ -2036,6 +2039,8 @@ public class MainCameraFragment extends Fragment {
                         }
                         break;
                     case 1:
+                        mBtnRecord.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+
                         if (bSelectPhoto) {
                             Size var3 = com.rd.veuisdk.utils.intt.of(false);
                             if (null != var3) {
@@ -2049,12 +2054,14 @@ public class MainCameraFragment extends Fragment {
                 return false;
             }
         });
+
         this.mBtnFlashModeCtrl = inflaterView.findViewById(id.btnFlashModeCtrl);
         this.mBtnFlashModeCtrl.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 onFlashModeClick();
             }
         });
+
         this.mBtnConfig = inflaterView.findViewById(id.btnConfig);
         this.mBtnConfig.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
@@ -2183,8 +2190,30 @@ public class MainCameraFragment extends Fragment {
         mBtnCancelRecord.setVisibility(ImageView.GONE);
         this.mBtnCancelRecord.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
-                //onBackPressed();
-                resetVideo1();
+                if (mIsRecording) {
+                    returnn.This(getActivity(), "", "Discard current sound and recording progress?   ", "Cancel", new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface var1, int var2) {
+                            var1.dismiss();
+                        }
+                    }, "Pause shooting", new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface var1, int var2) {
+                            resetVideo1();
+                            var1.dismiss();
+                        }
+                    });
+
+                } else {
+                    returnn.This(getActivity(), "", "Discard current sound and recording progress?   ", "Cancel", new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface var1, int var2) {
+                            var1.dismiss();
+                        }
+                    }, "Reshoot", new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface var1, int var2) {
+                            resetVideo1();
+                            var1.dismiss();
+                        }
+                    });
+                }
             }
         });
 
