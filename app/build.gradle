@@ -19,16 +19,14 @@ android {
         applicationId "com.reload.snappily"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 5
-        versionName '2.0.5'
+        versionCode 8
+        versionName '2.0.8'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.config
         resConfigs "en"
         multiDexEnabled true
 
-        ndk {
-            abiFilters "armeabi-v7a", "x86"
-        }
+        ndk.abiFilters 'armeabi-v7a','x86'
     }
 
     lintOptions {
@@ -38,20 +36,26 @@ android {
 
     buildTypes {
         debug {
-            debuggable true
+            debuggable false
             minifyEnabled false
+            jniDebuggable false
+
+            renderscriptDebuggable false
+            pseudoLocalesEnabled false
+            zipAlignEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
+            signingConfig signingConfigs.config
         }
         release {
             debuggable false
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
-
+            minifyEnabled false
             jniDebuggable false
+
             renderscriptDebuggable false
-            signingConfig signingConfigs.config
             pseudoLocalesEnabled false
             zipAlignEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), "proguard-rules.pro"
+            signingConfig signingConfigs.config
         }
     }
 
