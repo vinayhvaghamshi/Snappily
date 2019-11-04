@@ -39,6 +39,9 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends RecyclerView.Adapte
             case AppConfig.gallery_post_description_with_single_mv:
                 return new AllTypeOfViews.GalleryWishesFullScreenSingleMVPostHolder(LayoutInflater.from(GalleryWishesFullScreenOnlyVideoActivity.ourContext).inflate(R.layout.layout_gallery_wishes_full_screen_single_mv, parent, false));
 
+            case AppConfig.gallery_post_description_with_single_native_ads_native_facebook:
+                return new AllTypeOfViews.GalleryWishesFullScreenSingleNativeAdsFacebookPostHolder(LayoutInflater.from(GalleryWishesFullScreenOnlyVideoActivity.ourContext).inflate(R.layout.layout_gallery_wishes_full_screen_single_native_ads_facebook, parent, false));
+
             default:
                 return new AllTypeOfViews.DescriptionWithNoLayoutPostGalleryHolder(LayoutInflater.from(GalleryWishesFullScreenOnlyVideoActivity.ourContext).inflate(R.layout.layout_gallery_post_no_layout, parent, false));
         }
@@ -56,6 +59,10 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends RecyclerView.Adapte
                 ((AllTypeOfViews.GalleryWishesFullScreenSingleMVPostHolder) viewHolder).onBindView(this, appGalleryWishesFullScreenPosts, result, position);
                 break;
 
+            case AppConfig.gallery_post_description_with_single_native_ads_native_facebook:
+                ((AllTypeOfViews.GalleryWishesFullScreenSingleNativeAdsFacebookPostHolder) viewHolder).onBindView(this, appGalleryWishesFullScreenPosts, result, position);
+                break;
+
             default:
                 ((AllTypeOfViews.DescriptionWithNoLayoutPostGalleryHolder) viewHolder).onBindView(position);
                 break;
@@ -71,6 +78,9 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends RecyclerView.Adapte
 
             case AppConfig.gallery_post_description_with_single_mv:
                 return AppConfig.gallery_post_description_with_single_mv;
+
+            case AppConfig.gallery_post_description_with_single_native_ads_native_facebook:
+                return AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
 
             default:
                 return AppConfig.gallery_post_description_with_no_layout;

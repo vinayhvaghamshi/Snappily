@@ -29,7 +29,7 @@
     <dimen name="record_faceu_item_size_horizontal">55dp</dimen>
     <dimen name="record_filter_item_size_horizontal">48dp</dimen>
     <dimen name="record_filter_parent_layout_height_horizontal">160dp</dimen>
-    <dimen name="record_filter_parent_layout_height_vertical">260dp</dimen>
+    <dimen name="record_filter_parent_layout_height_vertical">300dp</dimen>
     <dimen name="record_titlebar_height">60dp</dimen>
     <dimen name="speed_height">110dp</dimen>
     <dimen name="speed_item_size_n">60dp</dimen>

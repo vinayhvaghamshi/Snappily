@@ -31,7 +31,7 @@
         <LinearLayout
             android:id="@+id/filter_parent_layout"
             android:layout_width="match_parent"
-            android:layout_height="300dp"
+            android:layout_height="@dimen/record_filter_parent_layout_height_vertical"
             android:background="@drawable/xml_for_camera_filter_more_layout"
             android:clickable="true"
             android:focusable="true"
@@ -70,7 +70,7 @@
                         android:focusable="true" />
                 </LinearLayout>
 
-                <FrameLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
@@ -82,7 +82,11 @@
                         android:layout_height="match_parent"
                         android:clickable="true"
                         android:focusable="true"
-                        android:gravity="center_vertical">
+                        android:gravity="center_vertical"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
 
 
                         <androidx.recyclerview.widget.RecyclerView
@@ -104,18 +108,28 @@
                         android:focusable="true"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:visibility="invisible" />
+                        android:visibility="invisible"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <LinearLayout
                         android:id="@+id/fuLayout"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:visibility="invisible" />
-                </FrameLayout>
+                        android:visibility="invisible"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <com.rd.lib.ui.RotateRelativeLayout
                     android:id="@+id/camare_filter_layout"

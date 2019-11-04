@@ -352,8 +352,8 @@ class forr {
                 forr.this.thing(forr.this.which);
                 forr.this.II.setLayoutParams(new android.widget.RelativeLayout.LayoutParams(-1, var5));
                 forr.this.a = forr.this.Hamlet.inflate(R.layout.fu_beauty_layout_land, (ViewGroup) null);
-                forr.this.name = forr.this.Hamlet.inflate(layout.fu_stickers_layout_land, (ViewGroup) null);
-                forr.this.That = (HorizontalListViewFuSticker) forr.this.name.findViewById(id.lvFuList);
+                forr.this.name = forr.this.Hamlet.inflate(R.layout.fu_stickers_layout_land, (ViewGroup) null);
+                forr.this.That = (HorizontalListViewFuSticker) forr.this.name.findViewById(R.id.lvFuList);
             } else {
                 forr.this.which = true;
                 if (forr.this.This()) {

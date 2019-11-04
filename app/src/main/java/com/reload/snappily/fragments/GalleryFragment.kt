@@ -3,6 +3,7 @@ package com.reload.snappily.fragments
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
+import android.os.AsyncTask
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -112,18 +113,22 @@ class GalleryFragment : Fragment {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        AsyncTask.execute {
+            MainActivity.ourContext.runOnUiThread {
 
-        /* val mToolbar = view.findViewById<View>(R.id.toolbar) as Toolbar
-         val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
-         MainActivity.drawer.addDrawerListener(toggle)
-         toggle.syncState()*/
+                /* val mToolbar = view.findViewById<View>(R.id.toolbar) as Toolbar
+                 val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
+                 MainActivity.drawer.addDrawerListener(toggle)
+                 toggle.syncState()*/
 
-        uAppBarLayout = view.findViewById<View>(R.id.mAppBarLayout) as AppBarLayout
+                uAppBarLayout = view.findViewById<View>(R.id.mAppBarLayout) as AppBarLayout
 
-        mImgUserProfilePicture = view.findViewById<View>(R.id.uImgUserProfilePicture) as CircleImageView
-        mRecyclerViewGallery = view.findViewById<View>(R.id.uRecyclerViewGallery) as AdvRecyclerView
-        mSwipeRefreshLayoutForGallery = view.findViewById(R.id.uSwipeRefreshLayoutForGallery) as SwipeRefreshLayout
-        mSwipeRefreshLayoutForGallery.isRefreshing = true
+                mImgUserProfilePicture = view.findViewById<View>(R.id.uImgUserProfilePicture) as CircleImageView
+                mRecyclerViewGallery = view.findViewById<View>(R.id.uRecyclerViewGallery) as AdvRecyclerView
+                mSwipeRefreshLayoutForGallery = view.findViewById(R.id.uSwipeRefreshLayoutForGallery) as SwipeRefreshLayout
+                mSwipeRefreshLayoutForGallery.isRefreshing = true
+            }
+        }
     }
 
     private lateinit var mGalleryAdapter: GalleryAdapter
@@ -132,68 +137,72 @@ class GalleryFragment : Fragment {
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
+        AsyncTask.execute {
+            MainActivity.ourContext.runOnUiThread {
 
-        onAttachAllNewTrendingPostIntoRecycler()
+                onAttachAllNewTrendingPostIntoRecycler()
 
-        if (SessionManager.getInstance(MainActivity.ourContext).isLoggedIn || SessionManager.getInstance(MainActivity.ourContext).profilePhotoUrl != "") {
-            mImgUserProfilePicture.setImageDrawable(getDrawable(MainActivity.ourContext, R.drawable.img_user_picture_full_scale))
-        } else {
-            mImgUserProfilePicture.setImageDrawable(getDrawable(MainActivity.ourContext, R.drawable.img_user_picture_full_scale))
-        }
-
-        mSwipeRefreshLayoutForGallery.setOnRefreshListener {
-            onSwipeRefreshLayoutForTileGallery()
-//            TestAsync().execute();
-        }
-
-
-        mRecyclerViewGallery.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                mFullNewStateForAllVideoPlayer = if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                    RecyclerView.SCROLL_STATE_IDLE
+                if (SessionManager.getInstance(MainActivity.ourContext).isLoggedIn || SessionManager.getInstance(MainActivity.ourContext).profilePhotoUrl != "") {
+                    mImgUserProfilePicture.setImageDrawable(getDrawable(MainActivity.ourContext, R.drawable.img_user_picture_full_scale))
                 } else {
-                    RecyclerView.SCROLL_STATE_SETTLING
+                    mImgUserProfilePicture.setImageDrawable(getDrawable(MainActivity.ourContext, R.drawable.img_user_picture_full_scale))
                 }
-            }
-        })
 
-        mRecyclerViewGallery.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
-            override fun onChildViewAttachedToWindow(view: View) {
-            }
+                mSwipeRefreshLayoutForGallery.setOnRefreshListener {
+                    onSwipeRefreshLayoutForTileGallery()
+//            TestAsync().execute();
+                }
 
-            override fun onChildViewDetachedFromWindow(view: View) {
-                if (mFullNewStateForAllVideoPlayer != RecyclerView.SCROLL_STATE_IDLE) {
-                    mFullNewStateForAllVideoPlayer = RecyclerView.SCROLL_STATE_SETTLING
 
-                    val jzvd = view.findViewById<Jzvd>(R.id.uJzvdStdPostVideoPlayer)
-                    if (jzvd != null && jzvd.jzDataSource.containsTheUrl(JZMediaManager.getCurrentUrl())) {
-                        val currentJzvd = JzvdMgr.getCurrentJzvd()
-                        if (currentJzvd != null && currentJzvd.currentScreen != Jzvd.SCREEN_WINDOW_FULLSCREEN) {
-                            Jzvd.releaseAllVideos()
+                mRecyclerViewGallery.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                    override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                        mFullNewStateForAllVideoPlayer = if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                            RecyclerView.SCROLL_STATE_IDLE
+                        } else {
+                            RecyclerView.SCROLL_STATE_SETTLING
                         }
                     }
+                })
+
+                mRecyclerViewGallery.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+                    override fun onChildViewAttachedToWindow(view: View) {
+                    }
+
+                    override fun onChildViewDetachedFromWindow(view: View) {
+                        if (mFullNewStateForAllVideoPlayer != RecyclerView.SCROLL_STATE_IDLE) {
+                            mFullNewStateForAllVideoPlayer = RecyclerView.SCROLL_STATE_SETTLING
+
+                            val jzvd = view.findViewById<Jzvd>(R.id.uJzvdStdPostVideoPlayer)
+                            if (jzvd != null && jzvd.jzDataSource.containsTheUrl(JZMediaManager.getCurrentUrl())) {
+                                val currentJzvd = JzvdMgr.getCurrentJzvd()
+                                if (currentJzvd != null && currentJzvd.currentScreen != Jzvd.SCREEN_WINDOW_FULLSCREEN) {
+                                    Jzvd.releaseAllVideos()
+                                }
+                            }
+                        }
+                    }
+                })
+
+                GalleryFragmentScrollCallBacks.setOnScrollListener { position, message ->
+
+                    uAppBarLayout.setExpanded(false, true)
+//                mRecyclerViewGallery.scrollToPosition(result)
+                    mRecyclerViewGallery.smoothScrollToPosition(position)
+
+                    /*uAppBarLayout.setExpanded(false, true)
+        //                mRecyclerViewGallery.scrollToPosition(result)
+                    mRecyclerViewGallery.smoothScrollToPosition(position)*/
+
+                    /*for (i in mGalleryAdapter.galleryPostArrayList.indices) {
+                        if (mGalleryAdapter.galleryPostArrayList.get(i).message != null) {
+                            if (mGalleryAdapter.galleryPostArrayList.get(i).message.equals(message)) {
+                                uAppBarLayout.setExpanded(false, true)
+                                mRecyclerViewGallery.scrollToPosition(i)
+                            }
+                        }
+                    }*/
                 }
             }
-        })
-
-        GalleryFragmentScrollCallBacks.setOnScrollListener { position, message ->
-
-            uAppBarLayout.setExpanded(false, true)
-//                mRecyclerViewGallery.scrollToPosition(result)
-            mRecyclerViewGallery.smoothScrollToPosition(position)
-
-            /*uAppBarLayout.setExpanded(false, true)
-//                mRecyclerViewGallery.scrollToPosition(result)
-            mRecyclerViewGallery.smoothScrollToPosition(position)*/
-
-            /*for (i in mGalleryAdapter.galleryPostArrayList.indices) {
-                if (mGalleryAdapter.galleryPostArrayList.get(i).message != null) {
-                    if (mGalleryAdapter.galleryPostArrayList.get(i).message.equals(message)) {
-                        uAppBarLayout.setExpanded(false, true)
-                        mRecyclerViewGallery.scrollToPosition(i)
-                    }
-                }
-            }*/
         }
     }
 

@@ -2047,6 +2047,12 @@ public class AllTypeOfViews {
                             }
                             AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
                         }
+
+                        if (i % 10 == 0) {
+                            GalleryWishesPost.Result result = new GalleryWishesPost.Result();
+                            result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
+                            AppConfig.appGalleryWishesFullScreenPosts.add(result);
+                        }
                     }
 
                     if (Build.VERSION.SDK_INT < 21) {
@@ -2083,6 +2089,12 @@ public class AllTypeOfViews {
                                 setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
                             }
                             AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        }
+
+                        if (i % 10 == 0) {
+                            GalleryWishesPost.Result result = new GalleryWishesPost.Result();
+                            result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
+                            AppConfig.appGalleryWishesFullScreenPosts.add(result);
                         }
                     }
 
@@ -3728,7 +3740,7 @@ public class AllTypeOfViews {
             uImgGalleryPostLike.setChecked(result.is_liked);
 
             if (result.count_likes > 0) {
-                uTxtGalleryPostLike.setEmojiText(new AppUtils().getConvertDecimalFormat(100) + "", 16, 17);
+                uTxtGalleryPostLike.setEmojiText(new AppUtils().getConvertDecimalFormat(result.count_likes) + "", 16, 17);
             } else {
                 uTxtGalleryPostLike.setEmojiText("Like", 16, 17);
             }
@@ -3740,7 +3752,7 @@ public class AllTypeOfViews {
             }
 
             if (result.count_shares > 0) {
-                uTxtGalleryPostShare.setEmojiText(new AppUtils().getConvertDecimalFormat(1000) + "", 16, 17);
+                uTxtGalleryPostShare.setEmojiText(new AppUtils().getConvertDecimalFormat(result.count_shares) + "", 16, 17);
 
             } else {
                 uTxtGalleryPostShare.setEmojiText("Share", 16, 17);
@@ -4412,6 +4424,12 @@ public class AllTypeOfViews {
                             }
                             AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
                         }
+
+                        if (i % 10 == 0) {
+                            GalleryWishesPost.Result result = new GalleryWishesPost.Result();
+                            result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
+                            AppConfig.appGalleryWishesFullScreenPosts.add(result);
+                        }
                     }
 
                     if (Build.VERSION.SDK_INT < 21) {
@@ -4448,6 +4466,12 @@ public class AllTypeOfViews {
                                 setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
                             }
                             AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
+                        }
+
+                        if (i % 10 == 0) {
+                            GalleryWishesPost.Result result = new GalleryWishesPost.Result();
+                            result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
+                            AppConfig.appGalleryWishesFullScreenPosts.add(result);
                         }
                     }
 
@@ -4582,6 +4606,123 @@ public class AllTypeOfViews {
             }
 
             aeMedia.setText(var2.toString());
+        }
+    }
+
+    public static class GalleryWishesFullScreenSingleNativeAdsFacebookPostHolder extends RecyclerView.ViewHolder {
+        private final LinearLayout adChoicesContainer;
+        private final com.facebook.ads.MediaView nativeAdIcon;
+        private final AdvTextView nativeAdTitle;
+        private final AdvTextView nativeAdBody;
+        private final MediaView nativeAdMedia;
+        private final TextView sponsoredLabel;
+        private final TextView nativeAdSocialContext;
+        private final Button nativeAdCallToAction;
+        private final View inflate;
+        private final CardView uCardViewMainForGalleryPost;
+        private NativeAd nativeAd;
+        private AdOptionsView adOptionsView;
+        private NativeAdLayout nativeAdLayout;
+
+        public GalleryWishesFullScreenSingleNativeAdsFacebookPostHolder(View inflate) {
+            super(inflate);
+            this.inflate = inflate;
+            uCardViewMainForGalleryPost = (CardView) inflate.findViewById(R.id.uCardViewMainForGalleryPost);
+
+            adChoicesContainer = inflate.findViewById(R.id.ad_choices_container);
+
+            nativeAdIcon = inflate.findViewById(R.id.native_ad_icon);
+            nativeAdTitle = inflate.findViewById(R.id.native_ad_title);
+            nativeAdBody = inflate.findViewById(R.id.uTxtPostMessage);
+            nativeAdMedia = inflate.findViewById(R.id.native_ad_media);
+            sponsoredLabel = inflate.findViewById(R.id.native_ad_sponsored_label);
+
+            nativeAdLayout = inflate.findViewById(R.id.native_ad_container);
+
+            nativeAdSocialContext = inflate.findViewById(R.id.native_ad_social_context);
+            nativeAdCallToAction = inflate.findViewById(R.id.native_ad_call_to_action);
+        }
+
+        public void onBindView(GalleryWishesFullScreenOnlyVideoAdapter galleryWishesFullScreenOnlyVideoAdapter, ArrayList<GalleryWishesPost.Result> appGalleryWishesFullScreenPosts, GalleryWishesPost.Result result, int position) {
+            nativeAd = new NativeAd(GalleryWishesFullScreenOnlyVideoActivity.ourContext, GalleryWishesFullScreenOnlyVideoActivity.ourContext.getResources().getString(R.string.ads_for_gallery_tile_facebook_native_ads_native_1_2));
+
+            nativeAd.setAdListener(new NativeAdListener() {
+                @Override
+                public void onMediaDownloaded(Ad ad) {
+                    if (nativeAd == ad) {
+                    }
+                }
+
+                @Override
+                public void onError(Ad ad, AdError adError) {
+                }
+
+                @Override
+                public void onAdLoaded(Ad ad) {
+                    if (nativeAd == null || nativeAd != ad) {
+                        return;
+                    }
+
+                    nativeAd.unregisterView();
+
+                    if (adChoicesContainer != null) {
+                        adOptionsView = new AdOptionsView(GalleryWishesFullScreenOnlyVideoActivity.ourContext, nativeAd, nativeAdLayout);
+                        adChoicesContainer.removeAllViews();
+                        adChoicesContainer.addView(adOptionsView, 0);
+                    }
+
+                    nativeAdSocialContext.setText(nativeAd.getAdSocialContext());
+                    nativeAdCallToAction.setText(nativeAd.getAdCallToAction());
+                    nativeAdCallToAction.setVisibility(Button.VISIBLE);
+                    nativeAdCallToAction.setVisibility(nativeAd.hasCallToAction() ? View.VISIBLE : View.INVISIBLE);
+                    nativeAdTitle.setEmojiText(nativeAd.getAdvertiserName(), 15, 16);
+                    nativeAdBody.setEmojiText(nativeAd.getAdBodyText(), 14, 15);
+                    sponsoredLabel.setText(nativeAd.getSponsoredTranslation());
+
+
+                    List<View> clickableViews = new ArrayList<>();
+                    clickableViews.add(nativeAdIcon);
+                    clickableViews.add(nativeAdMedia);
+                    clickableViews.add(nativeAdCallToAction);
+
+                    nativeAd.registerViewForInteraction(
+                            nativeAdLayout,
+                            nativeAdMedia,
+                            nativeAdIcon,
+                            clickableViews);
+
+                    NativeAdBase.NativeComponentTag.tagView(nativeAdIcon, NativeAdBase.NativeComponentTag.AD_ICON);
+                    NativeAdBase.NativeComponentTag.tagView(nativeAdTitle, NativeAdBase.NativeComponentTag.AD_TITLE);
+                    NativeAdBase.NativeComponentTag.tagView(nativeAdBody, NativeAdBase.NativeComponentTag.AD_BODY);
+                    NativeAdBase.NativeComponentTag.tagView(nativeAdSocialContext, NativeAdBase.NativeComponentTag.AD_SOCIAL_CONTEXT);
+                    NativeAdBase.NativeComponentTag.tagView(nativeAdCallToAction, NativeAdBase.NativeComponentTag.AD_CALL_TO_ACTION);
+
+                    nativeAd.setOnTouchListener(new View.OnTouchListener() {
+                        @SuppressLint("ClickableViewAccessibility")
+                        @Override
+                        public boolean onTouch(View view, MotionEvent event) {
+                            if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                                int i = view.getId();
+                                if (i == R.id.native_ad_call_to_action) {
+                                } else if (i == R.id.native_ad_media) {
+                                } else {
+                                }
+                            }
+                            return false;
+                        }
+                    });
+                }
+
+                @Override
+                public void onAdClicked(Ad ad) {
+                }
+
+                @Override
+                public void onLoggingImpression(Ad ad) {
+                }
+            });
+
+            nativeAd.loadAd();
         }
     }
 }

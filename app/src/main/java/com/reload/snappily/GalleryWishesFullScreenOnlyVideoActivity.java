@@ -146,8 +146,6 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                 setBackPressed();
             }
         });
-
-        uProgressBarHorizontalFullScreenVideoView = (ProgressBar) findViewById(R.id.uProgressBarHorizontalFullScreenVideoView);
     }
 
     private void initRecyclerViewAdapter() {
@@ -195,7 +193,9 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
     }
 
     private void setUpExoPlayer(int position) {
-        uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
+        if (uProgressBarHorizontalFullScreenVideoView != null) {
+            uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
+        }
         if (uImgFullScreenSingleVideoThumbnail != null) {
             uImgFullScreenSingleVideoThumbnail.setAlpha(1f);
         }
@@ -207,6 +207,9 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
             playerView = (PlayerView) itemView.findViewById(R.id.playerView);
             imgPlay = (RelativeLayout) itemView.findViewById(R.id.img_play);
             imgPlay.setAlpha(0f);
+
+            uProgressBarHorizontalFullScreenVideoView = (ProgressBar) findViewById(R.id.uProgressBarHorizontalFullScreenVideoView);
+            uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
 
             uImgFullScreenSingleVideoThumbnail = (ImageView) itemView.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
             uImgFullScreenSingleVideoThumbnail.setAlpha(1f);
@@ -378,6 +381,8 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                     }
                 }
             }
+        } else if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_native_ads_native_facebook) {
+            //uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
         }
     }
 
@@ -412,6 +417,7 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
         if (player != null) {
             player.release();
             player = null;
+            playerView = null;
 //            adsLoader.setPlayer(null);
         }
     }

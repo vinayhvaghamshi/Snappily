@@ -115,17 +115,21 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        mRecyclerBestWishes = view.findViewById<View>(R.id.uRecyclerBestWishes) as AdvRecyclerView
+        AsyncTask.execute {
+            MainActivity.ourContext.runOnUiThread {
+                mRecyclerBestWishes = view.findViewById<View>(R.id.uRecyclerBestWishes) as AdvRecyclerView
 
-        mSwipeRefreshLayoutBestWishes = view.findViewById(R.id.uSwipeRefreshLayoutBestWishes) as androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                mSwipeRefreshLayoutBestWishes = view.findViewById(R.id.uSwipeRefreshLayoutBestWishes) as androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
-        mRecyclerViewStories = view.findViewById(R.id.RecyclerViewStories) as RecyclerView
+                mRecyclerViewStories = view.findViewById(R.id.RecyclerViewStories) as RecyclerView
 
-        mConstraintLayoutWhatsAppStatus = view.findViewById(R.id.uConstraintLayoutWhatsAppStatus) as ConstraintLayout
+                mConstraintLayoutWhatsAppStatus = view.findViewById(R.id.uConstraintLayoutWhatsAppStatus) as ConstraintLayout
 
-        mConstraintWhatsAppScanner = view.findViewById<View>(R.id.uConstraintWhatsAppScanner) as ConstraintLayout
-        mBtnWhatsAppScanner = view.findViewById<View>(R.id.uBtnWhatsAppScanner) as CardView
-        mFabMakeAndUploadNewVideo = view.findViewById<View>(R.id.uFabMakeAndUploadNewVideo) as FloatingActionButton
+                mConstraintWhatsAppScanner = view.findViewById<View>(R.id.uConstraintWhatsAppScanner) as ConstraintLayout
+                mBtnWhatsAppScanner = view.findViewById<View>(R.id.uBtnWhatsAppScanner) as CardView
+                mFabMakeAndUploadNewVideo = view.findViewById<View>(R.id.uFabMakeAndUploadNewVideo) as FloatingActionButton
+            }
+        }
     }
 
     private lateinit var mainPostBoardAdapter: MainPostBoardAdapter
@@ -135,81 +139,85 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
     @SuppressLint("SetTextI18n")
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        mSwipeRefreshLayoutBestWishes.isRefreshing = true
+        AsyncTask.execute {
+            MainActivity.ourContext.runOnUiThread {
+                mSwipeRefreshLayoutBestWishes.isRefreshing = true
 
-        // SessionManager.getInstance(MainActivity.ourContext).createSessionForWhatsAppScan(Permissions().onlyCheckReadExternalStorage())
+                // SessionManager.getInstance(MainActivity.ourContext).createSessionForWhatsAppScan(Permissions().onlyCheckReadExternalStorage())
 
-        onAttachRecyclerForStories()
-        setAllWishesPostIntoRecycler()
+                onAttachRecyclerForStories()
+                setAllWishesPostIntoRecycler()
 
-        mSwipeRefreshLayoutBestWishes.setOnRefreshListener {
-            onAttachAllWishesPostIntoRecycler("Home")
-            singleSectionItems()
-        }
-
-        mRecyclerBestWishes.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                mFullNewStateForAllVideoPlayer = if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                    RecyclerView.SCROLL_STATE_IDLE
-                } else {
-                    RecyclerView.SCROLL_STATE_SETTLING
+                mSwipeRefreshLayoutBestWishes.setOnRefreshListener {
+                    onAttachAllWishesPostIntoRecycler("Home")
+                    singleSectionItems()
                 }
-            }
-        })
 
-        mRecyclerBestWishes.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
-            override fun onChildViewAttachedToWindow(view: View) {
-            }
-
-            override fun onChildViewDetachedFromWindow(view: View) {
-                if (mFullNewStateForAllVideoPlayer != RecyclerView.SCROLL_STATE_IDLE) {
-                    mFullNewStateForAllVideoPlayer = RecyclerView.SCROLL_STATE_SETTLING
-
-                    val jzvd = view.findViewById<Jzvd>(R.id.uJzvdStdPostVideoPlayer)
-                    if (jzvd != null && jzvd.jzDataSource.containsTheUrl(JZMediaManager.getCurrentUrl())) {
-                        val currentJzvd = JzvdMgr.getCurrentJzvd()
-                        if (currentJzvd != null && currentJzvd.currentScreen != Jzvd.SCREEN_WINDOW_FULLSCREEN) {
-                            Jzvd.releaseAllVideos()
+                mRecyclerBestWishes.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                    override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                        mFullNewStateForAllVideoPlayer = if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                            RecyclerView.SCROLL_STATE_IDLE
+                        } else {
+                            RecyclerView.SCROLL_STATE_SETTLING
                         }
                     }
-                }
-            }
-        })
+                })
 
-        mFabMakeAndUploadNewVideo.setOnClickListener(object : View.OnClickListener {
-            private var mLastClickTime: Long = 0
-            override fun onClick(v: View) {
-                val currentClickTime = SystemClock.uptimeMillis()
-                val elapsedTime = (currentClickTime - mLastClickTime).toInt()
-                mLastClickTime = currentClickTime
+                mRecyclerBestWishes.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+                    override fun onChildViewAttachedToWindow(view: View) {
+                    }
 
-                if (elapsedTime <= 2000)
-                    return
+                    override fun onChildViewDetachedFromWindow(view: View) {
+                        if (mFullNewStateForAllVideoPlayer != RecyclerView.SCROLL_STATE_IDLE) {
+                            mFullNewStateForAllVideoPlayer = RecyclerView.SCROLL_STATE_SETTLING
 
-                Jzvd.goOnPlayOnPause()
+                            val jzvd = view.findViewById<Jzvd>(R.id.uJzvdStdPostVideoPlayer)
+                            if (jzvd != null && jzvd.jzDataSource.containsTheUrl(JZMediaManager.getCurrentUrl())) {
+                                val currentJzvd = JzvdMgr.getCurrentJzvd()
+                                if (currentJzvd != null && currentJzvd.currentScreen != Jzvd.SCREEN_WINDOW_FULLSCREEN) {
+                                    Jzvd.releaseAllVideos()
+                                }
+                            }
+                        }
+                    }
+                })
 
-                /*val blankFragment1 = MorePostFragment.newInstance("Assistant", "")
-                val fragmentTransaction = MainActivity.ourContext.supportFragmentManager.beginTransaction()
-                fragmentTransaction.setCustomAnimations(R.anim.fragment_animation_enter_from_left, 0, 0, R.anim.fragment_animation_exit_to_left)
-                fragmentTransaction.add(Window.ID_ANDROID_CONTENT, blankFragment1, blankFragment1.tag)
-//                fragmentTransaction.add(R.id.uMainFragment, blankFragment1);
-//                    fragmentTransaction.replace(R.id.uMainFragment, blankFragment1, blankFragment1.tag)
-//                    supportFragmentManager.popBackStack()
-                fragmentTransaction.addToBackStack(null)
-                fragmentTransaction.commit()*/
+                mFabMakeAndUploadNewVideo.setOnClickListener(object : View.OnClickListener {
+                    private var mLastClickTime: Long = 0
+                    override fun onClick(v: View) {
+                        val currentClickTime = SystemClock.uptimeMillis()
+                        val elapsedTime = (currentClickTime - mLastClickTime).toInt()
+                        mLastClickTime = currentClickTime
+
+                        if (elapsedTime <= 2000)
+                            return
+
+                        Jzvd.goOnPlayOnPause()
+
+                        /*val blankFragment1 = MorePostFragment.newInstance("Assistant", "")
+                        val fragmentTransaction = MainActivity.ourContext.supportFragmentManager.beginTransaction()
+                        fragmentTransaction.setCustomAnimations(R.anim.fragment_animation_enter_from_left, 0, 0, R.anim.fragment_animation_exit_to_left)
+                        fragmentTransaction.add(Window.ID_ANDROID_CONTENT, blankFragment1, blankFragment1.tag)
+        //                fragmentTransaction.add(R.id.uMainFragment, blankFragment1);
+        //                    fragmentTransaction.replace(R.id.uMainFragment, blankFragment1, blankFragment1.tag)
+        //                    supportFragmentManager.popBackStack()
+                        fragmentTransaction.addToBackStack(null)
+                        fragmentTransaction.commit()*/
 
 //                StartVideoEditor().startCameraAndMediaAndEdit(MainActivity.ourContext, v)
 //                StartVideoEditor().startSelectMediaAndEdit(MainActivity.ourContext,v)
 
 //                InterstitialAdsFacebook.getInstance(MainActivity.ourContext)
 
-                if (Permissions().checkStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)) {
-                    com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
-                } else {
-                    Permissions().RequestStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)
-                }
+                        if (Permissions().checkStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)) {
+                            com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
+                        } else {
+                            Permissions().RequestStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)
+                        }
+                    }
+                })
             }
-        })
+        }
     }
 
     @Synchronized

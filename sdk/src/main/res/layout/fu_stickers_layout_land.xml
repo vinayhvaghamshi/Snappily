@@ -19,6 +19,6 @@
             layout="@layout/camare_filters_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingLeft="15dp" />
+            android:paddingStart="15dp" />
     </com.rd.veuisdk.ui.HorizontalListViewFuSticker>
 </LinearLayout>

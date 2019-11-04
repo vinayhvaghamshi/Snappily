@@ -77,6 +77,8 @@
             android:clickable="true"
             android:focusable="true"
             android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/aeTvTitle"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:ignore="UnusedAttribute">
@@ -171,4 +173,24 @@
             app:layout_constraintTop_toBottomOf="@+id/aeMedia"
             tools:ignore="HardcodedText" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ProgressBar
+            android:id="@+id/uProgressBarHorizontalFullScreenVideoView"
+            style="@style/WidgetProgressBarHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="0.1dp"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:foregroundGravity="center"
+            android:indeterminate="true"
+            android:indeterminateBehavior="repeat"
+            android:indeterminateOnly="true" />
+    </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
