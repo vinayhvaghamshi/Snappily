@@ -34,8 +34,10 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.appcompat.app.AlertDialog;
 import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.reload.snappily.adapters.MainPostNewOnTimePostAdapter;
 import com.videoplayer.*;
 
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -95,9 +97,6 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.rd.veuisdk.AEDetailActivity;
-import com.rd.veuisdk.AEDetailActivity_1;
-import com.rd.veuisdk.AEListActivity;
 import com.rd.veuisdk.ae.model.AETemplateInfo;
 import com.reload.snappily.FullScreenActivityForStoryAllTypeOfView;
 import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity;
@@ -2193,7 +2192,7 @@ public class AllTypeOfViews {
                 @Override
                 public void onTapClick(View v) {
                     uImgPostBoardShare.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
-                    new FileShareWithinNativeDialogBox().ShareWithinTextAndVideoMessageFromDownloaded(appDownload, position, MainActivity.ourContext);
+                    new FileShareWithinNativeDialogBox().ShareWithinTextAndImageMessageFromDownloaded(appDownload, position, MainActivity.ourContext);
                 }
             });
 
@@ -4723,6 +4722,66 @@ public class AllTypeOfViews {
             });
 
             nativeAd.loadAd();
+        }
+    }
+
+    public static class NewOnTimePostVideoHolder extends RecyclerView.ViewHolder {
+        private final CardView uCardViewWesternMultiplePicture;
+        private final ImageView uImgWesternMultiplePicture;
+
+        public NewOnTimePostVideoHolder(View inflate) {
+            super(inflate);
+            uCardViewWesternMultiplePicture = (CardView) inflate.findViewById(R.id.uCardViewWesternMultiplePicture);
+            uImgWesternMultiplePicture = (ImageView) inflate.findViewById(R.id.uImgWesternMultiplePicture);
+        }
+
+        public void onBindView(ArrayList<NewOnTimePost> newOnTimePosts, NewOnTimePost newOnTimePost, int position) {
+            Glide.with(MainActivity.ourContext)
+                    .load(ApiConfig.parseUrl(newOnTimePost.media_thumbnail_base_url + newOnTimePost.media_thumbnail_short_url))
+                    .into(uImgWesternMultiplePicture);
+        }
+    }
+
+    public static class NewOnTimePostNoLayoutHolder extends RecyclerView.ViewHolder {
+        public NewOnTimePostNoLayoutHolder(View inflate) {
+            super(inflate);
+        }
+
+        public void onBindView(NewOnTimePost newOnTimePost, int position) {
+
+        }
+    }
+
+    public static class textWithNewOnTimeVideoPostBoardHolder extends RecyclerView.ViewHolder {
+        private final AdvRecyclerView uRecyclerViewBestWishesPostWhatsAppStories;
+
+        public textWithNewOnTimeVideoPostBoardHolder(View inflate, ViewGroup parent) {
+            super(inflate);
+            uRecyclerViewBestWishesPostWhatsAppStories = (AdvRecyclerView) inflate.findViewById(R.id.uRecyclerViewBestWishesPostWhatsAppStories);
+        }
+
+        public void onBindView(MainPostBoardAdapter mainPostBoardAdapter, ArrayList<BestWishesPost.Result> bestWishesPostResults, BestWishesPost.Result appPost, int position) {
+            MainPostNewOnTimePostAdapter mainPostNewOnTimePostAdapter = new MainPostNewOnTimePostAdapter(MainActivity.ourContext, uRecyclerViewBestWishesPostWhatsAppStories);
+            mainPostNewOnTimePostAdapter.newOnTimePosts = appPost.new_on_time_post;
+
+            uRecyclerViewBestWishesPostWhatsAppStories.setHasFixedSize(true);
+
+            LinearLayoutManager skidRightLayoutManager = new LinearLayoutManager(MainActivity.ourContext, RecyclerView.HORIZONTAL, false);
+            uRecyclerViewBestWishesPostWhatsAppStories.setLayoutManager(skidRightLayoutManager);
+            uRecyclerViewBestWishesPostWhatsAppStories.setAdapter(mainPostNewOnTimePostAdapter);
+            uRecyclerViewBestWishesPostWhatsAppStories.setOnFlingListener(null);
+            mainPostNewOnTimePostAdapter.notifyDataSetChanged();
+            uRecyclerViewBestWishesPostWhatsAppStories.setNestedScrollingEnabled(false);
+        }
+    }
+
+    public static class DownloadNotDownloadedAnyHolder extends RecyclerView.ViewHolder {
+        public DownloadNotDownloadedAnyHolder(View inflate) {
+            super(inflate);
+        }
+
+        public void onBindView(AppDownload appDownload, int position) {
+
         }
     }
 }

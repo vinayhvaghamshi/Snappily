@@ -174,6 +174,10 @@ public class AppConfig {
     public static final int POST_BOARD_TEXT_WITH_SINGLE_MEDIUM_RECTANGLE_ADS_FACEBOOK_WITH_BANNER_ADS_FACEBOOK_TYPE = 1122;
     public static final int POST_BOARD_TEXT_WITH_SINGLE_NATIVE_ADS_NATIVE_ADVANCED_GOOGLE_TYPE = 1123;
     public static final int POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE = 1124;
+    public static final int POST_BOARD_TEXT_WITH_SINGLE_NEW_ON_TIME_VIDEO_TYPE = 1125;
+
+    public static final int post_board_new_on_time_video = 1111;
+
 
     //    public static final int POST_BOARD_TEXT_WITH_MULTIPLE_NATIVE_ADS_TYPE = 1117;
 //    public static final int POST_BOARD_TEXT_WITH_MULTIPLE_NATIVE_ADS_TYPE = 1117;
@@ -229,6 +233,7 @@ public class AppConfig {
     public static final int post_board_downloaded_video = 1113;
     public static final int post_board_downloaded_ads = 1114;
     public static final int post_board_downloaded_extra_bottom = 1115;
+    public static final int post_board_downloaded_not_downloaded_any = 1116;
 
     public static Boolean storage_permission_for_whatsapp_stories = false;
 

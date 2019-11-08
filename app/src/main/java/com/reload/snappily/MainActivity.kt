@@ -121,7 +121,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onCustomCreate() {
-        BackgroundRewardedAdsFacebook.getInstance(this)
+        //BackgroundRewardedAdsFacebook.getInstance(this)
 
         //        startActivity(Intent(this@MainActivity, SplashScreenActivity::class.java))
 

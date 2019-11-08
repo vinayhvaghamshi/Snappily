@@ -185,12 +185,26 @@ public class FileShareWithinNativeDialogBox {
         MainActivity.ourContext.startActivity(Intent.createChooser(sharingIntent, "Share with"));
     }
 
+    public void ShareWithinTextAndImageMessageFromDownloaded(AppDownload appDownload, int position, Activity ourContext) {
+        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+        StrictMode.setVmPolicy(builder.build());
+
+        Intent sharingIntent = new Intent(Intent.ACTION_SEND);
+        sharingIntent.setType("image/*");
+        sharingIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        sharingIntent.putExtra(Intent.EXTRA_TITLE, MainActivity.ourContext.getString(R.string.share_extra_title));
+        sharingIntent.putExtra(Intent.EXTRA_SUBJECT, MainActivity.ourContext.getString(R.string.share_extra_subject));
+        sharingIntent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(new File(appDownload.media_url)));
+        sharingIntent.putExtra(Intent.EXTRA_TEXT, appDownload.message);
+        ourContext.startActivity(Intent.createChooser(sharingIntent, "Share with"));
+    }
+
     public void ShareWithinTextAndVideoMessageFromDownloaded(AppDownload appDownload, int position, Activity ourContext) {
         StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
         StrictMode.setVmPolicy(builder.build());
 
         Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-        sharingIntent.setType("image/jpeg");
+        sharingIntent.setType("video/*");
         sharingIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         sharingIntent.putExtra(Intent.EXTRA_TITLE, MainActivity.ourContext.getString(R.string.share_extra_title));
         sharingIntent.putExtra(Intent.EXTRA_SUBJECT, MainActivity.ourContext.getString(R.string.share_extra_subject));

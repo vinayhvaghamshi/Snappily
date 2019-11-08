@@ -262,6 +262,7 @@ public final class SdkEntry {
     }
 
     public static void selectMedia1(Context var0, View v, int var1) {
+//        if (getCPUArchitecture(var0)) {
         if (This(var0)) {
             if (CoreUtils.hasJellyBean()) {
                 if (Build.VERSION.SDK_INT < 21) {
@@ -784,6 +785,30 @@ public final class SdkEntry {
                 importt.madness();
             }
         });
+    }
+
+    private static boolean getCPUArchitecture(Context var0) {
+        if (!RdVECore.isSupportCPUArch()) {
+            Log.e("SdkEntry", "Not supported CPU architecture!");
+            switchh.thing(var0, var0.getString(R.string.not_support_cup_arch));
+            return false;
+        } else if (!This) {
+            Log.e("SdkEntry", "RdVEUISdk not initialized!");
+            return false;
+        } else {
+            int var1 = RdAuth.enableEditorBase();
+            if (var1 == 0) {
+                return true;
+            } else if (var1 == 1) {
+                Log.e("SdkEntry", "This feature has expired, please contact us!");
+                return false;
+            } else if (var1 == -1) {
+                Log.e("SdkEntry", "This feature is not yet available!");
+                return false;
+            } else {
+                return true;
+            }
+        }
     }
 
     private static boolean This(Context var0) {

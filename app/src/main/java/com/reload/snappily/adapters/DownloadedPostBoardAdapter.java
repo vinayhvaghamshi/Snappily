@@ -54,6 +54,9 @@ public class DownloadedPostBoardAdapter extends RecyclerView.Adapter<RecyclerVie
             case AppConfig.post_board_downloaded_extra_bottom:
                 return new AllTypeOfViews.DownloadExtraBottomHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_download_extra_bottom, parent, false));
 
+            case AppConfig.post_board_downloaded_not_downloaded_any:
+                return new AllTypeOfViews.DownloadNotDownloadedAnyHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_download_not_downloaded_any, parent, false));
+
             default:
                 return new AllTypeOfViews.DownloadOnlyAdsHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_download_only_ads, parent, false));
         }
@@ -79,6 +82,10 @@ public class DownloadedPostBoardAdapter extends RecyclerView.Adapter<RecyclerVie
                 ((AllTypeOfViews.DownloadExtraBottomHolder) holder).onBindView(appDownload, position);
                 break;
 
+            case AppConfig.post_board_downloaded_not_downloaded_any:
+                ((AllTypeOfViews.DownloadNotDownloadedAnyHolder) holder).onBindView(appDownload, position);
+                break;
+
             default:
                 ((AllTypeOfViews.DownloadOnlyAdsHolder) holder).onBindView(appDownload, position);
                 break;
@@ -100,6 +107,9 @@ public class DownloadedPostBoardAdapter extends RecyclerView.Adapter<RecyclerVie
 
             case AppConfig.post_board_downloaded_extra_bottom:
                 return AppConfig.post_board_downloaded_extra_bottom;
+
+            case AppConfig.post_board_downloaded_not_downloaded_any:
+                return AppConfig.post_board_downloaded_not_downloaded_any;
 
             default:
                 return AppConfig.post_board_downloaded_ads;

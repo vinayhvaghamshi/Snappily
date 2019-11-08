@@ -555,6 +555,11 @@ class DataProvider {
         val c = uMyDatabase.rawQuery(sql, null)
         if (c.count == 0) {
             Log.d(hashTag, "No record found from @DOWNLOAD")
+            val appDownload = AppDownload()
+            appDownload._id = 0
+            appDownload.data = ""
+            appDownload.type = AppConfig.post_board_downloaded_not_downloaded_any
+            ListOfDownloads.add(appDownload)
         } else {
             while (c.moveToNext()) {
                 val appDownload = AppDownload()

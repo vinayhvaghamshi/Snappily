@@ -147,14 +147,16 @@
     <string name="et_subtitle_ttf">Select font</string>
     <string name="exit">Exit</string>
     <string name="exit_black_screen">Double click to exit the black screen</string>
-    <string name="export">Export</string>
+    <string name="export">Save</string>
     <string name="export_canceled">"Canceled！</string>
     <string name="export_duration_limit">Video duration exceed max export duration limit(%dS),You can close notice to adjust setting, or continue export</string>
     <string name="export_failed">Release failed</string>
     <string name="export_failed_by_appverify">Release failed, authorization failed during export</string>
     <string name="export_failed_no_free_space">Release failed, insufficient storage space！</string>
     <string name="export_with_draft">Save a draft after exporting</string>
-    <string name="exporting">Release processing, wait a moment...</string>
+    <!--<string name="exporting">Release processing, wait a moment...</string>-->
+    <!--<string name="exporting">Please wait few seconds yor video almost ready!...</string>-->
+    <string name="exporting">Please wait! While your video is being ready...</string>
     <string name="fix_video">Please select a video file</string>
     <string name="fu_blue">Smooth</string>
     <string name="fu_color">Beauty</string>
@@ -252,7 +254,7 @@
     <string name="proportion_change_to_auto">Cross screen video can out output in vertical, system will select the best ratio</string>
     <string name="proportion_square">Square</string>
     <string name="quit_edit">Are you sure you want to give up editing？</string>
-    <string name="quit_partedit">Do you want to quit editting？</string>
+    <string name="quit_partedit">Do you want to quit editing？</string>
     <string name="record_audio_too_short_retry">Recording time is too short, please try again!</string>
     <string name="record_bitrate">Bitrate(kbps)</string>
     <string name="record_default_time">00:00.0</string>
@@ -287,7 +289,8 @@
     <string name="show_style_item_to_left">Push left</string>
     <string name="show_style_item_to_right">Push right</string>
     <string name="show_style_item_to_up">Push up</string>
-    <string name="sound_effect">Sound</string>
+    <!--<string name="sound_effect">Sound</string>-->
+    <string name="sound_effect">VoiceFX</string>
     <string name="sound_effect1">First Effect:</string>
     <string name="sound_effect2">Second Effect:</string>
     <string name="special">Sticker</string>

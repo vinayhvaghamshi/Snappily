@@ -210,7 +210,11 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
 //                InterstitialAdsFacebook.getInstance(MainActivity.ourContext)
 
                         if (Permissions().checkStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)) {
-                            com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
+                            if (!AppRegister.isARMV8()) {
+                                com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
+                            } else {
+                                Log.d("Hidden", "Not supported CPU architecture! - 64bit")
+                            }
                         } else {
                             Permissions().RequestStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)
                         }

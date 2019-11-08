@@ -87,6 +87,9 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
                 return new AllTypeOfViews.textWithSingleTemplateAdsNativeFacebookPostBoardHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_post_board_text_with_single_template_ads_native_facebook, parent, false));
 
+            case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NEW_ON_TIME_VIDEO_TYPE:
+                return new AllTypeOfViews.textWithNewOnTimeVideoPostBoardHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_post_board_text_with_new_on_time_video, parent, false), parent);
+
             default:
                 return new AllTypeOfViews.noLayoutPostBoardHolder(LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_post_board_no_layout, parent, false));
         }
@@ -152,6 +155,10 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
                 ((AllTypeOfViews.textWithSingleTemplateAdsNativeFacebookPostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
                 break;
 
+            case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NEW_ON_TIME_VIDEO_TYPE:
+                ((AllTypeOfViews.textWithNewOnTimeVideoPostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
+                break;
+
             default:
                 ((AllTypeOfViews.noLayoutPostBoardHolder) holder).onBindView(this, bestWishesPostResults, appPost, position);
         }
@@ -202,6 +209,9 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
 
             case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE:
                 return AppConfig.POST_BOARD_TEXT_WITH_SINGLE_TEMPLATE_NATIVE_ADS_NATIVE_FACEBOOK_TYPE;
+
+            case AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NEW_ON_TIME_VIDEO_TYPE:
+                return AppConfig.POST_BOARD_TEXT_WITH_SINGLE_NEW_ON_TIME_VIDEO_TYPE;
 
             default:
                 return AppConfig.POST_BOARD_NO_LAYOUT;

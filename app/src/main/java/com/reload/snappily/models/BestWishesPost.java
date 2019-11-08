@@ -39,6 +39,7 @@ public class BestWishesPost {
         public int media_mime_type_int;
         public long media_file_size;
         public ArrayList<BestWishesPost.Result.OtherMediaUrl> other_media_url;
+        public ArrayList<NewOnTimePost> new_on_time_post;
         public BestWishesPost.Result.AppPostLikes likes;
         public ArrayList<Stories> stories;
         public long time_stamp;
