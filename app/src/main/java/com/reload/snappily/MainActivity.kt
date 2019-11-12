@@ -628,6 +628,14 @@ class MainActivity : AppCompatActivity() {
             for (fragment in supportFragmentManager.fragments) {
                 fragment.onRequestPermissionsResult(requestCode, permissions, intArrayOf())
             }
+            /*if (!AppRegister.isARMV8()) {
+                if (Permissions().checkCameraAllPermission(this@MainActivity)) {
+                    googlePlusFragmentPageAdapter.notifyDataSetChanged()
+                    updateConstraintsFromFragment()
+                }
+            } else {
+                googlePlusFragmentPageAdapter.notifyDataSetChanged()
+            }*/
 //            }
             return
         } else if (requestCode == AppConfig.request_Permission_storage_for_best_wishes) {

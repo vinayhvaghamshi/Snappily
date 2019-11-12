@@ -183,11 +183,15 @@ public class MainCameraFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         this.inflaterView = view;
 
-        uConstraintLayoutForAllCameraPermission = (ConstraintLayout) view.findViewById(R.id.uConstraintLayoutForAllCameraPermission);
-        uTxtMessageForCameraPermission = (AdvTextView) view.findViewById(R.id.uTxtMessageForCameraPermission);
+        onViewCreated_1();
+    }
 
-        uFrameLayoutForCamera = (FrameLayout) view.findViewById(R.id.uFrameLayoutForCamera);
-        TextView uTxtTurnOnCamera = (TextView) view.findViewById(R.id.uTxtTurnOnCamera);
+    private void onViewCreated_1() {
+        uConstraintLayoutForAllCameraPermission = (ConstraintLayout) inflaterView.findViewById(R.id.uConstraintLayoutForAllCameraPermission);
+        uTxtMessageForCameraPermission = (AdvTextView) inflaterView.findViewById(R.id.uTxtMessageForCameraPermission);
+
+        uFrameLayoutForCamera = (FrameLayout) inflaterView.findViewById(R.id.uFrameLayoutForCamera);
+        TextView uTxtTurnOnCamera = (TextView) inflaterView.findViewById(R.id.uTxtTurnOnCamera);
         uTxtTurnOnCamera.setOnClickListener(new OnTapListener() {
             @Override
             public void onTapClick(View v) {
@@ -206,18 +210,18 @@ public class MainCameraFragment extends Fragment {
                 uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
                 uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
 
-                ((ConstraintLayout) view.findViewById(R.id.uConstraintLayoutForDownloadFromOthersAppStore)).setVisibility(ConstraintLayout.VISIBLE);
+                ((ConstraintLayout) inflaterView.findViewById(R.id.uConstraintLayoutForDownloadFromOthersAppStore)).setVisibility(ConstraintLayout.VISIBLE);
 
-                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromAmazonAppStore)).setOnClickListener(new OnTapListener() {
+                ((AdvTextView) inflaterView.findViewById(R.id.uTxtGetAppFromAmazonAppStore)).setOnClickListener(new OnTapListener() {
                     @Override
                     public void onTapClick(View v) {
                         v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
-                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.amazon.com/dp/B00KZP2DTQ/ref=apps_sf_sta")));
+                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/snappily-pro-video-status-maker/com.reload.snappily")));
 
                     }
                 });
 
-                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromMiAppStore)).setOnClickListener(new OnTapListener() {
+                ((AdvTextView) inflaterView.findViewById(R.id.uTxtGetAppFromMiAppStore)).setOnClickListener(new OnTapListener() {
                     @Override
                     public void onTapClick(View v) {
                         v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
@@ -242,19 +246,19 @@ public class MainCameraFragment extends Fragment {
                     }
                 });
 
-                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromApkPureAppStore)).setOnClickListener(new OnTapListener() {
+                ((AdvTextView) inflaterView.findViewById(R.id.uTxtGetAppFromApkPureAppStore)).setOnClickListener(new OnTapListener() {
                     @Override
                     public void onTapClick(View v) {
                         v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
-                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/instagram/com.instagram.android")));
+                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/snappily-pro-video-status-maker/com.reload.snappily")));
                     }
                 });
 
-                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromApkMirrorAppStore)).setOnClickListener(new OnTapListener() {
+                ((AdvTextView) inflaterView.findViewById(R.id.uTxtGetAppFromApkMirrorAppStore)).setOnClickListener(new OnTapListener() {
                     @Override
                     public void onTapClick(View v) {
                         v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
-                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.apkmirror.com/apk/instagram/instagram-instagram/")));
+                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/snappily-pro-video-status-maker/com.reload.snappily")));
                     }
                 });
             }
@@ -827,7 +831,8 @@ public class MainCameraFragment extends Fragment {
             case AppConfig.request_Permission_camera_camera_and_all:
                 if (!AppRegister.isARMV8()) {
                     if (new Permissions().checkCameraAllPermission(getActivity(), this)) {
-                        getFragmentManager().beginTransaction().detach(this).attach(this).commit();
+                        onViewCreated_1();
+//                        getFragmentManager().beginTransaction().detach(this).attach(this).commit();
 //                    MainActivity.ourContext.getSupportFragmentManager().beginTransaction().detach(this).attach(this).commit();
                         MainActivity.ourContext.updateConstraintsFromFragment();
                     }
@@ -839,7 +844,8 @@ public class MainCameraFragment extends Fragment {
                     //Toast.makeText(LoginActivity.this, "The app was not allowed to get your phone state. Hence, it cannot function properly. Please consider granting it this permission", Toast.LENGTH_LONG).show();
                 }*/
                 } else {
-                    getFragmentManager().beginTransaction().detach(this).attach(this).commit();
+                    onViewCreated_1();
+//                    getFragmentManager().beginTransaction().detach(this).attach(this).commit();
                 }
             default:
                 super.onRequestPermissionsResult(var1, var2, var3);
