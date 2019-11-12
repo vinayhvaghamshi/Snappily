@@ -183,11 +183,15 @@ class GalleryFragment : Fragment {
                     }
                 })
 
-                GalleryFragmentScrollCallBacks.setOnScrollListener { position, message ->
-
-                    uAppBarLayout.setExpanded(false, true)
+                GalleryFragmentScrollCallBacks.setOnScrollListener { position, expanded, animate, smoothScroll, message ->
+                    //                    uAppBarLayout.setExpanded(false, true)
+                    uAppBarLayout.setExpanded(expanded, animate)
 //                mRecyclerViewGallery.scrollToPosition(result)
-                    mRecyclerViewGallery.smoothScrollToPosition(position)
+                    if (smoothScroll) {
+                        mRecyclerViewGallery.smoothScrollToPosition(position)
+                    } else {
+                        mRecyclerViewGallery.scrollToPosition(position)
+                    }
 
                     /*uAppBarLayout.setExpanded(false, true)
         //                mRecyclerViewGallery.scrollToPosition(result)

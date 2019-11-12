@@ -49,4 +49,7 @@
     <string name="export_asset">Export resources</string>
 
     <string name="video_isAntiChang">This is a Tamper protection video</string>
+
+    <string name="txt_message_for_camera_all_permission">Allow Snappily to access \n your camera and local storage \n to take photos and videos, \n detect screenshots, and \n more.</string>
+    <string name="txt_message_for_download_from_others_app_store">\tSnappily has found some interrupting.\tIts not correctly working with this device.\n\tPlease download from other app store.</string>
 </resources>

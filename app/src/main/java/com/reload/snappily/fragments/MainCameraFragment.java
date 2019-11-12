@@ -1,7 +1,11 @@
 package com.reload.snappily.fragments;
 
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -100,6 +104,7 @@ import com.reload.snappily.configs.App;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.configs.AppRegister;
 import com.reload.snappily.databases.DataProvider;
+import com.reload.snappily.libs.AdvTextView;
 import com.reload.snappily.services.Permissions;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
@@ -131,6 +136,7 @@ public class MainCameraFragment extends Fragment {
     private View inflaterView;
     private ConstraintLayout uConstraintLayoutForAllCameraPermission;
     private FrameLayout uFrameLayoutForCamera;
+    private AdvTextView uTxtMessageForCameraPermission;
 
     public MainCameraFragment() {
         // Required empty public constructor
@@ -178,6 +184,8 @@ public class MainCameraFragment extends Fragment {
         this.inflaterView = view;
 
         uConstraintLayoutForAllCameraPermission = (ConstraintLayout) view.findViewById(R.id.uConstraintLayoutForAllCameraPermission);
+        uTxtMessageForCameraPermission = (AdvTextView) view.findViewById(R.id.uTxtMessageForCameraPermission);
+
         uFrameLayoutForCamera = (FrameLayout) view.findViewById(R.id.uFrameLayoutForCamera);
         TextView uTxtTurnOnCamera = (TextView) view.findViewById(R.id.uTxtTurnOnCamera);
         uTxtTurnOnCamera.setOnClickListener(new OnTapListener() {
@@ -189,10 +197,67 @@ public class MainCameraFragment extends Fragment {
         });
 
         if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
-            onCreateCameraView();
+            if (!AppRegister.isARMV8()) {
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+                onCreateCameraView();
 
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+            } else {
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+
+                ((ConstraintLayout) view.findViewById(R.id.uConstraintLayoutForDownloadFromOthersAppStore)).setVisibility(ConstraintLayout.VISIBLE);
+
+                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromAmazonAppStore)).setOnClickListener(new OnTapListener() {
+                    @Override
+                    public void onTapClick(View v) {
+                        v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.amazon.com/dp/B00KZP2DTQ/ref=apps_sf_sta")));
+
+                    }
+                });
+
+                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromMiAppStore)).setOnClickListener(new OnTapListener() {
+                    @Override
+                    public void onTapClick(View v) {
+                        v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+//                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.instagram.android")));
+                        try {
+                            Intent launchIntent = MainActivity.ourContext.getPackageManager().getLaunchIntentForPackage("com.xiaomi.mipicks");
+                            if (launchIntent != null) {
+                                startActivity(launchIntent);
+                            } else {
+                                Intent launchIntent_1 = MainActivity.ourContext.getPackageManager().getLaunchIntentForPackage("com.xiaomi.market");
+                                if (launchIntent_1 != null) {
+                                    startActivity(launchIntent_1);
+                                } else {
+                                    Toast toast = Toast.makeText(MainActivity.ourContext, "Mi App store is not installed..!", Toast.LENGTH_LONG);
+                                    toast.setGravity(Gravity.CENTER, 0, 0);
+                                    toast.show();
+                                }
+                            }
+                        } catch (Exception ex) {
+                            Log.d("Message", ex.getMessage() + " and " + ex.toString());
+                        }
+                    }
+                });
+
+                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromApkPureAppStore)).setOnClickListener(new OnTapListener() {
+                    @Override
+                    public void onTapClick(View v) {
+                        v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/instagram/com.instagram.android")));
+                    }
+                });
+
+                ((AdvTextView) view.findViewById(R.id.uTxtGetAppFromApkMirrorAppStore)).setOnClickListener(new OnTapListener() {
+                    @Override
+                    public void onTapClick(View v) {
+                        v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.apkmirror.com/apk/instagram/instagram-instagram/")));
+                    }
+                });
+            }
         } else {
             uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
             uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
@@ -760,11 +825,12 @@ public class MainCameraFragment extends Fragment {
                     this.onInitializeScreenRecorder();
                 }
             case AppConfig.request_Permission_camera_camera_and_all:
-                if (new Permissions().checkCameraAllPermission(getActivity(), this)) {
-                    getFragmentManager().beginTransaction().detach(this).attach(this).commit();
+                if (!AppRegister.isARMV8()) {
+                    if (new Permissions().checkCameraAllPermission(getActivity(), this)) {
+                        getFragmentManager().beginTransaction().detach(this).attach(this).commit();
 //                    MainActivity.ourContext.getSupportFragmentManager().beginTransaction().detach(this).attach(this).commit();
-                    MainActivity.ourContext.updateConstraintsFromFragment();
-                }
+                        MainActivity.ourContext.updateConstraintsFromFragment();
+                    }
 
                 /*if (var3.length > 0 && var3[0] == PackageManager.PERMISSION_GRANTED) {
                     getFragmentManager().beginTransaction().detach(this).attach(this).commit();
@@ -772,6 +838,9 @@ public class MainCameraFragment extends Fragment {
                 } else {
                     //Toast.makeText(LoginActivity.this, "The app was not allowed to get your phone state. Hence, it cannot function properly. Please consider granting it this permission", Toast.LENGTH_LONG).show();
                 }*/
+                } else {
+                    getFragmentManager().beginTransaction().detach(this).attach(this).commit();
+                }
             default:
                 super.onRequestPermissionsResult(var1, var2, var3);
         }
@@ -780,61 +849,64 @@ public class MainCameraFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
-        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+        if (!AppRegister.isARMV8()) {
+            if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-            if (!ImageManager.hasStorage()) {
-                Dialog var1 = returnn.This(getActivity(), string.app_name, string.record_no_external_storage, 17039360, new android.content.DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface var1, int var2) {
-                        //RecorderActivity_1.//this.finish();
-                    }
-                }, -1, null);
-                var1.setCancelable(false);
-                var1.setCanceledOnTouchOutside(false);
+                if (!ImageManager.hasStorage()) {
+                    Dialog var1 = returnn.This(getActivity(), string.app_name, string.record_no_external_storage, 17039360, new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface var1, int var2) {
+                            //RecorderActivity_1.//this.finish();
+                        }
+                    }, -1, null);
+                    var1.setCancelable(false);
+                    var1.setCanceledOnTouchOutside(false);
+                }
+
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+            } else {
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
             }
-
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
-        } else {
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
         }
     }
 
     @SuppressLint("WrongConstant")
     @Override
     public void onResume() {
-        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+        if (!AppRegister.isARMV8()) {
+            if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-            if (null != faceUnityHandler) {
-                faceUnityHandler.This(false);
-            }
+                if (null != faceUnityHandler) {
+                    faceUnityHandler.This(false);
+                }
 
-            try {
-                this.mLayoutBlackScreen.setVisibility(4);
-                this.mBtnSwitchCamera.setVisibility(0);
-                this.mBtnSwitchCamera.postDelayed(new Runnable() {
-                    public void run() {
-                        checkFlashMode();
+                try {
+                    this.mLayoutBlackScreen.setVisibility(4);
+                    this.mBtnSwitchCamera.setVisibility(0);
+                    this.mBtnSwitchCamera.postDelayed(new Runnable() {
+                        public void run() {
+                            checkFlashMode();
+                        }
+                    }, 300L);
+                    if (!this.enableLockScreen) {
+                        this.mOrientationListener.enable();
                     }
-                }, 300L);
-                if (!this.enableLockScreen) {
-                    this.mOrientationListener.enable();
+
+                    if (com.rd.veuisdk.utils.intt.be()) {
+                        com.rd.veuisdk.utils.intt.thing(true);
+                    }
+                } catch (Exception var2) {
+                    Log.d("Hidden", var2.getMessage() + " and " + var2.toString());
                 }
 
-                if (com.rd.veuisdk.utils.intt.be()) {
-                    com.rd.veuisdk.utils.intt.thing(true);
-                }
-            } catch (Exception var2) {
-                Log.d("Hidden", var2.getMessage() + " and " + var2.toString());
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+            } else {
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
             }
-
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
-        } else {
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
         }
-
         super.onResume();
     }
 
@@ -842,120 +914,127 @@ public class MainCameraFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+        if (!AppRegister.isARMV8()) {
+            if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-            if (this.mOrientationListener == null) {
-                this.mOrientationListener = new forr(getActivity());
-            }
-
-            this.mOrientationListener.disable();
-            synchronized (this) {
-                if (this.mIsRecording) {
-                    this.stopLiveOrRecordStream(false);
+                if (this.mOrientationListener == null) {
+                    this.mOrientationListener = new forr(getActivity());
                 }
-            }
-            if (null != faceUnityHandler) {
-                faceUnityHandler.I();
-            }
 
-            if (null != this.mHandler && null != this.m_runnableWaiting) {
-                this.mHandler.removeCallbacks(this.m_runnableWaiting);
+                this.mOrientationListener.disable();
+                synchronized (this) {
+                    if (this.mIsRecording) {
+                        this.stopLiveOrRecordStream(false);
+                    }
+                }
+                if (null != faceUnityHandler) {
+                    faceUnityHandler.I();
+                }
+
+                if (null != this.mHandler && null != this.m_runnableWaiting) {
+                    this.mHandler.removeCallbacks(this.m_runnableWaiting);
+                }
+
+                this.mBtnConfig = inflaterView.findViewById(id.btnConfig);
+                this.mBtnConfig.setEnabled(true);
+
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+            } else {
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
             }
-
-            this.mBtnConfig = inflaterView.findViewById(id.btnConfig);
-            this.mBtnConfig.setEnabled(true);
-
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
-        } else {
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
         }
     }
 
     @Override
     public void onStop() {
         super.onStop();
-        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+        if (!AppRegister.isARMV8()) {
+            if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-            if (null != this.mHandler) {
-                this.mHandler.removeCallbacks(this.mRunnableEffect);
-                if (null != this.m_runnableWaiting) {
-                    this.mHandler.removeCallbacks(this.m_runnableWaiting);
+                if (null != this.mHandler) {
+                    this.mHandler.removeCallbacks(this.mRunnableEffect);
+                    if (null != this.m_runnableWaiting) {
+                        this.mHandler.removeCallbacks(this.m_runnableWaiting);
+                    }
+
+                    if (null != this.runnable) {
+                        this.handler.removeCallbacks(this.runnable);
+                    }
                 }
 
-                if (null != this.runnable) {
-                    this.handler.removeCallbacks(this.runnable);
-                }
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+            } else {
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
             }
-
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
-        } else {
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
         }
     }
 
     @Override
     public void onDestroy() {
-        if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+        if (!AppRegister.isARMV8()) {
+            if (new Permissions().checkCameraAllPermission(Objects.requireNonNull(getActivity()), MainCameraFragment.this)) {
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
 
-            if (null != this.mHandler && null != this.m_runnableWaiting) {
-                this.mHandler.removeCallbacks(this.m_runnableWaiting);
+                if (null != this.mHandler && null != this.m_runnableWaiting) {
+                    this.mHandler.removeCallbacks(this.m_runnableWaiting);
+                }
+
+                if (null != this.mAudioPlayer) {
+                    this.mAudioPlayer.stop();
+                    this.mAudioPlayer.release();
+                }
+
+                if (null != this.mGlTouchView) {
+                    this.mGlTouchView.This((com.rd.veuisdk.ui.GlTouchView.doo) null);
+                    this.mGlTouchView.This((ICameraZoomHandler) null);
+                    this.mGlTouchView = null;
+                }
+
+                this.m_hlrCameraZoom = null;
+                this.glListener = null;
+                this.mOrientationListener = null;
+                if (null != mCameraEffectHandler) {
+                    mCameraEffectHandler.This();
+                    mCameraEffectHandler = null;
+                }
+
+                if (null != faceUnityHandler) {
+                    faceUnityHandler.From();
+                    faceUnityHandler.acknowledge();
+                    faceUnityHandler = null;
+                }
+
+                this.osd = null;
+                this.iListener = null;
+                if (null != this.mIvOpenCamAnimTop) {
+                    this.mIvOpenCamAnimTop.setImageResource(0);
+                    this.mIvOpenCamAnimTop = null;
+                }
+
+                if (null != this.mIvOpenCamAnimBottom) {
+                    this.mIvOpenCamAnimBottom.setImageResource(0);
+                    this.mIvOpenCamAnimBottom = null;
+                }
+
+                super.onDestroy();
+                System.gc();
+                System.runFinalization();
+                this.photolp = null;
+                this.reclp = null;
+                this.mvlp = null;
+
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
+            } else {
+                uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
+                uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+                super.onDestroy();
             }
-
-            if (null != this.mAudioPlayer) {
-                this.mAudioPlayer.stop();
-                this.mAudioPlayer.release();
-            }
-
-            if (null != this.mGlTouchView) {
-                this.mGlTouchView.This((com.rd.veuisdk.ui.GlTouchView.doo) null);
-                this.mGlTouchView.This((ICameraZoomHandler) null);
-                this.mGlTouchView = null;
-            }
-
-            this.m_hlrCameraZoom = null;
-            this.glListener = null;
-            this.mOrientationListener = null;
-            if (null != mCameraEffectHandler) {
-                mCameraEffectHandler.This();
-                mCameraEffectHandler = null;
-            }
-
-            if (null != faceUnityHandler) {
-                faceUnityHandler.From();
-                faceUnityHandler.acknowledge();
-                faceUnityHandler = null;
-            }
-
-            this.osd = null;
-            this.iListener = null;
-            if (null != this.mIvOpenCamAnimTop) {
-                this.mIvOpenCamAnimTop.setImageResource(0);
-                this.mIvOpenCamAnimTop = null;
-            }
-
-            if (null != this.mIvOpenCamAnimBottom) {
-                this.mIvOpenCamAnimBottom.setImageResource(0);
-                this.mIvOpenCamAnimBottom = null;
-            }
-
-            super.onDestroy();
-            System.gc();
-            System.runFinalization();
-            this.photolp = null;
-            this.reclp = null;
-            this.mvlp = null;
-
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
-        } else {
-            uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
-            super.onDestroy();
         }
+        super.onDestroy();
     }
 
     public void onBackPressed() {

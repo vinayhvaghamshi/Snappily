@@ -88,6 +88,7 @@ public class App extends Application {
         AudienceNetworkAds.initialize(this);
 //        FacebookSdk.sdkInitialize(this);
         Fresco.initialize(this);
+        AudienceNetworkAds.isInAdsProcess(this);
     }
 
     private File getExternalFilesDirEx(Context context, String type) {

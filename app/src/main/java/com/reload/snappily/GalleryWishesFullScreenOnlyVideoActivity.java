@@ -82,6 +82,8 @@ import com.rd.veuisdk.utils.importt;
 import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.voidd;
 import com.reload.snappily.adapters.GalleryWishesFullScreenOnlyVideoAdapter;
+import com.reload.snappily.ads.DownloadInterstitialAds;
+import com.reload.snappily.ads.DownloadInterstitialAdsFacebook;
 import com.reload.snappily.call_backs.GalleryFragmentScrollCallBacks;
 import com.reload.snappily.configs.ApiConfig;
 import com.reload.snappily.configs.AppConfig;
@@ -175,11 +177,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                 if (returnValue == 0) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 } else if (returnValue != position) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 }
             }
         });
@@ -373,6 +375,12 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                                 setPauseCurrentVideo();
                                 if (new Permissions().checkStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity.this)) {
                                     thing(mine);
+
+                                    if (1 == AppConfig.RandomNumberGenerate(1, 2)) {
+                                        DownloadInterstitialAdsFacebook.getInstance(GalleryWishesFullScreenOnlyVideoActivity.this);
+                                    } else {
+                                        DownloadInterstitialAds.getInstance(GalleryWishesFullScreenOnlyVideoActivity.this).showInterstitialAd();
+                                    }
                                 } else {
                                     new Permissions().RequestStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity.this);
                                 }
@@ -644,6 +652,7 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                             }
                         }
 
+                        SelectMediaActivity.This(GalleryWishesFullScreenOnlyVideoActivity.this, var1.of(), var1.darkness(), var1.I(), GalleryWishesFullScreenOnlyVideoActivity.this.mine, 601);
                     }
                 });
             }

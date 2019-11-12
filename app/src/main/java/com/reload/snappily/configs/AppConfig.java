@@ -253,6 +253,7 @@ public class AppConfig {
     public static final int NOTIFICATION_FACEBOOK_INTERSTITIAL_ADS = 9115;
     public static final int NOTIFICATION_GOOGLE_INTERSTITIAL_ADS = 9116;
     public static final int NOTIFICATION_FACEBOOK_REWARDED_ADS = 9117;
+    public static final int NOTIFICATION_TEXT_AND_IMAGE_CUSTOM_TYPE_NOIZZ = 9118;
     public static final int RC_SIGN_IN_GOOGLE = 10;
 
     public static final String IS_LOGIN = "IsLoggedIn";
@@ -403,5 +404,9 @@ public class AppConfig {
                 Log.d("Hidden", t.getMessage() + " and " + t.toString() + " and " + call.toString());
             }
         });
+    }
+
+    public static int RandomNumberGenerate(int min, int max) {
+        return min + (int) (Math.random() * ((max - min) + 1));
     }
 }

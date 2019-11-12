@@ -28,6 +28,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.RingtoneManager;
 import android.net.Uri;
+import android.text.format.DateUtils;
+import android.widget.RemoteViews;
 
 import com.reload.snappily.MainActivity;
 import com.reload.snappily.R;
@@ -87,7 +89,7 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon( R.mipmap.ic_notification)
+                .setSmallIcon(R.mipmap.ic_notification)
                 .setLargeIcon(bitmap)
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)
@@ -146,6 +148,88 @@ public class NativeNotification {
         }
     }
 
+    public void sendNotificationTextWithImageCustomTypeNoizz(String title, String message, String imageUrl, int status) {
+
+        NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            int notificationId = 1;
+            String channelName = "Channel Name";
+            int importance = NotificationManager.IMPORTANCE_HIGH;
+
+            NotificationChannel mChannel = new NotificationChannel(channelId, channelName, importance);
+
+            assert notificationManager != null;
+            notificationManager.createNotificationChannel(mChannel);
+        }
+
+        Intent intent = new Intent(context, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+
+
+        RemoteViews collapsedView = new RemoteViews(context.getPackageName(), R.layout.layout_notification_collapsed_text_with_image_type_noizz);
+        collapsedView.setTextViewText(R.id.uTxtNotificationTitleOfNoizz, title);
+        collapsedView.setTextViewText(R.id.uTxtNotificationMessageOfNoizz, message);
+        collapsedView.setImageViewResource(R.id.uImgNavigationAppIcon, R.mipmap.ic_launcher);
+        Bitmap bitmap = getBitmapFromUrl(imageUrl);
+        collapsedView.setImageViewBitmap(R.id.uImgNavigationTitleImage, bitmap);
+
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+
+        /*NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
+                .setSound(sound)
+                .setSmallIcon(R.mipmap.ic_notification)
+                .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.mipmap.ic_notification))
+                .setContentTitle(title)
+                .setDefaults(Notification.DEFAULT_ALL)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setFullScreenIntent(null, true)
+                .setContentText(message)
+                .setCustomContentView(collapsedView)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
+                .setAutoCancel(true)
+                .setContentIntent(pendingIntent);*/
+
+        /*NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
+                .setSound(sound)
+                .setSmallIcon(R.mipmap.ic_notification)
+                .setDefaults(Notification.DEFAULT_ALL)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setFullScreenIntent(null, true)
+//                .setContentTitle("Hello")
+//                .setContentText("OKkk")
+                // notification will be dismissed when tapped
+                .setAutoCancel(true)
+                // tapping notification will open MainActivity
+                .setContentIntent(pendingIntent)
+                // setting the custom collapsed and expanded views
+                .setCustomContentView(collapsedView)
+//                .setCustomBigContentView(expandedView)
+                // setting style to DecoratedCustomViewStyle() is necessary for custom views to display
+                .setStyle(new NotificationCompat.DecoratedCustomViewStyle());*/
+
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
+                .setSound(sound)
+                .setSmallIcon(R.mipmap.ic_notification)
+//                .setLargeIcon(bitmap)
+                .setContentTitle(title)
+                .setDefaults(Notification.DEFAULT_ALL)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setFullScreenIntent(null, true)
+                .setContentText(message)
+                .setCustomContentView(collapsedView)
+                .setAutoCancel(true)
+                .setContentIntent(pendingIntent);
+
+
+//        NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (notificationManager != null) {
+            notificationManager.notify(1, builder.build());
+        }
+    }
+
     public void sendNotificationOnlyText(String title, String message, int status) {
 
         NotificationManager notificationManager =
@@ -170,7 +254,7 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon( R.mipmap.ic_notification)
+                .setSmallIcon(R.mipmap.ic_notification)
                 .setLargeIcon(BitmapFactory.decodeResource(context.getResources(), R.mipmap.ic_notification))
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)
@@ -211,7 +295,7 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon( R.mipmap.ic_notification)
+                .setSmallIcon(R.mipmap.ic_notification)
                 .setLargeIcon(bitmap)
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)
@@ -254,7 +338,7 @@ public class NativeNotification {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setSound(sound)
-                .setSmallIcon( R.mipmap.ic_notification)
+                .setSmallIcon(R.mipmap.ic_notification)
                 .setLargeIcon(bitmap)
                 .setContentTitle(title)
                 .setDefaults(Notification.DEFAULT_ALL)

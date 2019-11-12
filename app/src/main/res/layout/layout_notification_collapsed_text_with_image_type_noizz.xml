@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorWhite"
+    android:orientation="horizontal">
+
+    <RelativeLayout
+        android:id="@+id/advImageView2"
+        android:layout_width="85dp"
+        android:layout_height="75dp">
+
+        <ImageView
+            android:id="@+id/uImgNavigationTitleImage"
+            android:layout_width="85dp"
+            android:layout_height="75dp"
+            android:scaleType="fitXY"
+            tools:ignore="ContentDescription" />
+
+        <ImageView
+            android:id="@+id/uImgNavigationAppIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignEnd="@+id/uImgNavigationTitleImage"
+            android:layout_alignBottom="@+id/uImgNavigationTitleImage"
+            tools:ignore="ContentDescription" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/advImageView21"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center|start">
+
+        <TextView
+            android:id="@+id/uTxtNotificationTitleOfNoizz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:fontFamily="@font/patua_one"
+            android:singleLine="true"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/uTxtNotificationMessageOfNoizz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/uTxtNotificationTitleOfNoizz"
+            android:layout_marginStart="5dp"
+            android:fontFamily="@font/boogaloo"
+            android:textColor="@color/colorBlack" />
+    </RelativeLayout>
+
+
+</LinearLayout>

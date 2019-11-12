@@ -23,7 +23,6 @@ import com.reload.snappily.configs.ApiConfig
 import com.reload.snappily.configs.AppConfig
 import com.reload.snappily.configs.AppRegister
 import com.reload.snappily.connections.RetrofitConnection
-import com.reload.snappily.core_of_snappily.StartVideoEditor
 import com.reload.snappily.databases.DataProvider
 import com.reload.snappily.libs.recyclerview.AdvRecyclerView
 import com.reload.snappily.models.BestWishesPost
@@ -113,6 +112,7 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
 
     private lateinit var mBtnWhatsAppScanner: CardView
 
+    @SuppressLint("RestrictedApi")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         AsyncTask.execute {
@@ -128,6 +128,9 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
                 mConstraintWhatsAppScanner = view.findViewById<View>(R.id.uConstraintWhatsAppScanner) as ConstraintLayout
                 mBtnWhatsAppScanner = view.findViewById<View>(R.id.uBtnWhatsAppScanner) as CardView
                 mFabMakeAndUploadNewVideo = view.findViewById<View>(R.id.uFabMakeAndUploadNewVideo) as FloatingActionButton
+                if (AppRegister.isARMV8()) {
+                    mFabMakeAndUploadNewVideo.visibility = FloatingActionButton.GONE
+                }
             }
         }
     }
@@ -524,8 +527,12 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
         when (requestCode) {
             AppConfig.request_Permission_storage_for_best_wishes -> {
                 if (Permissions().checkStorageForBestWishesMakerPermission(activity!!, this@BestWishesFragment)) {
-                    AppRegister.initializeSdk(MainActivity.ourContext)
-                    com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
+                    if (!AppRegister.isARMV8()) {
+                        AppRegister.initializeSdk(MainActivity.ourContext)
+                        com.snappily.core_of_snappily.StartVideoEditor().startSelectMediaAndEdit(mFabMakeAndUploadNewVideo, activity)
+                    } else {
+                        Log.d("Hidden", "Not supported CPU architecture! - 64bit")
+                    }
                 }
                 return
             }

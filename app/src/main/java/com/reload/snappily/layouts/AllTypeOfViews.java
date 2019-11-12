@@ -19,9 +19,12 @@ package com.reload.snappily.layouts;
  */
 
 import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
 import android.net.Uri;
 
@@ -37,7 +40,12 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.exoplayer2.offline.Download;
 import com.reload.snappily.adapters.MainPostNewOnTimePostAdapter;
+import com.reload.snappily.ads.BackgroundInterstitialAds;
+import com.reload.snappily.ads.BackgroundInterstitialAdsFacebook;
+import com.reload.snappily.ads.DownloadInterstitialAds;
+import com.reload.snappily.ads.DownloadInterstitialAdsFacebook;
 import com.videoplayer.*;
 
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -1001,6 +1009,12 @@ public class AllTypeOfViews {
                                 }
                             }
                         });
+
+                        if (1 == AppConfig.RandomNumberGenerate(1, 2)) {
+                            DownloadInterstitialAdsFacebook.getInstance(MainActivity.ourContext);
+                        } else {
+                            DownloadInterstitialAds.getInstance(MainActivity.ourContext).showInterstitialAd();
+                        }
                     }
                 }
             });
@@ -2278,6 +2292,48 @@ public class AllTypeOfViews {
                 public void onTapClick(View v) {
                     uImgPostBoardShare.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
                     new FileShareWithinNativeDialogBox().ShareWithinTextAndVideoMessageFromDownloaded(appDownload, position, MainActivity.ourContext);
+//                    BackgroundInterstitialAdsFacebook.getInstance(MainActivity.ourContext);
+//                    MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=app.buzz.share")));
+
+                    /*String playStoreMarketUrl = "market://details?id=";
+                    String playStoreWebUrl = "https://play.google.com/store/apps/details?id=";
+                    String packageName = MainActivity.ourContext.getPackageName();
+                    try {
+                        Intent intent =MainActivity.ourContext.getPackageManager()
+                                .getLaunchIntentForPackage("com.android.vending");
+                        if (intent != null) {
+                            ComponentName androidComponent = new ComponentName("com.android.vending",
+                                    "com.google.android.finsky.activities.LaunchUrlHandlerActivity");
+                            intent.setComponent(androidComponent);
+                            intent.setData(Uri.parse(playStoreMarketUrl + packageName));
+                        } else {
+                            intent = new Intent(Intent.ACTION_VIEW, Uri.parse(playStoreMarketUrl + packageName));
+                        }
+                        MainActivity.ourContext.startActivity(intent);
+                    } catch (ActivityNotFoundException e) {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(playStoreWebUrl + packageName));
+                        MainActivity.ourContext.startActivity(intent);
+                    }*/
+
+                    /*try {
+                        Intent intent = new Intent();
+                        String manufacturer = android.os.Build.MANUFACTURER;
+                        if ("xiaomi".equalsIgnoreCase(manufacturer)) {
+                            intent.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"));
+                        } else if ("oppo".equalsIgnoreCase(manufacturer)) {
+                            intent.setComponent(new ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"));
+                        } else if ("vivo".equalsIgnoreCase(manufacturer)) {
+                            intent.setComponent(new ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"));
+                        }
+
+                        List<ResolveInfo> list =  MainActivity.ourContext.getPackageManager().queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY);
+                        if  (list.size() > 0) {
+                            MainActivity.ourContext.startActivity(intent);
+                        }
+                    } catch (Exception e) {
+//                        Crashlytics.logException(e);
+                    }*/
+
                 }
             });
         }
@@ -3824,6 +3880,12 @@ public class AllTypeOfViews {
                             }
                         });
                     }
+
+                    if (1 == AppConfig.RandomNumberGenerate(1, 2)) {
+                        DownloadInterstitialAdsFacebook.getInstance(GalleryWishesFullScreenOnlyVideoActivity.ourContext);
+                    } else {
+                        DownloadInterstitialAds.getInstance(GalleryWishesFullScreenOnlyVideoActivity.ourContext).showInterstitialAd();
+                    }
                 }
             });
 
@@ -4727,12 +4789,12 @@ public class AllTypeOfViews {
 
     public static class NewOnTimePostVideoHolder extends RecyclerView.ViewHolder {
         private final CardView uCardViewWesternMultiplePicture;
-        private final ImageView uImgWesternMultiplePicture;
+        private final AdvImageView uImgWesternMultiplePicture;
 
         public NewOnTimePostVideoHolder(View inflate) {
             super(inflate);
             uCardViewWesternMultiplePicture = (CardView) inflate.findViewById(R.id.uCardViewWesternMultiplePicture);
-            uImgWesternMultiplePicture = (ImageView) inflate.findViewById(R.id.uImgWesternMultiplePicture);
+            uImgWesternMultiplePicture = (AdvImageView) inflate.findViewById(R.id.uImgWesternMultiplePicture);
         }
 
         public void onBindView(ArrayList<NewOnTimePost> newOnTimePosts, NewOnTimePost newOnTimePost, int position) {

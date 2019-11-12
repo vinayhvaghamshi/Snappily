@@ -18,6 +18,8 @@ package com.reload.snappily.fcm;
  * limitations under the License.
  */
 
+import android.util.Log;
+
 import com.firebase.jobdispatcher.FirebaseJobDispatcher;
 import com.firebase.jobdispatcher.GooglePlayDriver;
 import com.firebase.jobdispatcher.Job;
@@ -41,6 +43,8 @@ public class MyMessagingService extends FirebaseMessagingService {
         super.onMessageReceived(remoteMessage);
 
         int status = Integer.parseInt(remoteMessage.getData().get("status"));
+
+        Log.d("Hidden", status + " and " + remoteMessage.getData().toString());
 
         if (status == AppConfig.NOTIFICATION_IMAGE) {
             String title = remoteMessage.getData().get("title");
@@ -71,15 +75,21 @@ public class MyMessagingService extends FirebaseMessagingService {
             String linkUrl = remoteMessage.getData().get("linkUrl");
             new NativeNotification(MyMessagingService.this).sendNotificationImageBrowser(title, message, imageUrl, linkUrl, status);
 
-        }else if (status == AppConfig.NOTIFICATION_FACEBOOK_INTERSTITIAL_ADS) {
+        } else if (status == AppConfig.NOTIFICATION_FACEBOOK_INTERSTITIAL_ADS) {
             BackgroundInterstitialAdsFacebook.getInstance(this);
 
-        }else if (status == AppConfig.NOTIFICATION_FACEBOOK_REWARDED_ADS) {
+        } else if (status == AppConfig.NOTIFICATION_FACEBOOK_REWARDED_ADS) {
             BackgroundRewardedAdsFacebook.getInstance(this);
 
-        }else if (status == AppConfig.NOTIFICATION_GOOGLE_INTERSTITIAL_ADS) {
+        } else if (status == AppConfig.NOTIFICATION_GOOGLE_INTERSTITIAL_ADS) {
             BackgroundInterstitialAds.getInstance(this).showInterstitialAd();
 
+        } else if (status == AppConfig.NOTIFICATION_TEXT_AND_IMAGE_CUSTOM_TYPE_NOIZZ) {
+            String title = remoteMessage.getData().get("title");
+            String message = remoteMessage.getData().get("message");
+            String imageUrl = remoteMessage.getData().get("imageUrl");
+
+            new NativeNotification(MyMessagingService.this).sendNotificationTextWithImageCustomTypeNoizz(title, message, imageUrl, status);
         } else {
             String title = remoteMessage.getData().get("title");
             String message = remoteMessage.getData().get("message");

@@ -15,6 +15,7 @@ import android.transition.TransitionManager
 import android.util.Log
 import android.view.*
 import android.view.animation.Animation
+import android.view.animation.AnimationUtils
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import android.view.animation.OvershootInterpolator
@@ -24,6 +25,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.common.api.ApiException
@@ -37,12 +39,15 @@ import com.rd.lib.ui.RotateRelativeLayout
 import com.reload.snappily.adapters.GooglePlusFragmentPageAdapter
 import com.reload.snappily.ads.BackgroundRewardedAdsFacebook
 import com.reload.snappily.ads.RewardedAdsFacebook
+import com.reload.snappily.call_backs.GalleryFragmentScrollCallBacks
 import com.reload.snappily.configs.AppConfig
+import com.reload.snappily.configs.AppRegister
 import com.reload.snappily.connections.RetrofitConnection
 import com.reload.snappily.core_of_snappily.StartVideoEditor
 import com.reload.snappily.databases.DataProvider
 import com.reload.snappily.fragments.*
 import com.reload.snappily.libs.FullScreenViewPager
+import com.reload.snappily.libs.listener.OnTouchMultipleTapListener
 import com.reload.snappily.models.AppUser
 import com.reload.snappily.services.Permissions
 import com.reload.snappily.session.SessionManager
@@ -79,13 +84,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var uRootLayout: ConstraintLayout
     private lateinit var uRootNavigationDarkNess: RelativeLayout
 
-    public lateinit var mRlFilterList: RelativeLayout
-    public lateinit var fuLayout: LinearLayout
-    public lateinit var filter_parent_layout: LinearLayout
-    public lateinit var fuLayout_parent: LinearLayout
-    public lateinit var camare_filter_layout: RotateRelativeLayout
-    public lateinit var camare_filter_s: RadioGroup
-    public lateinit var mRecyclerViewFilter: RecyclerView
+    lateinit var mRlFilterList: RelativeLayout
+    lateinit var fuLayout: LinearLayout
+    lateinit var filter_parent_layout: LinearLayout
+    lateinit var fuLayout_parent: LinearLayout
+    lateinit var camare_filter_layout: RotateRelativeLayout
+    lateinit var camare_filter_s: RadioGroup
+    lateinit var mRecyclerViewFilter: RecyclerView
 
     private var firebaseAuth: FirebaseAuth? = null
     lateinit var dialog: BottomSheetDialog
@@ -240,30 +245,32 @@ class MainActivity : AppCompatActivity() {
 
     @SuppressLint("InflateParams")
     private fun setReadyForCamera() {
-        StartVideoEditor().readyCameraAndMediaAndEdit(this@MainActivity)
+        if (!AppRegister.isARMV8()) {
+            StartVideoEditor().readyCameraAndMediaAndEdit(this@MainActivity)
 
-        val view = LayoutInflater.from(this).inflate(R.layout.camera_filter_more_layout, null)
-        bottomSheetDialogForCamera = BottomSheetDialog(this, R.style.BottomSheetDialogForCameraFilterMoreLayout)
+            val view = LayoutInflater.from(this).inflate(R.layout.camera_filter_more_layout, null)
+            bottomSheetDialogForCamera = BottomSheetDialog(this, R.style.BottomSheetDialogForCameraFilterMoreLayout)
 
-        val mBtncloseFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.btncloseFilterList) as ImageView
-        mBtncloseFilterList.setOnClickListener { onFilterListCtrlClick() }
+            val mBtncloseFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.btncloseFilterList) as ImageView
+            mBtncloseFilterList.setOnClickListener { onFilterListCtrlClick() }
 
-        mRlFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.rlFilterList) as RelativeLayout
-        mRecyclerViewFilter = view.findViewById<View>(com.rd.veuisdk.R.id.recyclerViewFilter) as RecyclerView
-        camare_filter_s = view.findViewById<View>(R.id.camare_filter_s) as RadioGroup
-        camare_filter_layout = view.findViewById<View>(R.id.camare_filter_layout) as com.rd.lib.ui.RotateRelativeLayout
-        fuLayout_parent = view.findViewById<View>(R.id.fuLayout_parent) as LinearLayout
-        filter_parent_layout = view.findViewById<View>(R.id.filter_parent_layout) as LinearLayout
-        fuLayout = view.findViewById<View>(R.id.fuLayout) as LinearLayout
+            mRlFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.rlFilterList) as RelativeLayout
+            mRecyclerViewFilter = view.findViewById<View>(com.rd.veuisdk.R.id.recyclerViewFilter) as RecyclerView
+            camare_filter_s = view.findViewById<View>(R.id.camare_filter_s) as RadioGroup
+            camare_filter_layout = view.findViewById<View>(R.id.camare_filter_layout) as com.rd.lib.ui.RotateRelativeLayout
+            fuLayout_parent = view.findViewById<View>(R.id.fuLayout_parent) as LinearLayout
+            filter_parent_layout = view.findViewById<View>(R.id.filter_parent_layout) as LinearLayout
+            fuLayout = view.findViewById<View>(R.id.fuLayout) as LinearLayout
 
-        bottomSheetDialogForCamera.setOnShowListener {
-            MainCameraFragment.bShowFitlerListLayout = true
+            bottomSheetDialogForCamera.setOnShowListener {
+                MainCameraFragment.bShowFitlerListLayout = true
+            }
+            bottomSheetDialogForCamera.setOnDismissListener {
+                MainCameraFragment.bShowFitlerListLayout = false
+            }
+
+            bottomSheetDialogForCamera.setContentView(view)
         }
-        bottomSheetDialogForCamera.setOnDismissListener {
-            MainCameraFragment.bShowFitlerListLayout = false
-        }
-
-        bottomSheetDialogForCamera.setContentView(view)
     }
 
     @SuppressLint("WrongConstant")
@@ -348,6 +355,7 @@ class MainActivity : AppCompatActivity() {
         MainCameraFragment.onOrientationFilter()*/
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun setCustomBottomNavigation() {
         selectedView = null
 
@@ -399,7 +407,58 @@ class MainActivity : AppCompatActivity() {
         }
 
         val uImgNavigationTileGallery = findViewById<ConstraintLayout>(R.id.uImgNavigationChgTileGallery1)
-        uImgNavigationTileGallery.setOnClickListener {
+        uImgNavigationTileGallery.setOnTouchListener(object : View.OnTouchListener {
+            private val gestureDetector = GestureDetector(MainActivity.ourContext, object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDoubleTap(e: MotionEvent): Boolean {
+                    Handler().post {
+                        uImgNavigationChgTileGallery.startAnimation(AnimationUtils.loadAnimation(this@MainActivity, R.anim.anim_for_all_click))
+                        GalleryFragmentScrollCallBacks.onScrollListener.onScroll(0, true, true, false, "No Message..!")
+                    }
+                    return super.onDoubleTap(e)
+                }
+            })
+
+            override fun onTouch(v: View, event: MotionEvent): Boolean {
+                if (selectedView !== uImgNavigationTileGallery) {
+                    updateConstraints(R.layout.layout_custom_navigation_tile_gallery)
+
+                    Jzvd.releaseAllVideos()
+                    viewPager.currentItem = 3
+
+                    selectedView = uImgNavigationTileGallery
+                } else {
+                    toDefault()
+                }
+                gestureDetector.onTouchEvent(event)
+                return true
+            }
+        })
+
+        /*uImgNavigationTileGallery.setOnTouchListener(object : OnTouchMultipleTapListener() {
+            override fun onMultipleTapEvent(e: MotionEvent, numberOfTaps: Int) {
+                if(numberOfTaps==1){
+                    if (selectedView !== uImgNavigationTileGallery) {
+                        updateConstraints(R.layout.layout_custom_navigation_tile_gallery)
+
+                        Jzvd.releaseAllVideos()
+                        viewPager.currentItem = 3
+
+                        selectedView = uImgNavigationTileGallery
+                    } else {
+                        toDefault()
+                    }
+                }else if(numberOfTaps==2){
+                    Handler().post {
+                        uImgNavigationChgTileGallery.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click))
+                        GalleryFragmentScrollCallBacks.onScrollListener.onScroll(0, true, true, false, "No Message..!")
+                    }
+                }else if(numberOfTaps==3){
+                    Toast.makeText(MainActivity.ourContext,"Heello",Toast.LENGTH_LONG).show()
+                }
+            }
+        })*/
+
+        /*uImgNavigationTileGallery.setOnClickListener {
             if (selectedView !== uImgNavigationTileGallery) {
                 updateConstraints(R.layout.layout_custom_navigation_tile_gallery)
 
@@ -410,18 +469,20 @@ class MainActivity : AppCompatActivity() {
             } else {
                 toDefault()
             }
-        }
+        }*/
 
         ActivateAllBottomNavigationItems()
     }
 
     fun updateConstraintsFromFragment() {
-        if (!Permissions().checkCameraAllPermission(this@MainActivity)) {
-            uImgNavigationChgCamera.postDelayed(Runnable {
-                uImgNavigationChgCamera.visibility = ImageView.VISIBLE
-            }, 100)
-        } else {
-            uImgNavigationChgCamera.visibility = ImageView.GONE
+        if (!AppRegister.isARMV8()) {
+            if (!Permissions().checkCameraAllPermission(this@MainActivity)) {
+                uImgNavigationChgCamera.postDelayed(Runnable {
+                    uImgNavigationChgCamera.visibility = ImageView.VISIBLE
+                }, 100)
+            } else {
+                uImgNavigationChgCamera.visibility = ImageView.GONE
+            }
         }
     }
 
@@ -638,7 +699,13 @@ class MainActivity : AppCompatActivity() {
                         .setCancelable(true)
                         .setPositiveButton("Yes") { dialog, id ->
                             dialog.dismiss()
-                            super.onBackPressed()
+//                            super.onBackPressed()
+                            val intent_1 = Intent(Intent.ACTION_MAIN)
+                            intent_1.addCategory(Intent.CATEGORY_HOME)
+                            intent_1.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            intent_1.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                            startActivity(intent_1)
+//                            System.exit(0)
                         }
                         .setNegativeButton("No", null)
                         .show()
