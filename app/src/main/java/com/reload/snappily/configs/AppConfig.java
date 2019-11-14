@@ -37,6 +37,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity;
+import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity_1;
 import com.reload.snappily.MainActivity;
 import com.reload.snappily.R;
 import com.reload.snappily.connections.RetrofitConnection;
@@ -362,6 +363,55 @@ public class AppConfig {
 
         GalleryWishesFullScreenOnlyVideoActivity.ourContext.dialog.setContentView(view);
         GalleryWishesFullScreenOnlyVideoActivity.ourContext.dialog.show();
+    }
+
+    public static void startLoginForGalleryWishesFullScreenOnlyVideoActivity_1() {
+        View view = LayoutInflater.from(GalleryWishesFullScreenOnlyVideoActivity_1.ourContext).inflate(R.layout.layout_login_or_guest_for_users, null);
+        GalleryWishesFullScreenOnlyVideoActivity_1.ourContext.dialog = new BottomSheetDialog(GalleryWishesFullScreenOnlyVideoActivity_1.ourContext, R.style.SheetDialog);
+
+        AdvTextView uTxtTermsCondition = (AdvTextView) view.findViewById(R.id.uTxtTermsCondition);
+        AdvTextViewUtils.stripUnderlines(uTxtTermsCondition);
+        uTxtTermsCondition.setMovementMethod(LinkMovementMethod.getInstance());
+
+        ((ConstraintLayout) view.findViewById(R.id.uBtnCloseLoginForUsers)).setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View v) {
+                GalleryWishesFullScreenOnlyVideoActivity_1.ourContext.dialog.dismiss();
+            }
+        });
+
+        ((Button) view.findViewById(R.id.uBtnQuickLogin)).setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View v) {
+                setDataOnDatabase(GalleryWishesFullScreenOnlyVideoActivity_1.ourContext, GalleryWishesFullScreenOnlyVideoActivity_1.ourContext.dialog, "GloAkz developer", "activity.GalleryWishesFullScreenOnlyVideo@gmail.com", "9921880475", "asdasdasd_asdasd_11asd1_dasd", "sdasfasf_asd", "sasfsfsdfdfsd111sda", "", new Date().toString(), 1);
+            }
+        });
+
+        ((ConstraintLayout) view.findViewById(R.id.uConstraintLayoutForLoginButtonPhone)).setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View v) {
+
+            }
+        });
+
+        ((ConstraintLayout) view.findViewById(R.id.uConstraintLayoutForLoginButtonGoogle)).setOnClickListener(new OnTapListener() {
+            @Override
+            public void onTapClick(View v) {
+                GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                        .requestIdToken(GalleryWishesFullScreenOnlyVideoActivity_1.ourContext.getResources().getString(R.string.default_web_client_id))
+//                        .requestIdToken("579425450157-lgqjs48dj3pkv07giumgcrjpl4li477n.apps.googleusercontent.com")
+                        .requestEmail()
+                        .build();
+
+                GoogleSignInClient mGoogleSignInClient = GoogleSignIn.getClient(GalleryWishesFullScreenOnlyVideoActivity_1.ourContext, gso);
+
+                Intent signInIntent = mGoogleSignInClient.getSignInIntent();
+                GalleryWishesFullScreenOnlyVideoActivity_1.ourContext.startActivityForResult(signInIntent, AppConfig.RC_SIGN_IN_GOOGLE);
+            }
+        });
+
+        GalleryWishesFullScreenOnlyVideoActivity_1.ourContext.dialog.setContentView(view);
+        GalleryWishesFullScreenOnlyVideoActivity_1.ourContext.dialog.show();
     }
 
     private static void setDataOnDatabase(AppCompatActivity ourContext, BottomSheetDialog dialog, String display_name, String email_id, String phone_number, String firebase_token_id, String firebase_instance_id, String user_uid, String photo_url, String timestamp, int status) {

@@ -41,6 +41,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.exoplayer2.offline.Download;
+import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity_1;
 import com.reload.snappily.adapters.MainPostNewOnTimePostAdapter;
 import com.reload.snappily.ads.BackgroundInterstitialAds;
 import com.reload.snappily.ads.BackgroundInterstitialAdsFacebook;
@@ -2069,12 +2070,12 @@ public class AllTypeOfViews {
                     }
 
                     if (Build.VERSION.SDK_INT < 21) {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
+                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity_1.class);
                         intent.putExtra("_id", galleryPost._id);
                         intent.putExtra("position", setPosition);
                         activity.startActivityForResult(intent, 1001);
                     } else {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
+                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity_1.class);
                         intent.putExtra("_id", galleryPost._id);
                         intent.putExtra("position", setPosition);
                         ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, uCardViewMainForGalleryPost, activity.getString(R.string.transition_test));
@@ -4624,7 +4625,7 @@ public class AllTypeOfViews {
             acknowledge = (TextView) inflate.findViewById(R.id.aeMedia);
             uImgFullScreenSingleVideoThumbnail = (ImageView) inflate.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
 //            videoView = (android.widget.VideoView) inflate.findViewById(R.id.video_view);
-            aeMedia = (TextView) itemView.findViewById(R.id.aeMedia);
+            aeMedia = (TextView) inflate.findViewById(R.id.aeMedia);
         }
 
         public void onBindView(GalleryWishesFullScreenOnlyVideoAdapter galleryWishesFullScreenOnlyVideoAdapter, ArrayList<GalleryWishesPost.Result> appGalleryWishesFullScreenPosts, GalleryWishesPost.Result result, int position) {

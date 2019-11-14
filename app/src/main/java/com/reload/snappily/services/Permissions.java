@@ -10,6 +10,7 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.reload.snappily.FullScreenActivityForStoryAllTypeOfView;
 import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity;
+import com.reload.snappily.GalleryWishesFullScreenOnlyVideoActivity_1;
 import com.reload.snappily.MainActivity;
 import com.reload.snappily.configs.AppConfig;
 
@@ -73,6 +74,18 @@ public class Permissions {
         }
     }
 
+    public boolean checkStorageForMVTemplatesPermission(@NotNull GalleryWishesFullScreenOnlyVideoActivity_1 context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
     public boolean checkStorageForMVTemplatesPermission(@NotNull GalleryWishesFullScreenOnlyVideoActivity context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
@@ -82,6 +95,18 @@ public class Permissions {
             }
         } else {
             return true;
+        }
+    }
+
+    public void RequestStorageForMVTemplatesPermission(@NotNull GalleryWishesFullScreenOnlyVideoActivity_1 context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                if (context.shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)) {
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_mv_templates);
+                } else {
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_mv_templates);
+                }
+            }
         }
     }
 
@@ -143,6 +168,19 @@ public class Permissions {
     }*/
 
     public boolean onlyCheckWriteExternalStorage(MainActivity context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                return true;
+            } else {
+                context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_write_external_storage);
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    public boolean onlyCheckWriteExternalStorage(GalleryWishesFullScreenOnlyVideoActivity_1 context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
                 return true;

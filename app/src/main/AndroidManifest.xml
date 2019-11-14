@@ -92,6 +92,13 @@
             android:theme="@style/Theme.snappily.gallery.full.screen" />
 
         <activity
+            android:name=".GalleryWishesFullScreenOnlyVideoActivity_1"
+            android:configChanges="keyboardHidden"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.snappily.gallery.full.screen" />
+
+        <activity
             android:name=".FullScreenActivityForStoryAllTypeOfView"
             android:theme="@style/AppTheme.Translucent" />
 
