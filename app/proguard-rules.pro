@@ -37,7 +37,7 @@
 # This rule will properly ProGuard all the model classes in
 # the package com.yourcompany.models. Modify to fit the structure
 # of your app.
--keepclassmembers class com.reload.snappily.models.** {
+-keepclassmembers class com.reload.snappily.** {
   *;
 }
 -dontskipnonpubliclibraryclasses
@@ -45,7 +45,7 @@
 -forceprocessing
 -optimizationpasses 5
 
--keep class * extends android.app.Activity
+-keep class * extends androidx.appcompat.app.AppCompatActivity
 -assumenosideeffects class android.util.Log {
   public static *** v(...);
   public static *** d(...);

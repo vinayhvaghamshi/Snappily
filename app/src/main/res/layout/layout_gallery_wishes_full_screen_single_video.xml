@@ -363,6 +363,7 @@
             android:foregroundGravity="center"
             android:indeterminate="true"
             android:indeterminateBehavior="repeat"
-            android:indeterminateOnly="true" />
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -115,7 +115,7 @@ public class GalleryWishesFullScreenOnlyVideoActivity_1 extends AppCompatActivit
     private DefaultDataSourceFactory dataSourceFactory;
 
     private int returnValue;
-    private ImaAdsLoader adsLoader;
+//    private ImaAdsLoader adsLoader;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -209,19 +209,19 @@ public class GalleryWishesFullScreenOnlyVideoActivity_1 extends AppCompatActivit
 
             if (playerView != null) {
                 if (player == null) {
-                    String adTag = "";
-                    adsLoader = new ImaAdsLoader(GalleryWishesFullScreenOnlyVideoActivity_1.this, Uri.parse(adTag));
+//                    String adTag = "https://scontent.xx.fbcdn.net/v/t42.9040-4/76115019_2406619746243505_2325353709904592896_n.mp4?_nc_cat=104&efg=eyJ2ZW5jb2RlX3RhZyI6InN2ZV9zZCJ9&_nc_oc=AQmOZNP-wcIGgXtz7b9ltSjNFIUmLP55sA0HGjNMTOwNoQfxqaHPtf8NH4rJ2nlf4iY&_nc_ht=scontent.xx&oh=96d415febec9f82b7c604775f1359e04&oe=5DD0F46B";
+//                    adsLoader = new ImaAdsLoader(GalleryWishesFullScreenOnlyVideoActivity_1.this, Uri.parse(adTag));
                     dataSourceFactory = new DefaultDataSourceFactory(GalleryWishesFullScreenOnlyVideoActivity_1.this, Util.getUserAgent(GalleryWishesFullScreenOnlyVideoActivity_1.this, GalleryWishesFullScreenOnlyVideoActivity_1.this.getString(R.string.app_name)));
 
                     player = ExoPlayerFactory.newSimpleInstance(GalleryWishesFullScreenOnlyVideoActivity_1.this);
-                    adsLoader.setPlayer(player);
+//                    adsLoader.setPlayer(player);
                     playerView.setPlayer(player);
                     player.setRepeatMode(Player.REPEAT_MODE_ONE);
 
                     String contentUrl = ApiConfig.parseUrl(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_base_url + "" + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_short_url);
                     MediaSource contentMediaSource = buildMediaSource(Uri.parse(contentUrl));
 
-                    MediaSource mediaSourceWithAds = new AdsMediaSource(contentMediaSource, new AdsMediaSource.MediaSourceFactory() {
+                    /*MediaSource mediaSourceWithAds = new AdsMediaSource(contentMediaSource, new AdsMediaSource.MediaSourceFactory() {
                         @Override
                         public MediaSource createMediaSource(Uri uri) {
                             return buildMediaSource(uri);
@@ -231,10 +231,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity_1 extends AppCompatActivit
                         public int[] getSupportedTypes() {
                             return new int[]{C.TYPE_DASH, C.TYPE_HLS, C.TYPE_OTHER};
                         }
-                    }, adsLoader, playerView);
+                    }, adsLoader, playerView);*/
 
                     player.seekTo(player.getContentPosition());
-                    player.prepare(mediaSourceWithAds);
+//                    player.prepare(mediaSourceWithAds);
+                    player.prepare(contentMediaSource);
                     player.setPlayWhenReady(true);
 
                     player.addListener(new Player.EventListener() {
@@ -410,7 +411,7 @@ public class GalleryWishesFullScreenOnlyVideoActivity_1 extends AppCompatActivit
             player.release();
             player = null;
             playerView = null;
-            adsLoader.setPlayer(null);
+//            adsLoader.setPlayer(null);
         }
     }
 
