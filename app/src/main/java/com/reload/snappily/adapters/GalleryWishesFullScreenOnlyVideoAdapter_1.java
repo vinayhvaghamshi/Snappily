@@ -325,7 +325,7 @@ public class GalleryWishesFullScreenOnlyVideoAdapter_1 extends PagerAdapter {
             var17.thing(result.media_base_url + result.media_short_url);
             var17.This(result.picture_need, result.text_need, result.video_need);
 
-            aeTvTitle.setText(result.message + " vinay");
+            aeTvTitle.setText(result.message);
 
             This(aeMedia, var17);
 
@@ -339,7 +339,7 @@ public class GalleryWishesFullScreenOnlyVideoAdapter_1 extends PagerAdapter {
 
         } else if (result.type == AppConfig.gallery_post_description_with_single_native_ads_native_facebook) {
             assert layoutInflater != null;
-            inflate = layoutInflater.inflate(R.layout.layout_gallery_wishes_full_screen_single_native_ads_facebook, container, false);
+            inflate = layoutInflater.inflate(R.layout.layout_gallery_wishes_full_screen_single_native_ads_facebook_1, container, false);
 
 
             CardView uCardViewMainForGalleryPost = (CardView) inflate.findViewById(R.id.uCardViewMainForGalleryPost);
@@ -389,7 +389,7 @@ public class GalleryWishesFullScreenOnlyVideoAdapter_1 extends PagerAdapter {
                     nativeAdCallToAction.setText(nativeAd.getAdCallToAction());
                     nativeAdCallToAction.setVisibility(Button.VISIBLE);
                     nativeAdCallToAction.setVisibility(nativeAd.hasCallToAction() ? View.VISIBLE : View.INVISIBLE);
-                    nativeAdTitle.setEmojiText(nativeAd.getAdvertiserName(), 15, 16);
+                    nativeAdTitle.setEmojiText(nativeAd.getAdvertiserName(), 17, 18);
                     nativeAdBody.setEmojiText(nativeAd.getAdBodyText(), 14, 15);
                     sponsoredLabel.setText(nativeAd.getSponsoredTranslation());
 

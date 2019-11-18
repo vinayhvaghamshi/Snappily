@@ -84,14 +84,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var uRootLayout: ConstraintLayout
     private lateinit var uRootNavigationDarkNess: RelativeLayout
 
-    lateinit var mRlFilterList: RelativeLayout
-    lateinit var fuLayout: LinearLayout
-    lateinit var filter_parent_layout: LinearLayout
-    lateinit var fuLayout_parent: LinearLayout
-    lateinit var camare_filter_layout: RotateRelativeLayout
-    lateinit var camare_filter_s: RadioGroup
-    lateinit var mRecyclerViewFilter: RecyclerView
-
     private var firebaseAuth: FirebaseAuth? = null
     lateinit var dialog: BottomSheetDialog
     private lateinit var googlePlusFragmentPageAdapter: GooglePlusFragmentPageAdapter
@@ -154,8 +146,6 @@ class MainActivity : AppCompatActivity() {
             window.navigationBarColor = this.resources.getColor(R.color.colorNavigationBar)
             window.statusBarColor = this.resources.getColor(R.color.colorStatusBar)
         }
-
-        setReadyForCamera()
 
         viewPager = findViewById<FullScreenViewPager>(R.id.view_pager)
 
@@ -242,118 +232,6 @@ class MainActivity : AppCompatActivity() {
     }
 
 //    Xiaomi Redmi Y2 Android 8.1.0, API 27
-
-    @SuppressLint("InflateParams")
-    private fun setReadyForCamera() {
-        if (!AppRegister.isARMV8()) {
-            StartVideoEditor().readyCameraAndMediaAndEdit(this@MainActivity)
-
-            val view = LayoutInflater.from(this).inflate(R.layout.camera_filter_more_layout, null)
-            bottomSheetDialogForCamera = BottomSheetDialog(this, R.style.BottomSheetDialogForCameraFilterMoreLayout)
-
-            val mBtncloseFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.btncloseFilterList) as ImageView
-            mBtncloseFilterList.setOnClickListener { onFilterListCtrlClick() }
-
-            mRlFilterList = view.findViewById<View>(com.rd.veuisdk.R.id.rlFilterList) as RelativeLayout
-            mRecyclerViewFilter = view.findViewById<View>(com.rd.veuisdk.R.id.recyclerViewFilter) as RecyclerView
-            camare_filter_s = view.findViewById<View>(R.id.camare_filter_s) as RadioGroup
-            camare_filter_layout = view.findViewById<View>(R.id.camare_filter_layout) as com.rd.lib.ui.RotateRelativeLayout
-            fuLayout_parent = view.findViewById<View>(R.id.fuLayout_parent) as LinearLayout
-            filter_parent_layout = view.findViewById<View>(R.id.filter_parent_layout) as LinearLayout
-            fuLayout = view.findViewById<View>(R.id.fuLayout) as LinearLayout
-
-            bottomSheetDialogForCamera.setOnShowListener {
-                MainCameraFragment.bShowFitlerListLayout = true
-            }
-            bottomSheetDialogForCamera.setOnDismissListener {
-                MainCameraFragment.bShowFitlerListLayout = false
-            }
-
-            bottomSheetDialogForCamera.setContentView(view)
-        }
-    }
-
-    @SuppressLint("WrongConstant")
-    fun onFilterListCtrlClick() {
-        if (null != MainCameraFragment.faceUnityHandler) {
-            MainCameraFragment.faceUnityHandler.This(MainCameraFragment.tempOrientation)
-        }
-
-        if (MainCameraFragment.bShowFitlerListLayout) {
-            bottomSheetDialogForCamera.dismiss()
-        } else {
-            bottomSheetDialogForCamera.show()
-        }
-        MainCameraFragment.onOrientationFilter()
-
-        /*if (null != MainCameraFragment.faceUnityHandler) {
-            MainCameraFragment.faceUnityHandler.This(MainCameraFragment.tempOrientation)
-        }
-
-        val var2 = this.mRlFilterList.layoutParams
-        if (var2.height == 0) {
-            if (!MainCameraFragment.mBtnBottomLeft.isEnabled) {
-                return
-            }
-
-            var2.height = -2
-            this.mRlFilterList.layoutParams = var2
-            MainCameraFragment.bShowFitlerListLayout = true
-
-            uRelativeLayoutCameraFilters.isClickable = true
-            uRelativeLayoutCameraFilters.setOnClickListener {
-                if (MainCameraFragment.bShowFitlerListLayout) {
-                    onFilterListCtrlClick()
-                }
-            }
-        } else {
-            MainCameraFragment.bShowFitlerListLayout = false
-
-            uRelativeLayoutCameraFilters.setOnClickListener(null)
-            uRelativeLayoutCameraFilters.isClickable = false
-        }
-
-        val var1: TranslateAnimation?
-        if (!MainCameraFragment.bShowFitlerListLayout) {
-            var1 = TranslateAnimation(1, 0.0f, 1, 0.0f, 1, 0.0f, 1, 1.0f)
-        } else {
-            var1 = TranslateAnimation(1, 0.0f, 1, 0.0f, 1, 1.0f, 1, 0.0f)
-        }
-
-        var1.setAnimationListener(object : Animation.AnimationListener {
-            override fun onAnimationStart(var1: Animation) {
-                if (MainCameraFragment.bShowFitlerListLayout) {
-                    MainCameraFragment.mCameraEffectHandler.This(MainCameraFragment.faceUnityHandler.This())
-                }
-
-            }
-
-            override fun onAnimationRepeat(var1: Animation) {}
-
-            override fun onAnimationEnd(var1: Animation) {
-                if (!MainCameraFragment.bShowFitlerListLayout) {
-                    var2.height = 0
-                    mRlFilterList.layoutParams = var2
-                }
-
-            }
-        })
-        var1.duration = 300L
-        this.mRlFilterList.clearAnimation()
-        var1.isFillEnabled = true
-        var1.fillAfter = true
-        this.mRlFilterList.startAnimation(var1)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            if (!MainCameraFragment.bShowFitlerListLayout) {
-                window.navigationBarColor = this.resources.getColor(R.color.colorNavigationBar)
-            } else {
-                window.navigationBarColor = this.resources.getColor(R.color.edit_menu_bg)
-            }
-        }
-
-        MainCameraFragment.onOrientationFilter()*/
-    }
 
     @SuppressLint("ClickableViewAccessibility")
     private fun setCustomBottomNavigation() {
@@ -690,10 +568,6 @@ class MainActivity : AppCompatActivity() {
 
             if (onRecordingVideo) {
                 return
-            } else if (MainCameraFragment.bShowFitlerListLayout) {
-                onFilterListCtrlClick()
-                return
-
             } else if (selectedView !== uImgNavigationChgCamera) {
                 updateConstraints(R.layout.layout_custom_navigation_download)
 

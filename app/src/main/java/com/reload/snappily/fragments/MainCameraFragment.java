@@ -14,6 +14,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.rd.lib.ui.RotateRelativeLayout;
 import com.rd.veuisdk.MoreMusicActivity;
 
 import android.annotation.SuppressLint;
@@ -34,6 +36,7 @@ import android.provider.MediaStore.Images.Media;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.text.TextUtils;
 import android.util.Log;
@@ -50,6 +53,7 @@ import android.view.animation.TranslateAnimation;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.RelativeLayout.LayoutParams;
@@ -136,7 +140,13 @@ public class MainCameraFragment extends Fragment {
     private View inflaterView;
     private ConstraintLayout uConstraintLayoutForAllCameraPermission;
     private FrameLayout uFrameLayoutForCamera;
-    private AdvTextView uTxtMessageForCameraPermission;
+    private BottomSheetDialog bottomSheetDialogForCamera;
+    private RecyclerView mRecyclerViewFilter;
+    private RadioGroup camare_filter_s;
+    private RotateRelativeLayout camare_filter_layout;
+    private LinearLayout fuLayout_parent;
+    private LinearLayout filter_parent_layout;
+    private LinearLayout fuLayout;
 
     public MainCameraFragment() {
         // Required empty public constructor
@@ -188,7 +198,7 @@ public class MainCameraFragment extends Fragment {
 
     private void onViewCreated_1() {
         uConstraintLayoutForAllCameraPermission = (ConstraintLayout) inflaterView.findViewById(R.id.uConstraintLayoutForAllCameraPermission);
-        uTxtMessageForCameraPermission = (AdvTextView) inflaterView.findViewById(R.id.uTxtMessageForCameraPermission);
+        AdvTextView uTxtMessageForCameraPermission = (AdvTextView) inflaterView.findViewById(R.id.uTxtMessageForCameraPermission);
 
         uFrameLayoutForCamera = (FrameLayout) inflaterView.findViewById(R.id.uFrameLayoutForCamera);
         TextView uTxtTurnOnCamera = (TextView) inflaterView.findViewById(R.id.uTxtTurnOnCamera);
@@ -276,7 +286,7 @@ public class MainCameraFragment extends Fragment {
     private final String TAG = MainCameraFragment.class.toString();
     static final String ACTION_TO_EDIT = "action_to_edit";
     private forr mOrientationListener;
-    public static int mOrientationCompensation = 0;
+    private int mOrientationCompensation = 0;
     private ImageView mBtnCancelRecord;
     private ImageView mBtnBeauty;
     private ImageView mBtnSwitchCamera;
@@ -288,22 +298,21 @@ public class MainCameraFragment extends Fragment {
     private RelativeLayout mTimerTv;
     private ImageView mBtnBottomLeftDelete;
     @SuppressLint("StaticFieldLeak")
-    public static ImageView mBtnBottomLeft;
+    private ImageView mBtnBottomLeft;
     private TextView mTxtBottomLeft;
-    private static ImageView mBtnRecord;
+    private ImageView mBtnRecord;
     private boolean enableFace = true;
-    protected boolean mIsRecording;
-    public static com.rd.veuisdk.doo mCameraEffectHandler;
+    private boolean mIsRecording;
+    private com.rd.veuisdk.doo mCameraEffectHandler;
     private String mLocalSaveFileNameStr;
     private String mLocalSavePicNameStr;
-    protected FrameLayout mLayoutBlackScreen;
-    protected GestureDetector mGdBlackScreen;
-    protected boolean mUseMediaRecorder = false;
+    private FrameLayout mLayoutBlackScreen;
+    private GestureDetector mGdBlackScreen;
+    private boolean mUseMediaRecorder = false;
     private ImageView mIvOpenCamAnimTop;
     private ImageView mIvOpenCamAnimBottom;
     private boolean gotoEdit = false;
     private boolean editResult = false;
-    private boolean mGoTakePhotoMode = false;
     private int mLandscapeMode = -1;
     private boolean bCameraPrepared = false;
     private boolean bSelectPhoto;
@@ -319,7 +328,7 @@ public class MainCameraFragment extends Fragment {
     private LinearLayout mllAddMusic;
     private ImageView m_btnBottomRight;
     private TextView m_txtBottomRight;
-    private ArrayList<MediaObject> mRecordVideoList = new ArrayList();
+    private ArrayList<MediaObject> mRecordVideoList = new ArrayList<>();
     private iff iListener;
     private int mVideoMaxTime = 0;
     private int mVideoMinTime = 0;
@@ -354,7 +363,7 @@ public class MainCameraFragment extends Fragment {
     private int mCurrentEffectIndex = 0;
     private boolean hasJben_MR2 = false;
     private boolean enableLockScreen = false;
-    public static com.rd.veuisdk.inttt.doo faceUnityHandler;
+    private com.rd.veuisdk.inttt.doo faceUnityHandler;
     private boolean isScreen = true;
     private PreviewFrameLayout_1 cameraPreview;
     private RelativeLayout cameraParent;
@@ -369,11 +378,11 @@ public class MainCameraFragment extends Fragment {
     };
 
     private intt istopImp;
-    public static boolean bShowFitlerListLayout;
+    private boolean bShowFitlerListLayout;
     private final int REQUEST_CONFIG = 265;
     private boolean isFrontCamera = true;
     private boolean canBeautiy = false;
-    public static int tempOrientation = 0;
+    private static int tempOrientation = 0;
     private final int VIDEO_OUT_ORIENTAION = 0;
     private int tempVideoOrientaion = 0;
     private TextView tvTimer;
@@ -482,7 +491,7 @@ public class MainCameraFragment extends Fragment {
 
         public void This(MotionEvent var1) {
             if (null != mRlFilterList && mRlFilterList.getHeight() > 100) {
-                MainActivity.ourContext.onFilterListCtrlClick();
+                onFilterListCtrlClick();
             }
 
             RecorderCore.cameraAutoFocus();
@@ -560,6 +569,10 @@ public class MainCameraFragment extends Fragment {
 
     private void onCreateCameraView() {
         AppRegister.initializeSdk(getActivity());
+
+        new com.reload.snappily.core_of_snappily.StartVideoEditor().readyCameraAndMediaAndEdit(MainActivity.ourContext);
+
+        setReadyForCamera();
 
         this.mCurrentEffectIndex = 0;
         this.hasJben_MR2 = CoreUtils.hasJELLY_BEAN_MR2();
@@ -664,21 +677,21 @@ public class MainCameraFragment extends Fragment {
         this.goPreviewByCameraSizeMode();
         this.changeLayoutWithOrientation(0);
         if (this.editResult) {
-            this.mGoTakePhotoMode = getActivity().getIntent().getBooleanExtra("default_open_photo_mode", false);
+            boolean mGoTakePhotoMode = getActivity().getIntent().getBooleanExtra("default_open_photo_mode", false);
 
-            if (this.mGoTakePhotoMode) {
+            if (mGoTakePhotoMode) {
                 this.glListener.thing();
             }
         }
 
-        faceUnityHandler = new com.rd.veuisdk.inttt.doo(getActivity(), MainActivity.ourContext.camare_filter_s, MainActivity.ourContext.mRecyclerViewFilter, MainActivity.ourContext.camare_filter_layout, this.enableFace ? var2 : null, SdkEntry.getSdkService().I(), null, MainActivity.ourContext.fuLayout, MainActivity.ourContext.fuLayout_parent, MainActivity.ourContext.filter_parent_layout, new com.rd.veuisdk.inttt.intt() {
+        faceUnityHandler = new com.rd.veuisdk.inttt.doo(getActivity(), camare_filter_s, mRecyclerViewFilter, camare_filter_layout, this.enableFace ? var2 : null, SdkEntry.getSdkService().I(), null, fuLayout, fuLayout_parent, filter_parent_layout, new com.rd.veuisdk.inttt.intt() {
             public void This(boolean var1) {
                 if (bCameraPrepared && null != mCameraEffectHandler) {
                     if (mCameraEffectHandler.thing()) {
                         mCameraEffectHandler.This(var1);
                     } else {
                         List var2 = RecorderCore.getSupportedColorEffects();
-                        mCameraEffectHandler.This(var1, MainActivity.ourContext.mRecyclerViewFilter, var2, mCurrentEffectIndex);
+                        mCameraEffectHandler.This(var1, mRecyclerViewFilter, var2, mCurrentEffectIndex);
                     }
                 }
 
@@ -696,6 +709,60 @@ public class MainCameraFragment extends Fragment {
         com.rd.veuisdk.utils.intt.This(3000, 3);
 
         ResetCameraCallBacks.setOnResetCameraListener(position -> resetVideo());
+    }
+
+    @SuppressLint("InflateParams")
+    private void setReadyForCamera() {
+        if (!AppRegister.isARMV8()) {
+
+            View view = LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.camera_filter_more_layout, null);
+            bottomSheetDialogForCamera = new BottomSheetDialog(MainActivity.ourContext, R.style.BottomSheetDialogForCameraFilterMoreLayout);
+
+            androidx.constraintlayout.widget.ConstraintLayout mBtncloseFilterList = (androidx.constraintlayout.widget.ConstraintLayout) view.findViewById(id.btncloseFilterList);
+            mBtncloseFilterList.setOnClickListener(new OnTapListener() {
+                @Override
+                public void onTapClick(View v) {
+                    onFilterListCtrlClick();
+                }
+            });
+
+            mRlFilterList = (RelativeLayout) view.findViewById(com.rd.veuisdk.R.id.rlFilterList);
+            mRecyclerViewFilter = (RecyclerView) view.findViewById(com.rd.veuisdk.R.id.recyclerViewFilter);
+            camare_filter_s = (RadioGroup) view.findViewById(R.id.camare_filter_s);
+            camare_filter_layout = (com.rd.lib.ui.RotateRelativeLayout) view.findViewById(R.id.camare_filter_layout);
+            fuLayout_parent = (LinearLayout) view.findViewById(R.id.fuLayout_parent);
+            filter_parent_layout = (LinearLayout) view.findViewById(R.id.filter_parent_layout);
+            fuLayout = (LinearLayout) view.findViewById(R.id.fuLayout);
+
+            bottomSheetDialogForCamera.setOnShowListener(new DialogInterface.OnShowListener() {
+                @Override
+                public void onShow(DialogInterface dialog) {
+                    bShowFitlerListLayout = true;
+                }
+            });
+
+            bottomSheetDialogForCamera.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                @Override
+                public void onDismiss(DialogInterface dialog) {
+                    bShowFitlerListLayout = false;
+                }
+            });
+
+            bottomSheetDialogForCamera.setContentView(view);
+        }
+    }
+
+    private void onFilterListCtrlClick() {
+        if (null != faceUnityHandler) {
+            faceUnityHandler.This(MainCameraFragment.tempOrientation);
+        }
+
+        if (bShowFitlerListLayout) {
+            bottomSheetDialogForCamera.dismiss();
+        } else {
+            bottomSheetDialogForCamera.show();
+        }
+        onOrientationFilter();
     }
 
     private void onCheckLock(boolean var1) {
@@ -1717,10 +1784,10 @@ public class MainCameraFragment extends Fragment {
         }
 
         if (mCameraEffectHandler.thing()) {
-            mCameraEffectHandler.This(faceUnityHandler.This(), MainActivity.ourContext.mRecyclerViewFilter, null, this.mCurrentEffectIndex);
+            mCameraEffectHandler.This(faceUnityHandler.This(), mRecyclerViewFilter, null, this.mCurrentEffectIndex);
         } else {
             List var1 = RecorderCore.getSupportedColorEffects();
-            mCameraEffectHandler.This(faceUnityHandler.This(), MainActivity.ourContext.mRecyclerViewFilter, var1, this.mCurrentEffectIndex);
+            mCameraEffectHandler.This(faceUnityHandler.This(), mRecyclerViewFilter, var1, this.mCurrentEffectIndex);
         }
     }
 
@@ -2228,11 +2295,11 @@ public class MainCameraFragment extends Fragment {
         mBtnBottomLeft.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
                 if (buttonState == 0) {
-                    MainActivity.ourContext.onFilterListCtrlClick();
+                    onFilterListCtrlClick();
                 } else if (buttonState == 1) {
-                    MainActivity.ourContext.onFilterListCtrlClick();
+                    onFilterListCtrlClick();
                 } else {
-                    MainActivity.ourContext.onFilterListCtrlClick();
+                    onFilterListCtrlClick();
                 }
             }
         });
@@ -2697,7 +2764,7 @@ public class MainCameraFragment extends Fragment {
         });*/
     }
 
-    public static void onOrientationFilter() {
+    private void onOrientationFilter() {
         if (mOrientationCompensation == 0 && bShowFitlerListLayout) {
             mBtnRecord.setEnabled(false);
         } else {

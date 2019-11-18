@@ -19,8 +19,8 @@ android {
         applicationId "com.reload.snappily"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 23
-        versionName '2.2.3'
+        versionCode 25
+        versionName '2.2.5'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.config
         resConfigs "en"
