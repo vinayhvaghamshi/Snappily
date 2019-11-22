@@ -100,9 +100,15 @@ public class GalleryWishesFullScreenOnlyVideoAdapter_1 extends PagerAdapter {
             AdvTextView uTxtGalleryPostShare = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostShare);
             AdvTextView uTxtGalleryPostComment = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostComment);
 
-            Glide.with(GalleryWishesFullScreenOnlyVideoActivity_1.ourContext)
-                    .load(ApiConfig.parseUrl(result.media_thumbnail_base_url + result.media_thumbnail_short_url))
-                    .into(uImgFullScreenSingleVideoThumbnail);
+            try {
+                if (GalleryWishesFullScreenOnlyVideoActivity_1.ourContext != null) {
+                    Glide.with(GalleryWishesFullScreenOnlyVideoActivity_1.ourContext)
+                            .load(ApiConfig.parseUrl(result.media_thumbnail_base_url + result.media_thumbnail_short_url))
+                            .into(uImgFullScreenSingleVideoThumbnail);
+                }
+            } catch (Exception ignored) {
+
+            }
 
             uTxtPostMessage.setEmojiText(result.message + "", 16, 17);
 

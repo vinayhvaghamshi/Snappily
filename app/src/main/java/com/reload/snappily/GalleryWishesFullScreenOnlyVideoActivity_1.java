@@ -59,6 +59,7 @@ import com.google.firebase.iid.InstanceIdResult;
 import com.rd.downfile.utils.DownLoadUtils;
 import com.rd.downfile.utils.IDownListener;
 import com.rd.http.MD5;
+import com.rd.lib.ui.ExtButton;
 import com.rd.lib.utils.CoreUtils;
 import com.rd.veuisdk.AEPreviewActivity;
 import com.rd.veuisdk.SelectMediaActivity;
@@ -186,40 +187,41 @@ public class GalleryWishesFullScreenOnlyVideoActivity_1 extends AppCompatActivit
     }
 
     private void setUpExoPlayer(int position) {
-        if (uProgressBarHorizontalFullScreenVideoView != null) {
-            uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
-        }
-        if (uImgFullScreenSingleVideoThumbnail != null) {
-            uImgFullScreenSingleVideoThumbnail.setAlpha(1f);
-        }
-        releasePlayer();
+        try {
+            if (uProgressBarHorizontalFullScreenVideoView != null) {
+                uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
+            }
+            if (uImgFullScreenSingleVideoThumbnail != null) {
+                uImgFullScreenSingleVideoThumbnail.setAlpha(1f);
+            }
+            releasePlayer();
 
-        if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_video || AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_mv) {
-            View itemView = (View) uRecycleViewGalleryWishesFullScreenOnlyVideo.findViewWithTag("myview" + uRecycleViewGalleryWishesFullScreenOnlyVideo.getCurrentItem());
+            if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_video || AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_mv) {
+                View itemView = (View) uRecycleViewGalleryWishesFullScreenOnlyVideo.findViewWithTag("myview" + uRecycleViewGalleryWishesFullScreenOnlyVideo.getCurrentItem());
 
-            playerView = (PlayerView) itemView.findViewById(R.id.playerView);
-            imgPlay = (RelativeLayout) itemView.findViewById(R.id.img_play);
-            imgPlay.setAlpha(0f);
+                playerView = (PlayerView) itemView.findViewById(R.id.playerView);
+                imgPlay = (RelativeLayout) itemView.findViewById(R.id.img_play);
+                imgPlay.setAlpha(0f);
 
-            uProgressBarHorizontalFullScreenVideoView = (ProgressBar) itemView.findViewById(R.id.uProgressBarHorizontalFullScreenVideoView);
-            uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
+                uProgressBarHorizontalFullScreenVideoView = (ProgressBar) itemView.findViewById(R.id.uProgressBarHorizontalFullScreenVideoView);
+                uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
 
-            uImgFullScreenSingleVideoThumbnail = (ImageView) itemView.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
-            uImgFullScreenSingleVideoThumbnail.setAlpha(1f);
+                uImgFullScreenSingleVideoThumbnail = (ImageView) itemView.findViewById(R.id.uImgFullScreenSingleVideoThumbnail);
+                uImgFullScreenSingleVideoThumbnail.setAlpha(1f);
 
-            if (playerView != null) {
-                if (player == null) {
+                if (playerView != null) {
+                    if (player == null) {
 //                    String adTag = "https://scontent.xx.fbcdn.net/v/t42.9040-4/76115019_2406619746243505_2325353709904592896_n.mp4?_nc_cat=104&efg=eyJ2ZW5jb2RlX3RhZyI6InN2ZV9zZCJ9&_nc_oc=AQmOZNP-wcIGgXtz7b9ltSjNFIUmLP55sA0HGjNMTOwNoQfxqaHPtf8NH4rJ2nlf4iY&_nc_ht=scontent.xx&oh=96d415febec9f82b7c604775f1359e04&oe=5DD0F46B";
 //                    adsLoader = new ImaAdsLoader(GalleryWishesFullScreenOnlyVideoActivity_1.this, Uri.parse(adTag));
-                    dataSourceFactory = new DefaultDataSourceFactory(GalleryWishesFullScreenOnlyVideoActivity_1.this, Util.getUserAgent(GalleryWishesFullScreenOnlyVideoActivity_1.this, GalleryWishesFullScreenOnlyVideoActivity_1.this.getString(R.string.app_name)));
+                        dataSourceFactory = new DefaultDataSourceFactory(GalleryWishesFullScreenOnlyVideoActivity_1.this, Util.getUserAgent(GalleryWishesFullScreenOnlyVideoActivity_1.this, GalleryWishesFullScreenOnlyVideoActivity_1.this.getString(R.string.app_name)));
 
-                    player = ExoPlayerFactory.newSimpleInstance(GalleryWishesFullScreenOnlyVideoActivity_1.this);
+                        player = ExoPlayerFactory.newSimpleInstance(GalleryWishesFullScreenOnlyVideoActivity_1.this);
 //                    adsLoader.setPlayer(player);
-                    playerView.setPlayer(player);
-                    player.setRepeatMode(Player.REPEAT_MODE_ONE);
+                        playerView.setPlayer(player);
+                        player.setRepeatMode(Player.REPEAT_MODE_ONE);
 
-                    String contentUrl = ApiConfig.parseUrl(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_base_url + "" + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_short_url);
-                    MediaSource contentMediaSource = buildMediaSource(Uri.parse(contentUrl));
+                        String contentUrl = ApiConfig.parseUrl(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_base_url + "" + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_short_url);
+                        MediaSource contentMediaSource = buildMediaSource(Uri.parse(contentUrl));
 
                     /*MediaSource mediaSourceWithAds = new AdsMediaSource(contentMediaSource, new AdsMediaSource.MediaSourceFactory() {
                         @Override
@@ -233,149 +235,156 @@ public class GalleryWishesFullScreenOnlyVideoActivity_1 extends AppCompatActivit
                         }
                     }, adsLoader, playerView);*/
 
-                    player.seekTo(player.getContentPosition());
+                        player.seekTo(player.getContentPosition());
 //                    player.prepare(mediaSourceWithAds);
-                    player.prepare(contentMediaSource);
-                    player.setPlayWhenReady(true);
+                        player.prepare(contentMediaSource);
+                        player.setPlayWhenReady(true);
 
-                    player.addListener(new Player.EventListener() {
-                        @Override
-                        public void onTimelineChanged(Timeline timeline, @Nullable Object manifest, int reason) {
+                        player.addListener(new Player.EventListener() {
+                            @Override
+                            public void onTimelineChanged(Timeline timeline, @Nullable Object manifest, int reason) {
 
-                        }
-
-                        @Override
-                        public void onTracksChanged(TrackGroupArray trackGroups, TrackSelectionArray trackSelections) {
-
-                        }
-
-                        @Override
-                        public void onLoadingChanged(boolean isLoading) {
-
-                        }
-
-                        @Override
-                        public void onPlayerStateChanged(boolean playWhenReady, int playbackState) {
-                            switch (playbackState) {
-                                case Player.STATE_BUFFERING:
-                                    uImgFullScreenSingleVideoThumbnail.setAlpha(0.5f);
-                                    uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
-                                    break;
-
-                                case Player.STATE_ENDED:
-                                    break;
-
-                                case Player.STATE_IDLE:
-                                    break;
-
-                                case Player.STATE_READY:
-                                    uImgFullScreenSingleVideoThumbnail.animate().alpha(0).setDuration(200).start();
-                                    uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
-                                    break;
-
-                                default:
-                                    break;
                             }
-                        }
 
-                        @Override
-                        public void onIsPlayingChanged(boolean isPlaying) {
+                            @Override
+                            public void onTracksChanged(TrackGroupArray trackGroups, TrackSelectionArray trackSelections) {
 
-                        }
-
-                        @Override
-                        public void onRepeatModeChanged(int repeatMode) {
-
-                        }
-
-                        @Override
-                        public void onShuffleModeEnabledChanged(boolean shuffleModeEnabled) {
-
-                        }
-
-                        @Override
-                        public void onPlayerError(ExoPlaybackException error) {
-
-                        }
-
-                        @Override
-                        public void onPositionDiscontinuity(int reason) {
-
-                        }
-
-                        @Override
-                        public void onPlaybackParametersChanged(PlaybackParameters playbackParameters) {
-
-                        }
-
-                        @Override
-                        public void onSeekProcessed() {
-
-                        }
-                    });
-
-                    imgPlay.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            if (player.isPlaying()) {
-                                imgPlay.animate().alpha(1f).start();
-                                player.setPlayWhenReady(false);
-                            } else {
-                                imgPlay.animate().alpha(0f).start();
-                                player.setPlayWhenReady(true);
                             }
-                        }
-                    });
 
-                    if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_video) {
-                        try {
-                            AdvTextView uTxtMusicAlbumName = (AdvTextView) itemView.findViewById(R.id.uTxtMusicAlbumName);
+                            @Override
+                            public void onLoadingChanged(boolean isLoading) {
 
-                            uTxtMusicAlbumName.postDelayed(new Runnable() {
-                                @Override
-                                public void run() {
-                                    uTxtMusicAlbumName.setSelected(true);
+                            }
+
+                            @Override
+                            public void onPlayerStateChanged(boolean playWhenReady, int playbackState) {
+                                switch (playbackState) {
+                                    case Player.STATE_BUFFERING:
+                                        uImgFullScreenSingleVideoThumbnail.setAlpha(0.5f);
+                                        uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.VISIBLE);
+                                        break;
+
+                                    case Player.STATE_ENDED:
+                                        break;
+
+                                    case Player.STATE_IDLE:
+                                        break;
+
+                                    case Player.STATE_READY:
+                                        uImgFullScreenSingleVideoThumbnail.animate().alpha(0).setDuration(200).start();
+                                        uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
+                                        break;
+
+                                    default:
+                                        break;
                                 }
-                            }, 1000);
-                        } catch (Exception ignored) {
-                        }
-                    } else if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_mv) {
-                        mine = new AETemplateInfo();
-                        mine.I(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_file_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_file_short_url);
-                        mine.mine(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_thumbnail_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_thumbnail_short_url);
-                        mine.acknowledge(AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
-                        mine.darkness("1569320358");
-                        mine.This((float) AppConfig.appGalleryWishesFullScreenPosts.get(position).width / (float) AppConfig.appGalleryWishesFullScreenPosts.get(position).height);
-                        mine.thing(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_short_url);
-                        mine.This(AppConfig.appGalleryWishesFullScreenPosts.get(position).picture_need, AppConfig.appGalleryWishesFullScreenPosts.get(position).text_need, AppConfig.appGalleryWishesFullScreenPosts.get(position).video_need);
+                            }
 
-                        String var2 = This(mine);
-                        if (voidd.isExist(var2)) {
-                            mine = this.thing(var2);
-                        }
+                            @Override
+                            public void onIsPlayingChanged(boolean isPlaying) {
 
-                        com.rd.lib.ui.ExtButton btnPreview = (com.rd.lib.ui.ExtButton) itemView.findViewById(R.id.btnPreview);
-                        btnPreview.setOnClickListener(new View.OnClickListener() {
-                            public void onClick(View var1) {
-                                setPauseCurrentVideo();
-                                if (new Permissions().checkStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity_1.this)) {
-                                    thing(mine);
+                            }
 
-                                    if (1 == AppConfig.RandomNumberGenerate(1, 2)) {
-                                        DownloadInterstitialAdsFacebook.getInstance(GalleryWishesFullScreenOnlyVideoActivity_1.this);
-                                    } else {
-                                        DownloadInterstitialAds.getInstance(GalleryWishesFullScreenOnlyVideoActivity_1.this).showInterstitialAd();
-                                    }
+                            @Override
+                            public void onRepeatModeChanged(int repeatMode) {
+
+                            }
+
+                            @Override
+                            public void onShuffleModeEnabledChanged(boolean shuffleModeEnabled) {
+
+                            }
+
+                            @Override
+                            public void onPlayerError(ExoPlaybackException error) {
+
+                            }
+
+                            @Override
+                            public void onPositionDiscontinuity(int reason) {
+
+                            }
+
+                            @Override
+                            public void onPlaybackParametersChanged(PlaybackParameters playbackParameters) {
+
+                            }
+
+                            @Override
+                            public void onSeekProcessed() {
+
+                            }
+                        });
+
+                        imgPlay.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                if (player.isPlaying()) {
+                                    imgPlay.animate().alpha(1f).start();
+                                    player.setPlayWhenReady(false);
                                 } else {
-                                    new Permissions().RequestStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity_1.this);
+                                    imgPlay.animate().alpha(0f).start();
+                                    player.setPlayWhenReady(true);
                                 }
                             }
                         });
+
+                        if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_video) {
+                            try {
+                                AdvTextView uTxtMusicAlbumName = (AdvTextView) itemView.findViewById(R.id.uTxtMusicAlbumName);
+
+                                uTxtMusicAlbumName.postDelayed(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        uTxtMusicAlbumName.setSelected(true);
+                                    }
+                                }, 1000);
+                            } catch (Exception ignored) {
+                            }
+                        } else if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_mv) {
+                            mine = new AETemplateInfo();
+                            mine.I(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_file_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_file_short_url);
+                            mine.mine(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_thumbnail_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_thumbnail_short_url);
+                            mine.acknowledge(AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                            mine.darkness("1569320358");
+                            mine.This((float) AppConfig.appGalleryWishesFullScreenPosts.get(position).width / (float) AppConfig.appGalleryWishesFullScreenPosts.get(position).height);
+                            mine.thing(AppConfig.appGalleryWishesFullScreenPosts.get(position).media_base_url + AppConfig.appGalleryWishesFullScreenPosts.get(position).media_short_url);
+                            mine.This(AppConfig.appGalleryWishesFullScreenPosts.get(position).picture_need, AppConfig.appGalleryWishesFullScreenPosts.get(position).text_need, AppConfig.appGalleryWishesFullScreenPosts.get(position).video_need);
+
+                            String var2 = This(mine);
+                            if (voidd.isExist(var2)) {
+                                mine = this.thing(var2);
+                            }
+
+                            ExtButton btnPreview = (ExtButton) itemView.findViewById(R.id.btnPreview);
+                            btnPreview.setOnClickListener(new View.OnClickListener() {
+                                public void onClick(View var1) {
+                                    setPauseCurrentVideo();
+                                    if (new Permissions().checkStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity_1.this)) {
+                                        thing(mine);
+
+                                        if (1 == AppConfig.RandomNumberGenerate(1, 2)) {
+                                            DownloadInterstitialAdsFacebook.getInstance(GalleryWishesFullScreenOnlyVideoActivity_1.this);
+                                        } else {
+                                            DownloadInterstitialAds.getInstance(GalleryWishesFullScreenOnlyVideoActivity_1.this).showInterstitialAd();
+                                        }
+                                    } else {
+                                        new Permissions().RequestStorageForMVTemplatesPermission(GalleryWishesFullScreenOnlyVideoActivity_1.this);
+                                    }
+                                }
+                            });
+                        }
                     }
                 }
+            } else if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_native_ads_native_facebook) {
+                //uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
             }
-        } else if (AppConfig.appGalleryWishesFullScreenPosts.get(position).type == AppConfig.gallery_post_description_with_single_native_ads_native_facebook) {
-            //uProgressBarHorizontalFullScreenVideoView.setVisibility(ProgressBar.GONE);
+        } catch (Exception ex) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                finishAfterTransition();
+            } else {
+                finish();
+            }
         }
     }
 

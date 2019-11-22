@@ -181,7 +181,6 @@ public class AEFragmentUtils {
 
     public static void load(String var0, AEFragmentUtils.AEFragmentListener var1) throws InvalidArgumentException {
         FileInputStream var2 = null;
-
         try {
             var2 = new FileInputStream(var0);
             load((InputStream)var2, var1);
@@ -189,8 +188,9 @@ public class AEFragmentUtils {
             if (var1 != null) {
                 var1.onLoadFailed(VirtualVideo.RESULT_CORE_ERROR_UNKNOWN, var4.getMessage());
             }
-        }
+        } catch (Exception ignored) {
 
+        }
     }
 
     private static void This(Map<String, neww> var0, List<bytee> var1, intt var2, float var3, float var4) {

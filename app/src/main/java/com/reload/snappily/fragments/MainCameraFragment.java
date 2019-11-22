@@ -226,7 +226,7 @@ public class MainCameraFragment extends Fragment {
                     @Override
                     public void onTapClick(View v) {
                         v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
-                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.amazon.com/dp/B081CX778L/ref=cm_sw_r_wa_awd_xs_AirZDbYZ2EHZG")));
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.amazon.com/dp/B081CX778L/ref=cm_sw_r_wa_awd_xs_AirZDbYZ2EHZG")));
 
                     }
                 });
@@ -260,7 +260,7 @@ public class MainCameraFragment extends Fragment {
                     @Override
                     public void onTapClick(View v) {
                         v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
-                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/snappily-pro-video-status-maker/com.reload.snappily")));
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/snappily-pro-video-status-maker/com.reload.snappily")));
                     }
                 });
 
@@ -268,7 +268,7 @@ public class MainCameraFragment extends Fragment {
                     @Override
                     public void onTapClick(View v) {
                         v.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
-                        MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/snappily-pro-video-status-maker/com.reload.snappily")));
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://apkpure.com/snappily-pro-video-status-maker/com.reload.snappily")));
                     }
                 });
             }
