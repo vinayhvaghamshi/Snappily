@@ -346,24 +346,20 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <RelativeLayout
+    <android.widget.ProgressBar
+        android:id="@+id/uProgressBarHorizontalFullScreenVideoView"
+        style="@style/WidgetProgressBarHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="0.05dp"
+        android:layout_height="0.5dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:alpha="0.3"
+        android:foregroundGravity="center"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateOnly="true"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <ProgressBar
-            android:id="@+id/uProgressBarHorizontalFullScreenVideoView"
-            style="@style/WidgetProgressBarHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="0.05dp"
-            android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
-            android:foregroundGravity="center"
-            android:indeterminate="true"
-            android:indeterminateBehavior="repeat"
-            android:indeterminateOnly="true"
-            android:visibility="gone" />
-    </RelativeLayout>
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

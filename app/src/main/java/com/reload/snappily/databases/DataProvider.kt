@@ -3,6 +3,7 @@ package com.reload.snappily.databases
 import ai.api.model.AIResponse
 import android.annotation.SuppressLint
 import android.content.ContentValues
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import com.google.gson.Gson
@@ -22,7 +23,7 @@ import com.google.gson.reflect.TypeToken
 /*
  * Created by Administer on 24 December 2018.
  *
- * Copyright (C) 2018 Reload Inc.
+ * Copyright (C) 2018 Reload Incursor!!.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -69,86 +70,91 @@ class DataProvider {
         getDatabaseHelper()
     }
 
+    private var cursor: Cursor? = null
     private val hashTag: String? = "DataProvider"
 
     @SuppressLint("Recycle")
     private fun getDatabaseHelper() {
         objDatabaseHelper()
 
-        val sql = "SELECT * FROM messages WHERE key_remote_jid=='$key_from_remote_jid'"
+        try {
+            val sql = "SELECT * FROM messages WHERE key_remote_jid=='$key_from_remote_jid'"
 
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            Log.d(hashTag, "No record found from @MESSAGES")
-        } else {
-            while (c.moveToNext()) {
-                val messageItem = AppMessages()
-                messageItem.key_remote_jid = c.getString(1)
-                messageItem.key_from_me = c.getInt(2)
-                messageItem.key_id = c.getString(3)
-                messageItem.status = c.getInt(4)
-                messageItem.needs_push = c.getInt(5)
-                messageItem.data = c.getString(6)
-                messageItem.message = c.getString(7)
-                messageItem.speak = c.getString(8)
-                messageItem.other_media_url_for_message = c.getString(9)
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
+                Log.d(hashTag, "No record found from @MESSAGES")
+            } else {
+                while (cursor!!.moveToNext()) {
+                    val messageItem = AppMessages()
+                    messageItem.key_remote_jid = cursor!!.getString(1)
+                    messageItem.key_from_me = cursor!!.getInt(2)
+                    messageItem.key_id = cursor!!.getString(3)
+                    messageItem.status = cursor!!.getInt(4)
+                    messageItem.needs_push = cursor!!.getInt(5)
+                    messageItem.data = cursor!!.getString(6)
+                    messageItem.message = cursor!!.getString(7)
+                    messageItem.speak = cursor!!.getString(8)
+                    messageItem.other_media_url_for_message = cursor!!.getString(9)
 
-                try {
-                    val otherMediaUrlForMessage = ArrayList<AppMessages.OtherMediaUrlForMessage>()
+                    try {
+                        val otherMediaUrlForMessage = ArrayList<AppMessages.OtherMediaUrlForMessage>()
 
-                    val jsonArray = JSONArray(messageItem.other_media_url_for_message)
-                    for (i in 0 until jsonArray.length()) {
+                        val jsonArray = JSONArray(messageItem.other_media_url_for_message)
+                        for (i in 0 until jsonArray.length()) {
+                            val mediaUrlForMessage = AppMessages.OtherMediaUrlForMessage()
+                            val jsonObject = jsonArray.getJSONObject(i)
+                            mediaUrlForMessage.media_url = jsonObject.getString("media_url")
+                            mediaUrlForMessage.media_base_url = jsonObject.getString("media_base_url")
+                            mediaUrlForMessage.media_sort_url = jsonObject.getString("media_sort_url")
+                            mediaUrlForMessage.media_thumbnail_url = jsonObject.getString("media_thumbnail_url")
+                            mediaUrlForMessage.media_mime_type = jsonObject.getString("media_mime_type")
+                            mediaUrlForMessage.media_mime_type_int = jsonObject.getInt("media_mime_type_int")
+                            mediaUrlForMessage.size = jsonObject.getInt("size")
+                            mediaUrlForMessage.type = jsonObject.getInt("type")
+
+                            otherMediaUrlForMessage.add(mediaUrlForMessage)
+                        }
+                        messageItem.otherMediaUrlForMessage = otherMediaUrlForMessage
+
+                    } catch (e: Exception) {
+                        val otherMediaUrlForMessage = ArrayList<AppMessages.OtherMediaUrlForMessage>()
+
                         val mediaUrlForMessage = AppMessages.OtherMediaUrlForMessage()
-                        val jsonObject = jsonArray.getJSONObject(i)
-                        mediaUrlForMessage.media_url = jsonObject.getString("media_url")
-                        mediaUrlForMessage.media_base_url = jsonObject.getString("media_base_url")
-                        mediaUrlForMessage.media_sort_url = jsonObject.getString("media_sort_url")
-                        mediaUrlForMessage.media_thumbnail_url = jsonObject.getString("media_thumbnail_url")
-                        mediaUrlForMessage.media_mime_type = jsonObject.getString("media_mime_type")
-                        mediaUrlForMessage.media_mime_type_int = jsonObject.getInt("media_mime_type_int")
-                        mediaUrlForMessage.size = jsonObject.getInt("size")
-                        mediaUrlForMessage.type = jsonObject.getInt("type")
-
+                        mediaUrlForMessage.media_url = "media_url"
+                        mediaUrlForMessage.media_base_url = "media_base_url"
+                        mediaUrlForMessage.media_sort_url = "media_sort_url"
+                        mediaUrlForMessage.media_thumbnail_url = "media_thumbnail_url"
+                        mediaUrlForMessage.media_mime_type = "media_mime_type"
+                        mediaUrlForMessage.media_mime_type_int = 0
+                        mediaUrlForMessage.size = 201
+                        mediaUrlForMessage.type = AppConfig.message_for_multiple_picture_western_item_ads
                         otherMediaUrlForMessage.add(mediaUrlForMessage)
+
+                        messageItem.otherMediaUrlForMessage = otherMediaUrlForMessage
+
+                        e.printStackTrace()
                     }
-                    messageItem.otherMediaUrlForMessage = otherMediaUrlForMessage
 
-                } catch (e: Exception) {
-                    val otherMediaUrlForMessage = ArrayList<AppMessages.OtherMediaUrlForMessage>()
+                    messageItem.media_url = cursor!!.getString(10)
+                    messageItem.media_base_url = cursor!!.getString(11)
+                    messageItem.media_sort_url = cursor!!.getString(12)
+                    messageItem.media_thumbnail_url = cursor!!.getString(13)
+                    messageItem.media_mime_type = cursor!!.getString(14)
+                    messageItem.media_mime_type_int = cursor!!.getInt(15)
+                    messageItem.size = cursor!!.getInt(16)
+                    messageItem.timestamp = cursor!!.getString(17)
+                    messageItem.place_id = cursor!!.getString(18)
+                    messageItem.latitude = cursor!!.getDouble(19)
+                    messageItem.longitude = cursor!!.getDouble(20)
+                    messageItem.type = cursor!!.getInt(21)
 
-                    val mediaUrlForMessage = AppMessages.OtherMediaUrlForMessage()
-                    mediaUrlForMessage.media_url = "media_url"
-                    mediaUrlForMessage.media_base_url = "media_base_url"
-                    mediaUrlForMessage.media_sort_url = "media_sort_url"
-                    mediaUrlForMessage.media_thumbnail_url = "media_thumbnail_url"
-                    mediaUrlForMessage.media_mime_type = "media_mime_type"
-                    mediaUrlForMessage.media_mime_type_int = 0
-                    mediaUrlForMessage.size = 201
-                    mediaUrlForMessage.type = AppConfig.message_for_multiple_picture_western_item_ads
-                    otherMediaUrlForMessage.add(mediaUrlForMessage)
-
-                    messageItem.otherMediaUrlForMessage = otherMediaUrlForMessage
-
-                    e.printStackTrace()
+//                Log.d(hashTag, messageItem.data + " AND " + cursor!!.getString(4))
+                    ListOfMessages.add(messageItem)
                 }
-
-                messageItem.media_url = c.getString(10)
-                messageItem.media_base_url = c.getString(11)
-                messageItem.media_sort_url = c.getString(12)
-                messageItem.media_thumbnail_url = c.getString(13)
-                messageItem.media_mime_type = c.getString(14)
-                messageItem.media_mime_type_int = c.getInt(15)
-                messageItem.size = c.getInt(16)
-                messageItem.timestamp = c.getString(17)
-                messageItem.place_id = c.getString(18)
-                messageItem.latitude = c.getDouble(19)
-                messageItem.longitude = c.getDouble(20)
-                messageItem.type = c.getInt(21)
-
-//                Log.d(hashTag, messageItem.data + " AND " + c.getString(4))
-                ListOfMessages.add(messageItem)
             }
+        } finally {
+            cursor!!.close()
         }
     }
 
@@ -406,17 +412,24 @@ class DataProvider {
         val tempBestWishesPostResults = ArrayList<BestWishesPost.Result>()
 
         objDatabaseHelper()
-        val sql = "SELECT * FROM best_wishes_post_local"
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            Log.d(hashTag, "No record found from @best_wishes_post_local")
-        } else {
-            while (c.moveToNext()) {
-                return Gson().fromJson(c.getString(2), object : TypeToken<ArrayList<BestWishesPost.Result>>() {
-                }.type)
+
+        try {
+            val sql = "SELECT * FROM best_wishes_post_local"
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
+                Log.d(hashTag, "No record found from @best_wishes_post_local")
+            } else {
+                while (cursor!!.moveToNext()) {
+                    return Gson().fromJson(cursor!!.getString(2), object : TypeToken<ArrayList<BestWishesPost.Result>>() {
+                    }.type)
+                }
             }
+        } finally {
+            cursor!!.close();
         }
+
+
 
         return tempBestWishesPostResults
     }
@@ -431,16 +444,21 @@ class DataProvider {
         val tempGalleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
 
         objDatabaseHelper()
-        val sql = "SELECT * FROM gallery_wishes_post_local"
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            Log.d(hashTag, "No record found from @gallery_wishes_post_local")
-        } else {
-            while (c.moveToNext()) {
-                return Gson().fromJson(c.getString(2), object : TypeToken<ArrayList<GalleryWishesPost.Result>>() {
-                }.type)
+
+        try {
+            val sql = "SELECT * FROM gallery_wishes_post_local"
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
+                Log.d(hashTag, "No record found from @gallery_wishes_post_local")
+            } else {
+                while (cursor!!.moveToNext()) {
+                    return Gson().fromJson(cursor!!.getString(2), object : TypeToken<ArrayList<GalleryWishesPost.Result>>() {
+                    }.type)
+                }
             }
+        } finally {
+            cursor!!.close()
         }
 
         return tempGalleryPostArrayList
@@ -454,29 +472,34 @@ class DataProvider {
 
     fun setRecordForBestWishesPostFromDatabaseHelper(appPost: BestWishesPost.Result) {
         objDatabaseHelper()
-        val sql = "SELECT * FROM best_wishes_post WHERE post_id=" + appPost._id
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            val row = ContentValues()
-            row.put("post_id", appPost._id)
-            if (appPost.is_liked) {
-                row.put("post_id_value", 1)
-            } else {
-                row.put("post_id_value", 0)
-            }
-            uMyDatabase.insert("best_wishes_post", null, row)
-        } else {
-            while (c.moveToNext()) {
+        try {
+            val sql = "SELECT * FROM best_wishes_post WHERE post_id=" + appPost._id
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
                 val row = ContentValues()
+                row.put("post_id", appPost._id)
                 if (appPost.is_liked) {
                     row.put("post_id_value", 1)
                 } else {
                     row.put("post_id_value", 0)
                 }
-                uMyDatabase.update("best_wishes_post", row, "post_id=" + appPost._id, null)
+                uMyDatabase.insert("best_wishes_post", null, row)
+            } else {
+                while (cursor!!.moveToNext()) {
+                    val row = ContentValues()
+                    if (appPost.is_liked) {
+                        row.put("post_id_value", 1)
+                    } else {
+                        row.put("post_id_value", 0)
+                    }
+                    uMyDatabase.update("best_wishes_post", row, "post_id=" + appPost._id, null)
+                }
             }
+        } finally {
+            cursor!!.close();
         }
+
     }
 
     @SuppressLint("UseSparseArrays")
@@ -486,14 +509,19 @@ class DataProvider {
 
         objDatabaseHelper()
         val sql = "SELECT * FROM best_wishes_post"
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            Log.d(hashTag, "No record found from @DOWNLOAD")
-        } else {
-            while (c.moveToNext()) {
-                returnHashMap[c.getLong(1)] = c.getInt(2)
+
+        try {
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
+                Log.d(hashTag, "No record found from @DOWNLOAD")
+            } else {
+                while (cursor!!.moveToNext()) {
+                    returnHashMap[cursor!!.getLong(1)] = cursor!!.getInt(2)
+                }
             }
+        } finally {
+            cursor!!.close()
         }
 
         return returnHashMap
@@ -501,28 +529,32 @@ class DataProvider {
 
     fun setRecordForGalleryWishesPostFromDatabaseHelper(result: GalleryWishesPost.Result) {
         objDatabaseHelper()
-        val sql = "SELECT * FROM gallery_wishes_post WHERE post_id=" + result._id
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            val row = ContentValues()
-            row.put("post_id", result._id)
-            if (result.is_liked) {
-                row.put("post_id_value", 1)
-            } else {
-                row.put("post_id_value", 0)
-            }
-            uMyDatabase.insert("gallery_wishes_post", null, row)
-        } else {
-            while (c.moveToNext()) {
+        try {
+            val sql = "SELECT * FROM gallery_wishes_post WHERE post_id=" + result._id
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
                 val row = ContentValues()
+                row.put("post_id", result._id)
                 if (result.is_liked) {
                     row.put("post_id_value", 1)
                 } else {
                     row.put("post_id_value", 0)
                 }
-                uMyDatabase.update("gallery_wishes_post", row, "post_id=" + result._id, null);
+                uMyDatabase.insert("gallery_wishes_post", null, row)
+            } else {
+                while (cursor!!.moveToNext()) {
+                    val row = ContentValues()
+                    if (result.is_liked) {
+                        row.put("post_id_value", 1)
+                    } else {
+                        row.put("post_id_value", 0)
+                    }
+                    uMyDatabase.update("gallery_wishes_post", row, "post_id=" + result._id, null);
+                }
             }
+        } finally {
+            cursor!!.close();
         }
     }
 
@@ -533,14 +565,18 @@ class DataProvider {
 
         objDatabaseHelper()
         val sql = "SELECT * FROM gallery_wishes_post"
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            Log.d(hashTag, "No record found from @DOWNLOAD")
-        } else {
-            while (c.moveToNext()) {
-                returnHashMap[c.getLong(1)] = c.getInt(2);
+        try {
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
+                Log.d(hashTag, "No record found from @DOWNLOAD")
+            } else {
+                while (cursor!!.moveToNext()) {
+                    returnHashMap[cursor!!.getLong(1)] = cursor!!.getInt(2);
+                }
             }
+        } finally {
+            cursor!!.close()
         }
 
         return returnHashMap
@@ -549,41 +585,46 @@ class DataProvider {
     fun getDataForDownloadedFromDatabaseHelper() {
         objDatabaseHelper()
 
-        val sql = "SELECT * FROM download ORDER BY _id DESC"
+        try {
 
-        @SuppressLint("Recycle")
-        val c = uMyDatabase.rawQuery(sql, null)
-        if (c.count == 0) {
-            Log.d(hashTag, "No record found from @DOWNLOAD")
-            val appDownload = AppDownload()
-            appDownload._id = 0
-            appDownload.data = ""
-            appDownload.type = AppConfig.post_board_downloaded_not_downloaded_any
-            ListOfDownloads.add(appDownload)
-        } else {
-            while (c.moveToNext()) {
+            val sql = "SELECT * FROM download ORDER BY _id DESC"
+
+            @SuppressLint("Recycle")
+            cursor = uMyDatabase.rawQuery(sql, null)
+            if (cursor!!.count == 0) {
+                Log.d(hashTag, "No record found from @DOWNLOAD")
                 val appDownload = AppDownload()
-                appDownload._id = c.getInt(0)
-                appDownload.publisher_name = c.getString(1)
-                appDownload.publisher_for_what = c.getString(2)
-                appDownload.data = c.getString(3)
-                appDownload.message = c.getString(4)
-                appDownload.media_url = c.getString(5)
-                appDownload.media_mime_type = c.getString(6)
-                appDownload.media_mime_type_int = c.getInt(7)
-                appDownload.time_stamp = c.getString(8)
-                appDownload.width = c.getInt(9)
-                appDownload.height = c.getInt(10)
-                appDownload.status = c.getInt(11)
-                appDownload.type = c.getInt(12)
+                appDownload._id = 0
+                appDownload.data = ""
+                appDownload.type = AppConfig.post_board_downloaded_not_downloaded_any
+                ListOfDownloads.add(appDownload)
+            } else {
+                while (cursor!!.moveToNext()) {
+                    val appDownload = AppDownload()
+                    appDownload._id = cursor!!.getInt(0)
+                    appDownload.publisher_name = cursor!!.getString(1)
+                    appDownload.publisher_for_what = cursor!!.getString(2)
+                    appDownload.data = cursor!!.getString(3)
+                    appDownload.message = cursor!!.getString(4)
+                    appDownload.media_url = cursor!!.getString(5)
+                    appDownload.media_mime_type = cursor!!.getString(6)
+                    appDownload.media_mime_type_int = cursor!!.getInt(7)
+                    appDownload.time_stamp = cursor!!.getString(8)
+                    appDownload.width = cursor!!.getInt(9)
+                    appDownload.height = cursor!!.getInt(10)
+                    appDownload.status = cursor!!.getInt(11)
+                    appDownload.type = cursor!!.getInt(12)
 
 //                Log.d(hashTag, appDownload.data + " AND " + appDownload.media_url)
+                    ListOfDownloads.add(appDownload)
+                }
+                val appDownload = AppDownload()
+                appDownload.data = ""
+                appDownload.type = AppConfig.post_board_downloaded_extra_bottom
                 ListOfDownloads.add(appDownload)
             }
-            val appDownload = AppDownload()
-            appDownload.data = ""
-            appDownload.type = AppConfig.post_board_downloaded_extra_bottom
-            ListOfDownloads.add(appDownload)
+        } finally {
+            cursor!!.close()
         }
     }
 

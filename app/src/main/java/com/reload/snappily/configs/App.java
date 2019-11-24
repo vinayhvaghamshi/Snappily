@@ -11,6 +11,7 @@ import androidx.emoji.bundled.BundledEmojiCompatConfig;
 import androidx.core.provider.FontRequest;
 
 import android.os.Environment;
+import android.os.StrictMode;
 import android.util.Log;
 
 import com.facebook.ads.AudienceNetworkAds;
@@ -18,6 +19,7 @@ import com.facebook.drawee.backends.pipeline.Fresco;
 import com.rd.veuisdk.MyCrashHandler;
 import com.rd.veuisdk.SdkEntry;
 import com.rd.veuisdk.manager.ChangeLanguageHelper;
+import com.reload.snappily.BuildConfig;
 import com.reload.snappily.R;
 import com.reload.snappily.core_of_snappily.FaceHandler;
 import com.reload.snappily.core_of_snappily.SdkHandler;
@@ -89,6 +91,15 @@ public class App extends Application {
 //        FacebookSdk.sdkInitialize(this);
         Fresco.initialize(this);
         AudienceNetworkAds.isInAdsProcess(this);
+
+        /*if (BuildConfig.DEBUG) {
+            StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
+                    .detectLeakedSqlLiteObjects()
+                    .detectLeakedClosableObjects()
+                    .penaltyLog()
+                    .penaltyDeath()
+                    .build());
+        }*/
     }
 
     private File getExternalFilesDirEx(Context context, String type) {

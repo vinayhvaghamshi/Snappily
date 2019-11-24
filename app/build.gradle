@@ -19,8 +19,8 @@ android {
         applicationId "com.reload.snappily"
         minSdkVersion 19
         targetSdkVersion 29
-        versionCode 29
-        versionName '2.2.9'
+        versionCode 31
+        versionName '2.3.1'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.config
         resConfigs "en"
@@ -30,9 +30,9 @@ android {
             abiFilters 'armeabi-v7a'
         }*/
 
-        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86_64'
+//        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86_64'
 //        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
-       // ndk.abiFilters 'armeabi-v7a'
+        ndk.abiFilters 'armeabi-v7a'
 
 //        ndk.abiFilters 'x86'
 
@@ -109,20 +109,20 @@ dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'com.squareup.retrofit2:retrofit:2.5.0'
     //For Firebase
-    implementation 'com.google.firebase:firebase-ads:18.2.0'
+    implementation 'com.google.firebase:firebase-ads:18.3.0'
 //    implementation 'com.google.android.gms:play-services-ads:15.0.1'
 //    implementation 'com.google.firebase:firebase-ads:18.1.1'
 //    implementation 'com.google.android.gms:play-services-ads:18.1.1'
 
-    implementation 'com.google.firebase:firebase-messaging:20.0.0'
-    implementation 'com.google.firebase:firebase-core:17.2.0'
+    implementation 'com.google.firebase:firebase-messaging:20.0.1'
+    implementation 'com.google.firebase:firebase-core:17.2.1'
     implementation 'com.firebase:firebase-jobdispatcher:0.8.5'
 
-    implementation 'com.google.firebase:firebase-auth:19.1.0'
+    implementation 'com.google.firebase:firebase-auth:19.2.0'
     implementation 'com.google.android.gms:play-services-auth:17.0.0'
     implementation 'com.firebaseui:firebase-ui-auth:4.3.2'
 
-    implementation 'com.google.firebase:firebase-database:19.1.0'
+    implementation 'com.google.firebase:firebase-database:19.2.0'
     implementation 'com.firebaseui:firebase-ui-database:3.3.1'
     implementation 'com.google.firebase:firebase-storage:19.1.0'
 

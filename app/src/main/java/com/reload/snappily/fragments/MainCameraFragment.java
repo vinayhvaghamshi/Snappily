@@ -1,9 +1,5 @@
 package com.reload.snappily.fragments;
 
-import android.content.ActivityNotFoundException;
-import android.content.ComponentName;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -34,7 +30,6 @@ import android.os.SystemClock;
 import android.os.Build.VERSION;
 import android.provider.MediaStore.Images.Media;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -96,7 +91,6 @@ import com.rd.veuisdk.model.AudioMusicInfo;
 import com.rd.veuisdk.ui.GlTouchView;
 import com.rd.veuisdk.utils.bytee;
 import com.rd.veuisdk.utils.importt;
-import com.rd.veuisdk.utils.intt;
 import com.rd.veuisdk.utils.publicc;
 import com.rd.veuisdk.utils.returnn;
 import com.rd.veuisdk.utils.switchh;
@@ -104,19 +98,15 @@ import com.rd.veuisdk.utils.thisss;
 import com.reload.snappily.MainActivity;
 import com.reload.snappily.R;
 import com.reload.snappily.camera_music.MainCameraSelectMusicFragment;
-import com.reload.snappily.configs.App;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.configs.AppRegister;
-import com.reload.snappily.databases.DataProvider;
 import com.reload.snappily.libs.AdvTextView;
 import com.reload.snappily.services.Permissions;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
 import com.snappily.TempAppConfig;
 import com.snappily.call_backs.ResetCameraCallBacks;
-import com.snappily.call_backs.StoreVideoToLocalCallBacks;
 import com.snappily.core_of_snappily.StartVideoEditor;
-import com.snappily.models.AppDownload;
 
 import org.jetbrains.annotations.NotNull;
 
