@@ -15,6 +15,7 @@ import com.rd.recorder.AudioPlayer;
 import com.rd.veuisdk.R;
 import com.rd.veuisdk.RecorderActivity_1;
 import com.rd.veuisdk.utils.charr;
+import com.reload.snappily.MainActivity;
 import com.reload.snappily.fragments.MainCameraFragment;
 import com.snappily.MusicForMainCamera;
 import com.snappily.TempAppConfig;
@@ -28,12 +29,12 @@ public class AdapterSelectMusicForMainCamera extends RecyclerView.Adapter<Recycl
     private final String justName;
     private final Activity ourContext;
     private final MainCameraSelectMusicFragment mainCameraSelectMusicFragment;
-    private final MainCameraFragment recorderActivity_1;
+    private final MainActivity recorderActivity_1;
     private final AudioPlayer audioPlayer;
     private ArrayList<MusicForMainCamera> musicForMainCameraList;
 
     @NonNull
-    public static AdapterSelectMusicForMainCamera getInstance(MainCameraFragment recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
+    public static AdapterSelectMusicForMainCamera getInstance(MainActivity recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
         /*if (ourInstance == null) {
             synchronized (AdapterSelectMusicForMainCamera.class) {
                 ourInstance = new AdapterSelectMusicForMainCamera(mainCameraSelectMusicFragment,ourContext, justName);
@@ -42,7 +43,7 @@ public class AdapterSelectMusicForMainCamera extends RecyclerView.Adapter<Recycl
         return new AdapterSelectMusicForMainCamera(recorderActivity_1, mainCameraSelectMusicFragment, audioPlayer, ourContext, justName);
     }
 
-    private AdapterSelectMusicForMainCamera(MainCameraFragment recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
+    private AdapterSelectMusicForMainCamera(MainActivity recorderActivity_1, MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AudioPlayer audioPlayer, Activity ourContext, String justName) {
         this.recorderActivity_1 = recorderActivity_1;
         this.mainCameraSelectMusicFragment = mainCameraSelectMusicFragment;
         this.audioPlayer = audioPlayer;
@@ -121,7 +122,7 @@ public class AdapterSelectMusicForMainCamera extends RecyclerView.Adapter<Recycl
         }
 
         @SuppressLint("SetTextI18n")
-        private void onBindView(final MainCameraFragment recorderActivity_1, final MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AdapterSelectMusicForMainCamera adapterSelectMusicForMainCamera, final AudioPlayer audioPlayer, final ArrayList<MusicForMainCamera> musicForMainCameraList, final MusicForMainCamera musicForMainCamera, final int position) {
+        private void onBindView(final MainActivity recorderActivity_1, final MainCameraSelectMusicFragment mainCameraSelectMusicFragment, AdapterSelectMusicForMainCamera adapterSelectMusicForMainCamera, final AudioPlayer audioPlayer, final ArrayList<MusicForMainCamera> musicForMainCameraList, final MusicForMainCamera musicForMainCamera, final int position) {
             uTxtSelectMusicDuration.setText(charr.This(musicForMainCamera.duration) + "");
             uTxtSelectMusicName.setText(musicForMainCamera.musicName + "");
 

@@ -1391,7 +1391,7 @@ public class AllTypeOfViews {
                     }
 
                     mTempModel.forUpdateType = 1;
-                    MainActivity.mNavigationAdapter.notifyDataSetChanged();
+//                    MainActivity.mNavigationAdapter.notifyDataSetChanged();
 
                     if (mTempModel.status == AppConfig.navigation_home) {
 //                        MainActivity.ourContext.getSupportFragmentManager().popBackStack();
@@ -1403,7 +1403,7 @@ public class AllTypeOfViews {
                         fragmentTransaction.commit();
 
                     } else if (mTempModel.status == AppConfig.navigation_assistant) {
-                        blankFragment = AssistantFragment.newInstance("My Snappily", "9876543210", MainActivity.ourContext);
+                       /* blankFragment = AssistantFragment.newInstance("My Snappily", "9876543210", MainActivity.ourContext);
                         FragmentTransaction fragmentTransaction = MainActivity.ourContext.getSupportFragmentManager().beginTransaction();
 
                         fragmentTransaction.setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
@@ -1411,7 +1411,7 @@ public class AllTypeOfViews {
                         MainActivity.ourContext.getSupportFragmentManager().popBackStack();
                         fragmentTransaction.replace(R.id.uMainFragment, blankFragment, blankFragment.getTag());
                         fragmentTransaction.addToBackStack(null);
-                        fragmentTransaction.commit();
+                        fragmentTransaction.commit();*/
 
                         /*Animation animation = AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.editor_preview_slide_in);
                         MainActivity.mMainContainer.startAnimation(animation);
@@ -1521,7 +1521,7 @@ public class AllTypeOfViews {
                 public void onClick(DialogInterface dialog, int which) {
                     appNavigation.get(previousSelected).forUpdateType = 1;
                     mTempModel.forUpdateType = 0;
-                    MainActivity.mNavigationAdapter.notifyDataSetChanged();
+//                    MainActivity.mNavigationAdapter.notifyDataSetChanged();
 
                     dialog.dismiss();
                 }
@@ -1540,7 +1540,7 @@ public class AllTypeOfViews {
 
                     appNavigation.get(previousSelected).forUpdateType = 1;
                     mTempModel.forUpdateType = 0;
-                    MainActivity.mNavigationAdapter.notifyDataSetChanged();
+//                    MainActivity.mNavigationAdapter.notifyDataSetChanged();
 
                     MainActivity.ourContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(link + MainActivity.ourContext.getPackageName())));
                 }

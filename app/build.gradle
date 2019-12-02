@@ -31,8 +31,8 @@ android {
         }*/
 
 //        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86_64'
-//        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
-        ndk.abiFilters 'armeabi-v7a'
+        ndk.abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
+//        ndk.abiFilters 'armeabi-v7a'
 
 //        ndk.abiFilters 'x86'
 
@@ -162,4 +162,5 @@ dependencies {
 
     implementation 'com.github.castorflex.verticalviewpager:library:19.0.1'
     implementation 'cn.youngkaaa:yviewpager:0.4'
+    implementation "android.arch.lifecycle:extensions:1.1.1"
 }

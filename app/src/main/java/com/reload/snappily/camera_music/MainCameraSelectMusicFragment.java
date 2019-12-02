@@ -20,6 +20,7 @@ import com.rd.veuisdk.ifff.casee;
 import com.rd.veuisdk.model.breakk;
 import com.rd.veuisdk.model.nativee;
 import com.rd.veuisdk.model.thisss;
+import com.reload.snappily.MainActivity;
 import com.reload.snappily.fragments.MainCameraFragment;
 import com.snappily.MusicForMainCamera;
 import com.snappily.TempAppConfig;
@@ -30,9 +31,9 @@ import java.util.ArrayList;
 public class MainCameraSelectMusicFragment extends BottomSheetDialogFragment {
 
 //    private RecorderActivity_1 recorderActivity_1;
-    private MainCameraFragment mainCameraFragment;
+private MainActivity mainCameraFragment;
 
-    private MainCameraSelectMusicFragment(MainCameraFragment mainCameraFragment) {
+    private MainCameraSelectMusicFragment(MainActivity mainCameraFragment) {
         this.mainCameraFragment = mainCameraFragment;
     }
 
@@ -50,7 +51,7 @@ public class MainCameraSelectMusicFragment extends BottomSheetDialogFragment {
         setStyle(STYLE_NORMAL, R.style.SheetDialogMainCameraSelectMusicFragment);
     }
 
-    public static MainCameraSelectMusicFragment newInstance(MainCameraFragment mainCameraFragment, int i) {
+    public static MainCameraSelectMusicFragment newInstance(MainActivity mainCameraFragment, int i) {
         return new MainCameraSelectMusicFragment(mainCameraFragment);
     }
 

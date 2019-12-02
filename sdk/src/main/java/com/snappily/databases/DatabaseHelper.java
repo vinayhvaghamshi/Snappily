@@ -73,12 +73,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 7433278,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/QfJqJeqAz0_VIDEO_Chamma Chamma.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/QfJqJeqAz0_VIDEO_Chamma Chamma.jpg\",\n" +
                 "    \"message\": \"Chamma Chamma\uD83D\uDE18\uD83D\uDC93 \",\n" +
                 "    \"music_album_name\": \"Original music - Chamma Chamma\",\n" +
@@ -107,12 +107,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 2185756,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/3/madya-aanshoo-darad-na-asok-thakor-11659(FullScreen_Video_Status).mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/3/madya-aanshoo-darad-na-asok-thakor-11659(FullScreen_Video_Status).jpg\",\n" +
                 "    \"message\": \"Madya aanshoo\uD83D\uDE0D\uD83D\uDC96 darad na asok thakor \",\n" +
                 "    \"music_album_name\": \"Original music - Madya aanshoo darad na asok thakor \",\n" +
@@ -141,12 +141,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 2327822,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/NFdp3m9uU8_VIDEO_Dil De Diya Hai.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/NFdp3m9uU8_VIDEO_Dil De Diya Hai.jpg\",\n" +
                 "    \"message\": \"Dil De Diya\uD83D\uDE00 Hai \",\n" +
                 "    \"music_album_name\": \"Original music - Dil De Diya Hai\",\n" +
@@ -198,12 +198,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 4951830,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/oyP3JlE7Jb_VIDEO_Ladki Badi Anjani Hai.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/oyP3JlE7Jb_VIDEO_Ladki Badi Anjani Hai.jpg\",\n" +
                 "    \"message\": \"Ladki Badi Anjani Hai \",\n" +
                 "    \"music_album_name\": \"Original music - Ladki Badi Anjani Hai\",\n" +
@@ -232,12 +232,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 4717911,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/cTk5ScReMx_VIDEO_Mera Ishq.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/cTk5ScReMx_VIDEO_Mera Ishq.jpg\",\n" +
                 "    \"message\": \"Mera Ishq\uD83D\uDE0E\uD83D\uDC8F\uD83D\uDE18\uD83D\uDC95\uD83D\uDC93 \",\n" +
                 "    \"music_album_name\": \"Original music - Mera Ishq\",\n" +
@@ -266,12 +266,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 1236516,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/3/meri-jaan-meri-dilbar-11588(FullScreen_Video_Status).mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/3/meri-jaan-meri-dilbar-11588(FullScreen_Video_Status).jpg\",\n" +
                 "    \"message\": \"Meri jaan\uD83D\uDE0E\uD83D\uDC8F\uD83D\uDE18\uD83D\uDC95\uD83D\uDC93 meri\uD83D\uDE0E dilbar \",\n" +
                 "    \"music_album_name\": \"Original music - Meri jaan meri dilbar \",\n" +
@@ -300,12 +300,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 2548245,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/m2yAeyflyH_VIDEO_Kati Jeher Hai.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/m2yAeyflyH_VIDEO_Kati Jeher Hai.jpg\",\n" +
                 "    \"message\": \"Kati\uD83D\uDE00 Jeher\uD83D\uDE18\uD83D\uDC93 Hai\uD83D\uDE00\uD83D\uDE0D\uD83D\uDE02\uD83D\uDE04\uD83D\uDE05 \",\n" +
                 "    \"music_album_name\": \"Original music - Kati Jeher Hai\",\n" +
@@ -357,12 +357,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 3125464,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/KH27KcXX60_VIDEO_Aye Khuda Tune Mohabbat.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/KH27KcXX60_VIDEO_Aye Khuda Tune Mohabbat.jpg\",\n" +
                 "    \"message\": \"Aye Khuda Tune Mohabbat\uD83D\uDE18\uD83D\uDC83 \",\n" +
                 "    \"music_album_name\": \"Original music - Aye Khuda Tune Mohabbat\",\n" +
@@ -391,12 +391,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 4266845,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/3/tere-bina-beswaadi-beswaadi-11453(FullScreen_Video_Status).mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/3/tere-bina-beswaadi-beswaadi-11453(FullScreen_Video_Status).jpg\",\n" +
                 "    \"message\": \"Tere\uD83D\uDE0D\uD83D\uDC96 bina beswaadi\uD83D\uDE00 beswaadi \",\n" +
                 "    \"music_album_name\": \"Original music - Tere bina beswaadi beswaadi \",\n" +
@@ -425,12 +425,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 3341096,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/2/True Love.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/2/True Love.jpg\",\n" +
                 "    \"message\": \"True Love \",\n" +
                 "    \"music_album_name\": \"Original music - True Love\",\n" +
@@ -482,12 +482,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 3201289,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/f0LCsKYHcQ_VIDEO_Tik Tok Queen.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/f0LCsKYHcQ_VIDEO_Tik Tok Queen.jpg\",\n" +
                 "    \"message\": \"Tik Tok Queen\uD83E\uDD17\uD83D\uDC96\uD83E\uDD14 \",\n" +
                 "    \"music_album_name\": \"Original music - Tik Tok Queen\",\n" +
@@ -516,12 +516,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 4999308,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/rDw2MCMmRm_VIDEO_Mera Ishq.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/rDw2MCMmRm_VIDEO_Mera Ishq.jpg\",\n" +
                 "    \"message\": \"Mera Ishq \",\n" +
                 "    \"music_album_name\": \"Original music - Mera Ishq\",\n" +
@@ -550,12 +550,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 7290885,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/VdR5dbL8Nk_VIDEO_O Saki Saki.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/VdR5dbL8Nk_VIDEO_O Saki Saki.jpg\",\n" +
                 "    \"message\": \"O\uD83E\uDD17\uD83D\uDC96\uD83E\uDD14 Saki Saki \",\n" +
                 "    \"music_album_name\": \"Original music - O Saki Saki\",\n" +
@@ -607,12 +607,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 4076371,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/gallerywishes/1/qw7o8Frdr5_VIDEO_Surili Akhiyon Wale.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/gallerywishes/1/qw7o8Frdr5_VIDEO_Surili Akhiyon Wale.jpg\",\n" +
                 "    \"message\": \"Surili Akhiyon Wale\uD83D\uDE0D\uD83D\uDC96 \",\n" +
                 "    \"music_album_name\": \"Original music - Surili Akhiyon Wale\",\n" +
@@ -643,12 +643,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 987539,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Hamari Kami.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Hamari Kami.jpg\",\n" +
                 "    \"message\": \"Hamari Kami\uD83D\uDE00 \",\n" +
                 "    \"music_album_name\": \"Original music - Hamari Kami\",\n" +
@@ -738,12 +738,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 2087493,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Meri Wali Sardarni - Female.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Meri Wali Sardarni - Female.jpg\",\n" +
                 "    \"message\": \"Meri Wali\uD83D\uDE18\uD83D\uDC83 Sardarni\uD83D\uDE07\uD83D\uDC95\uD83D\uDC93 -\uD83D\uDE18\uD83D\uDC83 Female \",\n" +
                 "    \"music_album_name\": \"Original music - Meri Wali Sardarni - Female\",\n" +
@@ -833,12 +833,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 1691816,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Reply To Vaaste.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Reply To Vaaste.jpg\",\n" +
                 "    \"message\": \"Reply To Vaaste \",\n" +
                 "    \"music_album_name\": \"Original music - Reply To Vaaste\",\n" +
@@ -950,12 +950,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 1682286,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Wo Pyaar Tha - Shayari.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Wo Pyaar Tha - Shayari.jpg\",\n" +
                 "    \"message\": \"Wo\uD83D\uDE00\uD83D\uDE0D\uD83D\uDE02\uD83D\uDE04\uD83D\uDE05 Pyaar Tha\uD83D\uDE0E\uD83D\uDC8F\uD83D\uDE18\uD83D\uDC95\uD83D\uDC93 - Shayari \",\n" +
                 "    \"music_album_name\": \"Original music - Wo Pyaar Tha - Shayari\",\n" +
@@ -1118,12 +1118,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 4188659,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Good Bye.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Good Bye.jpg\",\n" +
                 "    \"message\": \"Good Bye \",\n" +
                 "    \"music_album_name\": \"Original music - Good Bye\",\n" +
@@ -1213,12 +1213,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 2189419,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Soniyo - Cover.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Soniyo - Cover.jpg\",\n" +
                 "    \"message\": \"Soniyo -\uD83E\uDD17\uD83D\uDC96\uD83E\uDD14 Cover \",\n" +
                 "    \"music_album_name\": \"Original music - Soniyo - Cover\",\n" +
@@ -1308,12 +1308,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 2302462,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Miss You Status.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Miss You Status.jpg\",\n" +
                 "    \"message\": \"Miss You Status \",\n" +
                 "    \"music_album_name\": \"Original music - Miss You Status\",\n" +
@@ -1487,12 +1487,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 2038687,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Shayari For Boys.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Shayari For Boys.jpg\",\n" +
                 "    \"message\": \"Shayari\uD83D\uDE07\uD83D\uDC95\uD83D\uDC93 For\uD83D\uDE00 Boys \",\n" +
                 "    \"music_album_name\": \"Original music - Shayari For Boys\",\n" +
@@ -1582,12 +1582,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 8307076,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/aVaDZ5yk8F_VIDEO_Yeh Mumkin To Nahi.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/aVaDZ5yk8F_VIDEO_Yeh Mumkin To Nahi.jpg\",\n" +
                 "    \"message\": \"Yeh Mumkin\uD83D\uDE07\uD83D\uDC95\uD83D\uDC93 To Nahi \",\n" +
                 "    \"music_album_name\": \"Original music - Yeh Mumkin To Nahi\",\n" +
@@ -1677,12 +1677,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "    \"is_like_updated\": false,\n" +
                 "    \"is_liked\": false,\n" +
                 "    \"is_share_updated\": false,\n" +
-                "    \"media_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_file_size\": 1662899,\n" +
                 "    \"media_mime_type\": \".mp4\",\n" +
                 "    \"media_mime_type_int\": 111,\n" +
                 "    \"media_short_url\": \"openapi/based/video/bestwishes/1/Teri Muskurahat Hai.mp4\",\n" +
-                "    \"media_thumbnail_base_url\": \"http://18.222.225.148/\",\n" +
+                "    \"media_thumbnail_base_url\": \"http://13.59.220.180/\",\n" +
                 "    \"media_thumbnail_short_url\": \"openapi/based/image/bestwishes/1/Teri Muskurahat Hai.jpg\",\n" +
                 "    \"message\": \"Teri\uD83D\uDE0E Muskurahat Hai\uD83D\uDE00 \",\n" +
                 "    \"music_album_name\": \"Original music - Teri Muskurahat Hai\",\n" +

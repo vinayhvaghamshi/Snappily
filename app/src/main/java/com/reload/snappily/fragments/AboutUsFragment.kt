@@ -73,9 +73,9 @@ class AboutUsFragment : androidx.fragment.app.Fragment {
         super.onViewCreated(view, savedInstanceState)
 
         val mToolbar = view.findViewById<View>(R.id.toolbar) as Toolbar
-        val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
-        MainActivity.drawer.addDrawerListener(toggle)
-        toggle.syncState()
+        /* val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
+         MainActivity.drawer.addDrawerListener(toggle)
+         toggle.syncState()*/
 
         val uTxtVersionCode = view.findViewById(R.id.uTxtVersionCode) as TextView
         uTxtVersionCode.text = "Version " + BuildConfig.VERSION_NAME
@@ -99,12 +99,12 @@ class AboutUsFragment : androidx.fragment.app.Fragment {
 
         val uContact_us = view.findViewById(R.id.uContact_us) as androidx.cardview.widget.CardView
         uContact_us.setOnClickListener {
-            val blankFragment = ContactUsFragment.newInstance("Assistant", "9067200660", MainActivity.ourContext)
+            /*val blankFragment = ContactUsFragment.newInstance("Assistant", "9067200660", MainActivity.ourContext)
             val fragmentTransaction = MainActivity.ourContext.supportFragmentManager.beginTransaction()
 //            MainActivity.ourContext.supportFragmentManager.popBackStack()
             fragmentTransaction.replace(R.id.uMainFragment, blankFragment, blankFragment.getTag())
             fragmentTransaction.addToBackStack(null)
-            fragmentTransaction.commit()
+            fragmentTransaction.commit()*/
         }
 
         val uPrivacy_policy = view.findViewById(R.id.uPrivacy_policy) as androidx.cardview.widget.CardView

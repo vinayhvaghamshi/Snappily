@@ -43,6 +43,7 @@ import com.reload.snappily.R;
 import com.reload.snappily.connections.RetrofitConnection;
 import com.reload.snappily.libs.AdvTextView;
 import com.reload.snappily.libs.AdvTextViewUtils;
+import com.reload.snappily.libs.FullScreenViewPager;
 import com.reload.snappily.libs.OnTapListener;
 import com.reload.snappily.models.AppFullScreenTypeOfView;
 import com.reload.snappily.models.AppMessageSuggestion;
@@ -51,6 +52,7 @@ import com.reload.snappily.models.GalleryWishesPost;
 import com.reload.snappily.session.SessionManager;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -264,6 +266,9 @@ public class AppConfig {
     public static final String KEY_EMAIL = "KEY_EMAIL";
     public static final String KEY_USER_UID = "KEY_USER_UID";
     public static final String KEY_PHOTO_URL = "KEY_PHOTO_URL";
+
+    @Nullable
+    public static FullScreenViewPager viewPager;
 
     public static void startLoginForMainActivity() {
         @SuppressLint("InflateParams")

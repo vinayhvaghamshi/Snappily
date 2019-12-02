@@ -87,97 +87,97 @@ class BlankFragment : androidx.fragment.app.Fragment {
 
     private lateinit var mToolbar: Toolbar
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    /* override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+         super.onViewCreated(view, savedInstanceState)
 
-        mToolbar = view.findViewById<View>(R.id.toolbar) as Toolbar
-        val drawer = MainActivity.ourContext.findViewById<View>(R.id.drawer_layout) as androidx.drawerlayout.widget.DrawerLayout
-        val toggle = ActionBarDrawerToggle(MainActivity.ourContext, drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
-        drawer.addDrawerListener(toggle)
-        toggle.syncState()
+         mToolbar = view.findViewById<View>(R.id.toolbar) as Toolbar
+         val drawer = MainActivity.ourContext.findViewById<View>(R.id.drawer_layout) as androidx.drawerlayout.widget.DrawerLayout
+         val toggle = ActionBarDrawerToggle(MainActivity.ourContext, drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
+         drawer.addDrawerListener(toggle)
+         toggle.syncState()
 
-        mAppBarLayoutForMainPostBoard = view.findViewById<View>(R.id.uAppBarLayoutForMainPostBoard) as AppBarLayout
+         mAppBarLayoutForMainPostBoard = view.findViewById<View>(R.id.uAppBarLayoutForMainPostBoard) as AppBarLayout
 
-        mTabLayoutForPost = view.findViewById<View>(R.id.uTabLayoutForPost) as TabLayout
+         mTabLayoutForPost = view.findViewById<View>(R.id.uTabLayoutForPost) as TabLayout
 
-        mViewPagerForPost = view.findViewById<View>(R.id.uViewPagerForPost) as androidx.viewpager.widget.ViewPager
+         mViewPagerForPost = view.findViewById<View>(R.id.uViewPagerForPost) as androidx.viewpager.widget.ViewPager
 
-        initView()
+         initView()
 
-        view.viewTreeObserver.addOnWindowFocusChangeListener {
-            if (!it) return@addOnWindowFocusChangeListener
-            if (params != null) return@addOnWindowFocusChangeListener
+         view.viewTreeObserver.addOnWindowFocusChangeListener {
+             if (!it) return@addOnWindowFocusChangeListener
+             if (params != null) return@addOnWindowFocusChangeListener
 
-            params = mTabLayoutForPost.layoutParams as? CollapsingToolbarLayout.LayoutParams
-            originalBottom = params?.bottomMargin ?: 0
-            collapsedTop = -mAppBarLayoutForMainPostBoard.totalScrollRange
-            pinDistance = -mTabLayoutForPost.top + 100
-        }
+             params = mTabLayoutForPost.layoutParams as? CollapsingToolbarLayout.LayoutParams
+             originalBottom = params?.bottomMargin ?: 0
+             collapsedTop = -mAppBarLayoutForMainPostBoard.totalScrollRange
+             pinDistance = -mTabLayoutForPost.top + 100
+         }
 
-        val uFabAddNewPost = view.findViewById<View>(R.id.uFabAddNewPost) as FloatingActionButton
-        uFabAddNewPost.setOnClickListener {
-            val gp1 = AppPosts()
-            gp1._id = 1
-            gp1.reference_key = ""
-            gp1.data = "fweewt"
-            gp1.message = "Message"
-            gp1.media_thumbnail_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
-//            gp1.media_thumbnail_url = "http://hips.telemerge.services/e_videos/How%20Digital%20Marketing%20Will%20Change%20in%202019.mp4"
-            gp1.media_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
-            gp1.media_base_url = "https://www.gettyimages.in/"
-            gp1.media_sort_url = "gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
-            gp1.media_mime_type_int = AppConfig.media_mime_type_jpg
-            gp1.media_mime_type = ".jpg"
+         val uFabAddNewPost = view.findViewById<View>(R.id.uFabAddNewPost) as FloatingActionButton
+         uFabAddNewPost.setOnClickListener {
+             val gp1 = AppPosts()
+             gp1._id = 1
+             gp1.reference_key = ""
+             gp1.data = "fweewt"
+             gp1.message = "Message"
+             gp1.media_thumbnail_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
+ //            gp1.media_thumbnail_url = "http://hips.telemerge.services/e_videos/How%20Digital%20Marketing%20Will%20Change%20in%202019.mp4"
+             gp1.media_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
+             gp1.media_base_url = "https://www.gettyimages.in/"
+             gp1.media_sort_url = "gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
+             gp1.media_mime_type_int = AppConfig.media_mime_type_jpg
+             gp1.media_mime_type = ".jpg"
 
-            val otherMediaUrl = OtherMediaUrl()
-            val ad = ArrayList<OtherMediaUrl>()
-            otherMediaUrl.media_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
-            otherMediaUrl.media_base_url = "https://www.gettyimages.in/"
-            otherMediaUrl.media_sort_url = "gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
-            otherMediaUrl.media_thumbnail_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
-            otherMediaUrl.media_mime_type_int = AppConfig.media_mime_type_jpg
-            otherMediaUrl.media_mime_type = ".jpg"
-            otherMediaUrl.size = 0
-            otherMediaUrl.count_downloads = 10
-            otherMediaUrl.count_likes = 20
-            otherMediaUrl.count_shares = 30
-            otherMediaUrl.count_comments = 40
-            otherMediaUrl.count_copies = 50
-            otherMediaUrl.type = AppConfig.POST_BOARD_TEXT_WITH_MULTIPLE_IMAGE_TYPE_ITEM
+             val otherMediaUrl = OtherMediaUrl()
+             val ad = ArrayList<OtherMediaUrl>()
+             otherMediaUrl.media_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
+             otherMediaUrl.media_base_url = "https://www.gettyimages.in/"
+             otherMediaUrl.media_sort_url = "gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
+             otherMediaUrl.media_thumbnail_url = "https://www.gettyimages.in/gi-resources/images/CreativeLandingPage/HP_Sept_24_2018/CR3_GettyImages-159018836.jpg"
+             otherMediaUrl.media_mime_type_int = AppConfig.media_mime_type_jpg
+             otherMediaUrl.media_mime_type = ".jpg"
+             otherMediaUrl.size = 0
+             otherMediaUrl.count_downloads = 10
+             otherMediaUrl.count_likes = 20
+             otherMediaUrl.count_shares = 30
+             otherMediaUrl.count_comments = 40
+             otherMediaUrl.count_copies = 50
+             otherMediaUrl.type = AppConfig.POST_BOARD_TEXT_WITH_MULTIPLE_IMAGE_TYPE_ITEM
 
-            ad.add(otherMediaUrl)
-            ad.add(otherMediaUrl)
-            ad.add(otherMediaUrl)
-            ad.add(otherMediaUrl)
-            ad.add(otherMediaUrl)
-            ad.add(otherMediaUrl)
-            ad.add(otherMediaUrl)
+             ad.add(otherMediaUrl)
+             ad.add(otherMediaUrl)
+             ad.add(otherMediaUrl)
+             ad.add(otherMediaUrl)
+             ad.add(otherMediaUrl)
+             ad.add(otherMediaUrl)
+             ad.add(otherMediaUrl)
 
-            gp1.other_media_url = ad
-            //                gp1.likes;
-            gp1.time_stamp = Date().time
-            gp1.date = Date().toString()
-            gp1.count_downloads = 10
-            gp1.count_likes = 20
-            gp1.count_shares = 30
-            gp1.count_comments = 40
-            gp1.count_copies = 50
-            gp1.height = 1200
-            gp1.width = 800
-            gp1.status = 1
-            gp1.type = AppConfig.POST_BOARD_TEXT_WITH_SINGLE_IMAGE_TYPE
-            gp1.order_by = -1 * Date().time
+             gp1.other_media_url = ad
+             //                gp1.likes;
+             gp1.time_stamp = Date().time
+             gp1.date = Date().toString()
+             gp1.count_downloads = 10
+             gp1.count_likes = 20
+             gp1.count_shares = 30
+             gp1.count_comments = 40
+             gp1.count_copies = 50
+             gp1.height = 1200
+             gp1.width = 800
+             gp1.status = 1
+             gp1.type = AppConfig.POST_BOARD_TEXT_WITH_SINGLE_IMAGE_TYPE
+             gp1.order_by = -1 * Date().time
 
-            FirebaseDatabase.getInstance().reference.child("BestWishes").ref.push().setValue(gp1) { error, reference ->
-                if (error == null) {
-                    Log.d(hashTag, reference.key + " and " + reference.ref)
-                    reference.ref.child("reference_key").setValue(reference.key.toString(), DatabaseReference.CompletionListener { _, _ -> })
-                } else {
-                    Log.d(hashTag, error.message + " AND " + error.toString())
-                }
-            }
-        }
-    }
+             FirebaseDatabase.getInstance().reference.child("BestWishes").ref.push().setValue(gp1) { error, reference ->
+                 if (error == null) {
+                     Log.d(hashTag, reference.key + " and " + reference.ref)
+                     reference.ref.child("reference_key").setValue(reference.key.toString(), DatabaseReference.CompletionListener { _, _ -> })
+                 } else {
+                     Log.d(hashTag, error.message + " AND " + error.toString())
+                 }
+             }
+         }
+     }*/
 
     private val hashTag = BlankFragment::class.java.simpleName
 

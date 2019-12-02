@@ -88,9 +88,9 @@ class TrendingFragment : Fragment {
         super.onViewCreated(view, savedInstanceState)
 
         val mToolbar = view.findViewById<View>(R.id.toolbar) as Toolbar
-        val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
-        MainActivity.drawer.addDrawerListener(toggle)
-        toggle.syncState()
+        /*val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
+        MainActivity.drawer.addDrawerListener(toggle)*/
+//        toggle.syncState()
 
         mRecyclerViewTrending = view.findViewById<View>(R.id.uRecyclerViewTrending) as androidx.recyclerview.widget.RecyclerView
         mSwipeRefreshLayoutForTrending = view.findViewById(R.id.uSwipeRefreshLayoutForTrending) as SwipeRefreshLayout

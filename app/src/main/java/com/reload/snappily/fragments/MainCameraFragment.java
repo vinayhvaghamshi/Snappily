@@ -101,6 +101,7 @@ import com.reload.snappily.camera_music.MainCameraSelectMusicFragment;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.configs.AppRegister;
 import com.reload.snappily.libs.AdvTextView;
+import com.reload.snappily.libs.constraintlayout.AdvConstraintLayout;
 import com.reload.snappily.services.Permissions;
 import com.snappily.MusicForMainCamera;
 import com.snappily.OnTapListener;
@@ -126,7 +127,7 @@ import static com.rd.veuisdk.SdkEntry.editMedia;
  */
 public class MainCameraFragment extends Fragment {
     @SuppressLint("StaticFieldLeak")
-    private static MainCameraFragment ourInstance;
+    public static MainCameraFragment ourInstance;
     private View inflaterView;
     private ConstraintLayout uConstraintLayoutForAllCameraPermission;
     private FrameLayout uFrameLayoutForCamera;
@@ -137,6 +138,9 @@ public class MainCameraFragment extends Fragment {
     private LinearLayout fuLayout_parent;
     private LinearLayout filter_parent_layout;
     private LinearLayout fuLayout;
+
+    public boolean mIsRecording;
+    public AdvConstraintLayout uAdvConstraintLayoutCameraDraggable;
 
     public MainCameraFragment() {
         // Required empty public constructor
@@ -187,6 +191,8 @@ public class MainCameraFragment extends Fragment {
     }
 
     private void onViewCreated_1() {
+        uAdvConstraintLayoutCameraDraggable = (AdvConstraintLayout) inflaterView.findViewById(R.id.uAdvConstraintLayoutCameraDraggable);
+
         uConstraintLayoutForAllCameraPermission = (ConstraintLayout) inflaterView.findViewById(R.id.uConstraintLayoutForAllCameraPermission);
         AdvTextView uTxtMessageForCameraPermission = (AdvTextView) inflaterView.findViewById(R.id.uTxtMessageForCameraPermission);
 
@@ -292,7 +298,6 @@ public class MainCameraFragment extends Fragment {
     private TextView mTxtBottomLeft;
     private ImageView mBtnRecord;
     private boolean enableFace = true;
-    private boolean mIsRecording;
     private com.rd.veuisdk.doo mCameraEffectHandler;
     private String mLocalSaveFileNameStr;
     private String mLocalSavePicNameStr;
@@ -891,7 +896,7 @@ public class MainCameraFragment extends Fragment {
                         onViewCreated_1();
 //                        getFragmentManager().beginTransaction().detach(this).attach(this).commit();
 //                    MainActivity.ourContext.getSupportFragmentManager().beginTransaction().detach(this).attach(this).commit();
-                        MainActivity.ourContext.updateConstraintsFromFragment();
+//                        MainActivity.ourContext.updateConstraintsFromFragment();
                     }
 
                 /*if (var3.length > 0 && var3[0] == PackageManager.PERMISSION_GRANTED) {
@@ -1743,10 +1748,10 @@ public class MainCameraFragment extends Fragment {
     private void onRecordingVideo(boolean isRecording) {
         if (isRecording) {
             mBtnCancelRecord.setVisibility(ImageView.VISIBLE);
-            MainActivity.ourContext.DeactivateAllBottomNavigationItems();
+//            MainActivity.ourContext.DeactivateAllBottomNavigationItems();
         } else {
             mBtnCancelRecord.setVisibility(ImageView.GONE);
-            MainActivity.ourContext.ActivateAllBottomNavigationItems();
+//            MainActivity.ourContext.ActivateAllBottomNavigationItems();
         }
     }
 
@@ -2141,7 +2146,7 @@ public class MainCameraFragment extends Fragment {
         }
     }
 
-    public void shootSound() {
+    private void shootSound() {
         try {
             MediaPlayer var1 = null;
             @SuppressLint("WrongConstant") AudioManager var2 = (AudioManager) getActivity().getSystemService("audio");
@@ -2158,6 +2163,16 @@ public class MainCameraFragment extends Fragment {
         } catch (Exception var4) {
         }
 
+    }
+
+    private long thing;
+
+    public void startShooting() {
+        if (!bSelectPhoto && SystemClock.uptimeMillis() - this.thing >= 1000L && mTotalWidth < m_DisplayWidth) {
+            this.thing = SystemClock.uptimeMillis();
+            even = 1;
+            onRecordButtonClick();
+        }
     }
 
     @SuppressLint({"ClickableViewAccessibility", "WrongConstant"})
@@ -2226,8 +2241,8 @@ public class MainCameraFragment extends Fragment {
         this.mBtnAddMusic.setOnClickListener(new OnClickListener() {
             public void onClick(View var1) {
 //                onMusicYUN();
-                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(MainCameraFragment.this, 100);
-                addPhotoBottomDialogFragment.show(getActivity().getSupportFragmentManager(), "111");
+//                MainCameraSelectMusicFragment addPhotoBottomDialogFragment = MainCameraSelectMusicFragment.newInstance(MainCameraFragment.this, 100);
+//                addPhotoBottomDialogFragment.show(getActivity().getSupportFragmentManager(), "111");
             }
         });
 

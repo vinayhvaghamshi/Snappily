@@ -99,9 +99,9 @@ public class ContactUsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         Toolbar mToolbar = (Toolbar) view.findViewById(R.id.toolbar);
-        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
+        /*ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         MainActivity.drawer.addDrawerListener(toggle);
-        toggle.syncState();
+        toggle.syncState();*/
 
         uEdtName = (EditText) view.findViewById(R.id.uEdtName);
         uEdtEmailID = (EditText) view.findViewById(R.id.uEdtEmailID);

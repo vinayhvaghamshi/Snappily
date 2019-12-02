@@ -12,7 +12,9 @@
         android:id="@+id/mAppBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/transparent"
         android:fitsSystemWindows="true"
+        app:elevation="0dp"
         app:layout_collapseMode="pin"
         tools:ignore="UnusedAttribute">
 
@@ -28,7 +30,6 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/xml_tool_bar_full_design"
                 app:layout_collapseMode="pin"
                 app:layout_scrollFlags="scroll|enterAlwaysCollapsed">
 
@@ -84,7 +85,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/constraintLayout3"
                     android:layout_width="match_parent"
-                    android:layout_height="10dp"
+                    android:layout_height="20dp"
                     android:background="@drawable/xml_tool_bar_half_design"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -101,11 +102,14 @@
         android:id="@+id/uSwipeRefreshLayoutForGallery"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/xml_tool_bar_after_full_design"
+        android:layout_marginTop="-10dp"
+        android:background="@color/transparent"
+        android:paddingTop="8dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
+            android:background="@drawable/xml_tool_bar_after_full_design"
             android:layout_height="match_parent">
 
             <com.reload.snappily.libs.recyclerview.AdvRecyclerView
@@ -116,6 +120,7 @@
                 android:clipChildren="false"
                 android:clipToPadding="false"
                 android:descendantFocusability="blocksDescendants"
+                android:fitsSystemWindows="false"
                 android:focusableInTouchMode="true"
                 android:isScrollContainer="false"
                 android:overScrollMode="never"

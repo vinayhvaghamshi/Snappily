@@ -81,7 +81,38 @@ public class FullScreenViewPager extends ViewPager {
         }
     }
 
+    public boolean setOnTouchEvent(MotionEvent event) {
+        return super.onTouchEvent(event);
+    }
+
+    public boolean setOnInterceptTouchEvent(MotionEvent event) {
+        return super.onInterceptTouchEvent(event);
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
     @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        if (this.enabled) {
+            return super.onTouchEvent(event);
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(MotionEvent event) {
+        if (this.enabled) {
+            return super.onInterceptTouchEvent(event);
+        }
+
+        return false;
+    }
+
+    public void setPagingEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    /*@Override
     public boolean onTouchEvent(MotionEvent event) {
         return this.enabled && super.onTouchEvent(event) && performClick();
     }
@@ -89,7 +120,6 @@ public class FullScreenViewPager extends ViewPager {
     @Override
     public boolean onInterceptTouchEvent(MotionEvent event) {
         return this.enabled && super.onInterceptTouchEvent(event);
-
     }
 
     @Override
@@ -100,5 +130,5 @@ public class FullScreenViewPager extends ViewPager {
     @Override
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
-    }
+    }*/
 }

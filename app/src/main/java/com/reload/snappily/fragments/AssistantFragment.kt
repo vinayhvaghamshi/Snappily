@@ -153,7 +153,7 @@ class AssistantFragment : androidx.fragment.app.Fragment {
         super.onActivityCreated(savedInstanceState)
         mToolbar.navigationIcon = MainActivity.ourContext.resources.getDrawable(R.drawable.ic_arrow_back_black_24dp)
         mToolbar.setNavigationOnClickListener {
-            MainActivity.ourContext.customBackPressForAssistantFragment()
+            // MainActivity.ourContext.customBackPressForAssistantFragment()
         }
 
         DataProvider.getInstance().clearDataProvider()

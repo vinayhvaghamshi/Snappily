@@ -649,16 +649,20 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
     }
 
     private fun addLikesInDataModelOfMainPostBoardAdapter(j: Int) {
-        returnHashMap = DataProvider.getInstance().getRecordForBestWishesPostFromDatabaseHelper()
+        try {
+            returnHashMap = DataProvider.getInstance().getRecordForBestWishesPostFromDatabaseHelper()
 
-        if (returnHashMap.containsKey(mainPostBoardAdapter.bestWishesPostResults[j]._id)) {
-            if (returnHashMap[mainPostBoardAdapter.bestWishesPostResults[j]._id] == 1) {
-                mainPostBoardAdapter.bestWishesPostResults[j].is_liked = true
+            if (returnHashMap.containsKey(mainPostBoardAdapter.bestWishesPostResults[j]._id)) {
+                if (returnHashMap[mainPostBoardAdapter.bestWishesPostResults[j]._id] == 1) {
+                    mainPostBoardAdapter.bestWishesPostResults[j].is_liked = true
+                } else {
+                    mainPostBoardAdapter.bestWishesPostResults[j].is_liked = false
+                }
             } else {
                 mainPostBoardAdapter.bestWishesPostResults[j].is_liked = false
             }
-        } else {
-            mainPostBoardAdapter.bestWishesPostResults[j].is_liked = false
+        } catch (ex: Exception) {
+
         }
     }
 }

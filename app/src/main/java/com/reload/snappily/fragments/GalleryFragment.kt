@@ -278,6 +278,7 @@ class GalleryFragment : Fragment {
         Thread(Runnable {
             mRecyclerViewGallery.post {
                 mGalleryAdapter = GalleryAdapter.getInstance(MainActivity.ourContext, activity!!, "justName")
+                mGalleryAdapter.setHasStableIds(true)
                 mGalleryAdapter.galleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
                 mGalleryAdapter.galleryPostArrayList.clear()
 
@@ -296,6 +297,8 @@ class GalleryFragment : Fragment {
                 mGalleryAdapter.galleryPostArrayList.addAll(DataProvider.getInstance().getOnlyOneGalleryWishesPostDataRecordToDatabaseHelper())
 
                 mGalleryAdapter.notifyDataSetChanged()
+                mRecyclerViewGallery.setItemViewCacheSize(20)
+                mRecyclerViewGallery.setRecycledViewPool(RecyclerView.RecycledViewPool())
 
                 requestForReloadStaggeredGridGalleryData(com.snappily.configs.ApiConfig.api_server_remote_url, "100")
 

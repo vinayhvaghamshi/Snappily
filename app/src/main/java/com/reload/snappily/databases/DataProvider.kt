@@ -410,6 +410,7 @@ class DataProvider {
 
     fun getOnlyOneBestWishesPostDataRecordToDatabaseHelper(): ArrayList<BestWishesPost.Result> {
         val tempBestWishesPostResults = ArrayList<BestWishesPost.Result>()
+        var cursor: Cursor? = null
 
         objDatabaseHelper()
 
@@ -426,10 +427,8 @@ class DataProvider {
                 }
             }
         } finally {
-            cursor!!.close();
+            cursor!!.close()
         }
-
-
 
         return tempBestWishesPostResults
     }
@@ -442,6 +441,7 @@ class DataProvider {
 
     fun getOnlyOneGalleryWishesPostDataRecordToDatabaseHelper(): ArrayList<GalleryWishesPost.Result> {
         val tempGalleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
+        var cursor: Cursor? = null
 
         objDatabaseHelper()
 
@@ -565,6 +565,7 @@ class DataProvider {
 
         objDatabaseHelper()
         val sql = "SELECT * FROM gallery_wishes_post"
+        var cursor: Cursor? = null
         try {
             @SuppressLint("Recycle")
             cursor = uMyDatabase.rawQuery(sql, null)
@@ -586,7 +587,6 @@ class DataProvider {
         objDatabaseHelper()
 
         try {
-
             val sql = "SELECT * FROM download ORDER BY _id DESC"
 
             @SuppressLint("Recycle")
@@ -623,6 +623,8 @@ class DataProvider {
                 appDownload.type = AppConfig.post_board_downloaded_extra_bottom
                 ListOfDownloads.add(appDownload)
             }
+        } catch (ex: java.lang.Exception) {
+            Log.d("Error", ex.message + " and " + ex.toString())
         } finally {
             cursor!!.close()
         }

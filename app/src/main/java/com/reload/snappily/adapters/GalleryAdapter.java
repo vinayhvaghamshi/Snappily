@@ -184,6 +184,11 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         return galleryPostArrayList.size();
     }
 
+    /*@Override
+    public long getItemId(int position) {
+        return (long) position;
+    }*/
+
     public void NotifyDataSetChanged() {
         new Thread(new Runnable() {
             @Override
