@@ -47,6 +47,7 @@ import com.reload.snappily.ads.BackgroundInterstitialAds;
 import com.reload.snappily.ads.BackgroundInterstitialAdsFacebook;
 import com.reload.snappily.ads.DownloadInterstitialAds;
 import com.reload.snappily.ads.DownloadInterstitialAdsFacebook;
+import com.reload.snappily.libs.constraintlayout.IAdvRecyclerView;
 import com.videoplayer.*;
 
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -3543,11 +3544,11 @@ public class AllTypeOfViews {
     }
 
     public static class textWithWhatsAppStoriesPostBoardHolder extends RecyclerView.ViewHolder {
-        private final RecyclerView uRecyclerViewBestWishesPostWhatsAppStories;
+        private final IAdvRecyclerView uRecyclerViewBestWishesPostWhatsAppStories;
 
         public textWithWhatsAppStoriesPostBoardHolder(View inflate, ViewGroup parent) {
             super(inflate);
-            uRecyclerViewBestWishesPostWhatsAppStories = (RecyclerView) inflate.findViewById(R.id.uRecyclerViewBestWishesPostWhatsAppStories);
+            uRecyclerViewBestWishesPostWhatsAppStories = (IAdvRecyclerView) inflate.findViewById(R.id.uRecyclerViewBestWishesPostWhatsAppStories);
         }
 
         public void onBindView(MainPostBoardAdapter mainPostBoardAdapter, ArrayList<BestWishesPost.Result> bestWishesPostResults, BestWishesPost.Result appPost, int position) {
@@ -4263,11 +4264,11 @@ public class AllTypeOfViews {
     }
 
     public static class textWithWhatsAppStoriesWesternPostBoardHolder extends RecyclerView.ViewHolder {
-        private final AdvRecyclerView uRecyclerViewBestWishesPostWhatsAppStories;
+        private final IAdvRecyclerView uRecyclerViewBestWishesPostWhatsAppStories;
 
         public textWithWhatsAppStoriesWesternPostBoardHolder(View inflate, ViewGroup parent) {
             super(inflate);
-            uRecyclerViewBestWishesPostWhatsAppStories = (AdvRecyclerView) inflate.findViewById(R.id.uRecyclerViewBestWishesPostWhatsAppStories);
+            uRecyclerViewBestWishesPostWhatsAppStories = (IAdvRecyclerView) inflate.findViewById(R.id.uRecyclerViewBestWishesPostWhatsAppStories);
         }
 
         public void onBindView(MainPostBoardAdapter mainPostBoardAdapter, ArrayList<BestWishesPost.Result> bestWishesPostResults, BestWishesPost.Result appPost, int position) {

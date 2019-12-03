@@ -62,7 +62,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/uConstraintPostProfile">
 
-            <androidx.recyclerview.widget.RecyclerView
+            <com.reload.snappily.libs.constraintlayout.IAdvRecyclerView
                 android:id="@+id/uRecyclerViewBestWishesPostWhatsAppStories"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -75,23 +75,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!--<RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="-20dp"
-                android:background="@color/colorBlackLight"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/uRecyclerViewBestWishesPostWhatsAppStories"
-                    android:layout_width="match_parent"
-                    android:layout_height="325dp" />
-            </RelativeLayout>-->
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
