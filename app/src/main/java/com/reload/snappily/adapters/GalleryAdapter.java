@@ -47,12 +47,13 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     @NonNull
     public static GalleryAdapter getInstance(@NotNull MainActivity ourContext, @NotNull FragmentActivity activity, @NotNull String justName) {
-        if (ourInstance == null) {
+        /*if (ourInstance == null) {
             synchronized (GalleryAdapter.class) {
                 ourInstance = new GalleryAdapter(ourContext, activity, justName);
             }
         }
-        return ourInstance;
+        return ourInstance;*/
+        return new GalleryAdapter(ourContext, activity, justName);
     }
 
     private GalleryAdapter(MainActivity ourContext, FragmentActivity activity, String justName) {

@@ -28,12 +28,14 @@ public class MainPostBoardAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     @NonNull
     public static MainPostBoardAdapter getInstance(@NotNull MainActivity ourContext, @NotNull String justName) {
-        if (ourInstance == null) {
+        /*if (ourInstance == null) {
             synchronized (MainPostBoardAdapter.class) {
                 ourInstance = new MainPostBoardAdapter(ourContext, justName);
             }
         }
-        return ourInstance;
+        return ourInstance;*/
+
+        return new MainPostBoardAdapter(ourContext, justName);
     }
 
     private MainPostBoardAdapter(MainActivity ourContext, String justName) {

@@ -33,30 +33,21 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
     private lateinit var uAdvConstraintLayoutCameraDraggable_1: AdvConstraintLayout
     private lateinit var mainActivity: MainActivity
     private val mArgbEvaluator: ArgbEvaluator = ArgbEvaluator()
-    var mCenterColor: Int = 0
-    var mSideColor: Int = 0
-    var mCenterScale: Float = 0.80f
-    var mCenterMovePosition: Int = 0
     var mIsCenterMovable: Boolean = true
 
     private var defaultOffsetFromCenter: Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 80f, resources.displayMetrics).toInt()
 
     private var expandedAt: Int = 0
-    var numOfTabs: NumOfTabs = NumOfTabs.FIVE
         set(value) {
             field = value
             invalidate()
             requestLayout()
         }
+
     private var mEndViewsTranslationX: Int? = null
     private var mMidViewsTranslationX: Int? = null
     private var mCenterTranslationY: Int? = null
     lateinit var smallCenterButton: ImageButton
-    lateinit var largeCenterButton: ConstraintLayout
-    lateinit var startButton: ConstraintLayout
-    lateinit var endButton: ImageButton
-    lateinit var midStart: ConstraintLayout
-    lateinit var midEnd: ConstraintLayout
     lateinit var vpager: FullScreenViewPager
 
     var mBgRight: Int = 0
@@ -65,40 +56,19 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 
     init {
         init()
-        val a = context.theme.obtainStyledAttributes(
-                attrs,
-                R.styleable.VPAnimatedTabLayout,
-                0, 0)
         try {
-            val anumOfTabs: Int = a.getInt(R.styleable.VPAnimatedTabLayout_numOfTabs
-                    , 3)
-            if (anumOfTabs == 3) {
-                numOfTabs = NumOfTabs.THREE
-                mid_start.visibility = View.GONE
-                mid_end.visibility = View.GONE
-                expandedAt = 1
-                mCenterMovePosition = 1
-            } else {
-                numOfTabs = NumOfTabs.FIVE
-                start.visibility = View.VISIBLE
-                mid_start.visibility = View.VISIBLE
-                mid_end.visibility = View.VISIBLE
-                expandedAt = 2
-                mCenterMovePosition = 1
-            }
+            start.visibility = View.VISIBLE
+            mid_start.visibility = View.VISIBLE
+            mid_end.visibility = View.VISIBLE
+            expandedAt = 2
         } finally {
-            a.recycle()
+
         }
     }
 
     private fun init() {
         LayoutInflater.from(context).inflate(R.layout.tab_layout_tab_view, this, true)
         smallCenterButton = findViewById(R.id.bottom_center)
-        largeCenterButton = findViewById(R.id.center)
-        startButton = findViewById(R.id.start)
-        endButton = findViewById(R.id.end)
-        midStart = findViewById(R.id.mid_start)
-        midEnd = findViewById(R.id.mid_end)
     }
 
     override fun onPageScrollStateChanged(state: Int) {
@@ -123,21 +93,11 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
             setTabChangingColor(positionOffset, position, true)
         }
 
-        if (numOfTabs == NumOfTabs.THREE) {
-            moveIndicatorWithThreeTabs(positionOffset, position)
-        } else {
-            moveIndicatorWithFiveTabs(positionOffset, position)
-        }
+        moveIndicatorWithFiveTabs(positionOffset, position)
         ableToClick = true
     }
 
-    private fun moveIndicatorWithThreeTabs(positionOffset: Float, position: Int) {
-        if (position == expandedAt - 1) moveIndicatorToEnd(positionOffset) // expand
-        else if (position == expandedAt) moveIndicatorToStart(positionOffset) // collapse
-    }
-
     private fun moveIndicatorWithFiveTabs(positionOffset: Float, position: Int) {
-
         if (position < expandedAt) when (position) {
             0 -> {
                 mIndicator.x = start.x + (start.width / 8)
@@ -163,14 +123,6 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
         }
     }
 
-    private fun moveIndicatorToStart(positionOffset: Float) {
-        mIndicator.translationX = (positionOffset * (start.x + start.width - convertDpToPixel(6f, context)))
-    }
-
-    private fun moveIndicatorToEnd(positionOffset: Float) {
-        mIndicator.translationX = ((positionOffset - 1) * (start.x + start.width - convertDpToPixel(8f, context)))
-    }
-
     fun setupWithViewPager(mainActivity: MainActivity, uAdvConstraintLayoutCameraDraggable_1: AdvConstraintLayout, viewPager: FullScreenViewPager) {
         this.mainActivity = mainActivity
         this.uAdvConstraintLayoutCameraDraggable_1 = uAdvConstraintLayoutCameraDraggable_1
@@ -183,17 +135,12 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
         smallCenterButton.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
             override fun onGlobalLayout() {
                 defaultOffsetFromCenter = (center.width / 2)
-                if (numOfTabs == NumOfTabs.FIVE) {
-                    if (expandedAt < 2) {
-                        mMidViewsTranslationX = (center.x - mid_start.x + defaultOffsetFromCenter - 40).toInt()
-                        mEndViewsTranslationX = (center.x - start.x - mid_start.width + defaultOffsetFromCenter - 40).toInt()
-                    } else {
-                        mMidViewsTranslationX = (center.x - mid_start.x + defaultOffsetFromCenter - 40 * 6).toInt()
-                        mEndViewsTranslationX = (center.x - start.x - mid_start.width + defaultOffsetFromCenter - 40 * 6).toInt()
-                    }
+                if (expandedAt < 2) {
+                    mMidViewsTranslationX = (center.x - mid_start.x + defaultOffsetFromCenter - 40).toInt()
+                    mEndViewsTranslationX = (center.x - start.x - mid_start.width + defaultOffsetFromCenter - 40).toInt()
                 } else {
-                    mMidViewsTranslationX = (center.x - mid_start.x - defaultOffsetFromCenter + 40).toInt()
-                    mEndViewsTranslationX = (center.x - start.x - mid_start.width - defaultOffsetFromCenter + 40).toInt()
+                    mMidViewsTranslationX = (center.x - mid_start.x + defaultOffsetFromCenter - 40 * 6).toInt()
+                    mEndViewsTranslationX = (center.x - start.x - mid_start.width + defaultOffsetFromCenter - 40 * 6).toInt()
                 }
                 mCenterTranslationY = height - smallCenterButton.bottom
 
@@ -282,7 +229,7 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 
         val centerScale: Float = 1 - fractionFromCenter
         val mScaleEvaluator = FloatEvaluator()
-        val scale = mScaleEvaluator.evaluate(fractionFromCenter, 1, mCenterScale)
+        val scale = mScaleEvaluator.evaluate(fractionFromCenter, 1, 0.85f)
         center.scaleX = scale
         center.scaleY = scale
 
@@ -293,17 +240,6 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 
     private fun setTabChangingColor(fractionFromCenter: Float, position: Int, onChange: Boolean) {
         if (onChange) {
-            val color = mArgbEvaluator.evaluate(fractionFromCenter, mCenterColor, mSideColor) as Int
-            uImgTabCamera.setColorFilter(color)
-            uImgTabDownload.setColorFilter(color)
-            uImgTabHome.setColorFilter(color)
-            uImgTabTileGrid.setColorFilter(color)
-//            bottom_center.setColorFilter(color)
-//            start.setColorFilter(color)
-//            end.setColorFilter(color)
-//            mid_end.setColorFilter(color)
-//            mid_start.setColorFilter(color)
-
             if (position < expandedAt) {
                 if (java.lang.Float.compare(fractionFromCenter, 0.0f) == 0) {
                     val colorToLeft = mArgbEvaluator.evaluate(fractionFromCenter, mBgCenter, mBgLeft) as Int
@@ -353,79 +289,13 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
         }
     }
 
-    private fun setSelectedBackground(@DrawableRes backgroundColor: Int) {
-        start.setBackgroundResource(backgroundColor)
-        mid_start.setBackgroundResource(backgroundColor)
-        mid_end.setBackgroundResource(backgroundColor)
-        end.setBackgroundResource(backgroundColor)
-    }
-
-    fun setBackgroundCollapsed(background: Int) {
-        transitionBackground.setBackgroundResource(background)
-    }
-
-    fun setBackgroundExpanded(background: Int) {
-        transitionBackground2.setBackgroundResource(background)
-    }
-
     fun setVpTransitionBgColors(@ColorInt leftSideColor: Int, @ColorInt centerColor: Int, @ColorInt rightSideColor: Int) {
         mBgLeft = leftSideColor
         mBgCenter = centerColor
         mBgRight = rightSideColor
     }
 
-    fun setTransitionIconColors(@ColorInt centerColor: Int, @ColorInt sideColor: Int) {
-        mCenterColor = centerColor
-        mSideColor = sideColor
-    }
-
     fun setIndicatorColor(@ColorInt colorInt: Int) {
         mIndicator.setColorFilter(colorInt)
-    }
-
-    fun setCenterScale(scaleDownCenterIcon: Float) {
-        mCenterScale = scaleDownCenterIcon
-    }
-
-
-    private fun changeSelectedBackground(position: Int, fractionFromCenter: Float) {
-        val alphaValue = mArgbEvaluator.evaluate(fractionFromCenter, 0, 255) as Int
-        when (position) {
-            0 -> {
-                start.background.alpha = alphaValue
-                mid_start.background.alpha = 0
-                mid_end.background.alpha = 0
-                end.background.alpha = 0
-            }
-            1 -> {
-                start.background.alpha = alphaValue
-                mid_start.background.alpha = alphaValue
-                mid_end.background.alpha = 0
-                end.background.alpha = 0
-            }
-            2 -> {
-                start.background.alpha = 0
-                mid_start.background.alpha = 0
-                mid_end.background.alpha = 0
-                end.background.alpha = 0
-            }
-            3 -> {
-                start.background.alpha = 0
-                mid_start.background.alpha = 0
-                mid_end.background.alpha = alphaValue
-                end.background.alpha = 0
-            }
-            4 -> {
-                start.background.alpha = 0
-                mid_start.background.alpha = 0
-                mid_end.background.alpha = 0
-                end.background.alpha = alphaValue
-            }
-        }
-    }
-
-    enum class NumOfTabs(val value: Int) {
-        THREE(3),
-        FIVE(4)
     }
 }

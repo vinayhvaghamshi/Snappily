@@ -22,14 +22,16 @@ public class DownloadedPostBoardAdapter extends RecyclerView.Adapter<RecyclerVie
     private final ArrayList<AppDownload> ListOfDownloads;
 
     public static DownloadedPostBoardAdapter getInstance(MainActivity ourContext, String justName) {
-        if (ourInstance == null) {
+        /*if (ourInstance == null) {
             synchronized (DownloadedPostBoardAdapter.class) {
                 if (ourInstance == null) {
                     ourInstance = new DownloadedPostBoardAdapter(ourContext, justName);
                 }
             }
         }
-        return ourInstance;
+        return ourInstance;*/
+
+        return new DownloadedPostBoardAdapter(ourContext, justName);
     }
 
     private DownloadedPostBoardAdapter(MainActivity ourContext, String justName) {

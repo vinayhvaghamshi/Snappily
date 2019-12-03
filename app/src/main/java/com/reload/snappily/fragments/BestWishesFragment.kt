@@ -68,14 +68,15 @@ class BestWishesFragment : androidx.fragment.app.Fragment {
 
         @JvmStatic
         fun newInstance(contactsName: String, typeOfFragment: Int, ourContext: MainActivity): BestWishesFragment {
-            if (ourInstance == null) {
+            /*if (ourInstance == null) {
                 synchronized(BestWishesFragment::class.java) {
                     if (ourInstance == null) {
                         ourInstance = BestWishesFragment(contactsName, typeOfFragment, ourContext)
                     }
                 }
             }
-            return ourInstance!!
+            return ourInstance!!*/
+            return BestWishesFragment(contactsName, typeOfFragment, ourContext)
         }
     }
 

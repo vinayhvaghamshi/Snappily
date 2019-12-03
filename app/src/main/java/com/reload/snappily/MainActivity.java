@@ -194,7 +194,6 @@ public class MainActivity extends AppCompatActivity {
     private void setUpSnappilyBottomNavigation() {
         if (AppConfig.viewPager != null) {
             tabLayout = findViewById(R.id.tabLayout);
-            tabLayout.setCenterScale(0.85f);
             tabLayout.setIndicatorColor(ContextCompat.getColor(MainActivity.this, R.color.colorGrey));
             tabLayout.setVpTransitionBgColors(
                     ContextCompat.getColor(MainActivity.this, R.color.colorPrimary),
@@ -3153,7 +3152,7 @@ public class MainActivity extends AppCompatActivity {
     private class intt implements Runnable {
         private boolean thing = false;
 
-        public intt(boolean var2) {
+        intt(boolean var2) {
             this.thing = var2;
         }
 
