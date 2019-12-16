@@ -74,6 +74,18 @@ public class Permissions {
         }
     }
 
+    public boolean checkStorageForMVTemplatesPermission(@NotNull MainActivity context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
+
     public boolean checkStorageForMVTemplatesPermission(@NotNull GalleryWishesFullScreenOnlyVideoActivity_1 context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
@@ -95,6 +107,18 @@ public class Permissions {
             }
         } else {
             return true;
+        }
+    }
+
+    public void RequestStorageForMVTemplatesPermission(@NotNull MainActivity context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                if (context.shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)) {
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_mv_templates);
+                } else {
+                    context.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, AppConfig.request_Permission_storage_for_mv_templates);
+                }
+            }
         }
     }
 

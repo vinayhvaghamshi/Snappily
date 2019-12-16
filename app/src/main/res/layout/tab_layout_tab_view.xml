@@ -7,6 +7,7 @@
     android:layout_gravity="bottom">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout39"
         android:layout_width="match_parent"
         android:layout_height="75dp"
         android:clickable="true"
@@ -86,13 +87,11 @@
         android:id="@+id/bottom_center"
         android:layout_width="30dp"
         android:layout_height="30dp"
-        android:background="@android:color/transparent"
-        android:src="@drawable/tab_layout_shadow_ring"
         android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="@id/end"
-        app:layout_constraintEnd_toStartOf="@id/end"
-        app:layout_constraintStart_toEndOf="@id/start"
-        app:layout_constraintTop_toTopOf="@id/start"
+        app:layout_constraintBottom_toBottomOf="@id/mid_end"
+        app:layout_constraintEnd_toStartOf="@id/mid_end"
+        app:layout_constraintStart_toEndOf="@id/mid_start"
+        app:layout_constraintTop_toTopOf="@id/mid_start"
         tools:ignore="ContentDescription" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -123,19 +122,6 @@
 
         </RelativeLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <ImageButton
-        android:id="@+id/end"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@android:color/transparent"
-        android:padding="@dimen/tab_image_padding"
-        android:src="@drawable/tab_layout_shadow_ring"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/center"
-        tools:ignore="ContentDescription" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/mid_start"
@@ -171,7 +157,7 @@
         android:layout_width="60dp"
         android:layout_height="60dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/end"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/bottom_center"
         app:layout_constraintTop_toBottomOf="@id/center">
 

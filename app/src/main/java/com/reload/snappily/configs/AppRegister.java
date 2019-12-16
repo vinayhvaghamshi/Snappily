@@ -47,10 +47,10 @@ public class AppRegister {
     }
 
     public static boolean isARMV8() {
-        CpuInfoReader.readCpuAllInfo();
-//        return CpuInfoReader.isARMV8();
 //        Log.d("Hidden", "isARMV8 - " + CpuInfoReader.isARMV8() + " and " + " isARMV7 - " + CpuInfoReader.isARMV7() + " and " + " isARMCPU - " + CpuInfoReader.isARMCPU() + " and " + " isX86CPU - " + CpuInfoReader.isX86CPU());
-        return true;
+        CpuInfoReader.readCpuAllInfo();
+        return CpuInfoReader.isARMV8();
+//        return true;
 //        return false;
     }
 }

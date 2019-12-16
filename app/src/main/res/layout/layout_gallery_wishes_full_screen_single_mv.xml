@@ -20,6 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:resize_mode="fill"
+        app:surface_type="texture_view"
         app:use_controller="false" />
 
     <ImageView
@@ -102,7 +103,7 @@
             android:id="@+id/aeTvTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="20dp"
             android:fontFamily="sans-serif-black"
             android:shadowColor="#ff7f7f7f"
             android:shadowDx="0"

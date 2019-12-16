@@ -241,7 +241,7 @@ public class MainActivity extends AppCompatActivity {
         uConstraintLayoutForAllCameraPermission = findViewById(R.id.uConstraintLayoutForAllCameraPermission);
         AdvTextView uTxtMessageForCameraPermission = findViewById(R.id.uTxtMessageForCameraPermission);
 
-        uFrameLayoutForCamera = findViewById(R.id.uFrameLayoutForCamera);
+        uFrameLayoutForCamera = (FrameLayout) findViewById(R.id.uFrameLayoutForCamera);
         TextView uTxtTurnOnCamera = findViewById(R.id.uTxtTurnOnCamera);
         uTxtTurnOnCamera.setOnClickListener(new OnTapListener() {
             @Override
@@ -253,13 +253,13 @@ public class MainActivity extends AppCompatActivity {
 
         if (new Permissions().checkCameraAllPermission(MainActivity.this)) {
             if (!AppRegister.isARMV8()) {
-                uFrameLayoutForCamera.setVisibility(ConstraintLayout.VISIBLE);
+                uFrameLayoutForCamera.setVisibility(FrameLayout.VISIBLE);
                 onCreateCameraView();
 
                 uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
             } else {
                 uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.GONE);
-                uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+                uFrameLayoutForCamera.setVisibility(FrameLayout.GONE);
 
                 findViewById(R.id.uConstraintLayoutForDownloadFromOthersAppStore).setVisibility(ConstraintLayout.VISIBLE);
 
@@ -315,7 +315,7 @@ public class MainActivity extends AppCompatActivity {
             }
         } else {
             uConstraintLayoutForAllCameraPermission.setVisibility(ConstraintLayout.VISIBLE);
-            uFrameLayoutForCamera.setVisibility(ConstraintLayout.GONE);
+            uFrameLayoutForCamera.setVisibility(FrameLayout.GONE);
         }
     }
 
@@ -673,7 +673,6 @@ public class MainActivity extends AppCompatActivity {
                     if (var1 != 2) {
                         mLayoutBlackScreen.setVisibility(8);
                     }
-
                 }
             });
         }
@@ -890,7 +889,6 @@ public class MainActivity extends AppCompatActivity {
                 RecorderCore.registerOSD(this.osd);
             }
         }
-
     }
 
     private void setRecordOSDProgress(int var1) {
@@ -901,7 +899,6 @@ public class MainActivity extends AppCompatActivity {
 
             this.osd.recorderTime = var1;
         }
-
     }
 
     private void onInitializeSquareRecorder() {
@@ -3350,7 +3347,11 @@ public class MainActivity extends AppCompatActivity {
                 super.onDestroy();
             }
         }
-        super.onDestroy();
+        try {
+            super.onDestroy();
+        } catch (Exception ignored) {
+
+        }
     }
 
     @Override
@@ -3387,7 +3388,8 @@ public class MainActivity extends AppCompatActivity {
 
                 if (AppConfig.viewPager != null) {
                     if (AppConfig.viewPager.getCurrentItem() != 1) {
-                        AppConfig.viewPager.setCurrentItem(1);
+//                        AppConfig.viewPager.setCurrentItem(1);
+                        super.onBackPressed();
                     } else {
                         new AlertDialog
                                 .Builder(MainActivity.this)

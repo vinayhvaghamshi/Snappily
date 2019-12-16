@@ -507,7 +507,7 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
             uVidViewFullScreenStoryForVideo.setPlayer(exoPlayer);
             exoPlayer.prepare(audioSource);
             exoPlayer.setPlayWhenReady(true);
-            exoPlayer.seekTo(0);
+            exoPlayer.setRepeatMode(Player.REPEAT_MODE_ALL);
 
             exoPlayer.addListener(new Player.EventListener() {
                 @Override
@@ -535,8 +535,6 @@ public class FullScreenActivityForStoryAllTypeOfView extends AppCompatActivity {
                             break;
 
                         case Player.STATE_ENDED:
-                            exoPlayer.seekTo(0);
-                            exoPlayer.setPlayWhenReady(true);
                             break;
 
                         case Player.STATE_IDLE:

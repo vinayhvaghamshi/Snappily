@@ -57,7 +57,6 @@ import java.util.Date;
 import java.util.Formatter;
 import java.util.Locale;
 
-
 public class VideoPlayerActivity extends AppCompatActivity {
 
     public static final String ACTION_PATH = "ACTION_PATH";

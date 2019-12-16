@@ -21,6 +21,9 @@ package com.reload.snappily.configs;
 import android.annotation.SuppressLint;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;
 import android.view.Gravity;
@@ -32,6 +35,22 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
+import com.google.android.exoplayer2.C;
+import com.google.android.exoplayer2.database.DatabaseProvider;
+import com.google.android.exoplayer2.database.ExoDatabaseProvider;
+import com.google.android.exoplayer2.source.ExtractorMediaSource;
+import com.google.android.exoplayer2.source.MediaSource;
+import com.google.android.exoplayer2.source.ProgressiveMediaSource;
+import com.google.android.exoplayer2.source.dash.DashMediaSource;
+import com.google.android.exoplayer2.source.hls.HlsMediaSource;
+import com.google.android.exoplayer2.source.smoothstreaming.SsMediaSource;
+import com.google.android.exoplayer2.upstream.DataSource;
+import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory;
+import com.google.android.exoplayer2.upstream.DefaultHttpDataSourceFactory;
+import com.google.android.exoplayer2.upstream.cache.CacheDataSourceFactory;
+import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvictor;
+import com.google.android.exoplayer2.upstream.cache.SimpleCache;
+import com.google.android.exoplayer2.util.Util;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
@@ -54,6 +73,7 @@ import com.reload.snappily.session.SessionManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -62,6 +82,11 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class AppConfig {
+    public static final int MIN_BUFFER_DURATION = 1000;
+    public static final int MAX_BUFFER_DURATION = 2000;
+    public static final int MIN_PLAYBACK_START_BUFFER = 1000;
+    public static final int MIN_PLAYBACK_RESUME_BUFFER = 1000;
+
     //
     public static final String ACCESS_TOKEN_GLOBAL_ASSISTANT = "28e51c3cadb146009e232d7d84c750e0";
     public static final String ACCESS_TOKEN_AMPLIFIER_ASSISTANT = "aa0f77f28e58481793fd9ab78cd39c45";
@@ -270,6 +295,10 @@ public class AppConfig {
     @Nullable
     public static FullScreenViewPager viewPager;
 
+    public static int currentPosition = 0;
+
+    private static com.google.android.exoplayer2.upstream.cache.Cache cache;
+
     public static void startLoginForMainActivity() {
         @SuppressLint("InflateParams")
         View view = LayoutInflater.from(MainActivity.ourContext).inflate(R.layout.layout_login_or_guest_for_users, null);
@@ -463,5 +492,54 @@ public class AppConfig {
 
     public static int RandomNumberGenerate(int min, int max) {
         return min + (int) (Math.random() * ((max - min) + 1));
+    }
+
+
+    public static com.google.android.exoplayer2.upstream.cache.Cache getCache() {
+        if (cache == null) {
+            LeastRecentlyUsedCacheEvictor leastRecentlyUsedCacheEvictor = new LeastRecentlyUsedCacheEvictor((100 * 1024 * 1024));
+            DatabaseProvider databaseProvider = new ExoDatabaseProvider(MainActivity.ourContext);
+            cache = new SimpleCache(new File(MainActivity.ourContext.getCacheDir(), "media"), leastRecentlyUsedCacheEvictor, databaseProvider);
+            return cache;
+        } else {
+            return cache;
+        }
+    }
+
+    public static MediaSource buildMediaSource(Uri uri) {
+//        DataSource.Factory factory;
+//        if (cache != null) {
+        CacheDataSourceFactory factory = new CacheDataSourceFactory(cache, new DefaultHttpDataSourceFactory(getUserAgent()));
+//        } else {
+//            factory = new DefaultDataSourceFactory(MainActivity.ourContext, getUserAgent());
+//        }
+
+//        return new ExtractorMediaSource.Factory(factory).createMediaSource(uri);
+
+        @C.ContentType int type = Util.inferContentType(uri);
+        switch (type) {
+            case C.TYPE_DASH:
+                return new DashMediaSource.Factory(factory).createMediaSource(uri);
+            case C.TYPE_SS:
+                return new SsMediaSource.Factory(factory).createMediaSource(uri);
+            case C.TYPE_HLS:
+                return new HlsMediaSource.Factory(factory).createMediaSource(uri);
+            case C.TYPE_OTHER:
+                return new ProgressiveMediaSource.Factory(factory).createMediaSource(uri);
+            default:
+                throw new IllegalStateException("Unsupported type: " + type);
+        }
+    }
+
+    private static String getUserAgent() {
+        try {
+            PackageManager packageManager = MainActivity.ourContext.getPackageManager();
+            PackageInfo info = packageManager.getPackageInfo(MainActivity.ourContext.getPackageName(), 0);
+            String appName = info.applicationInfo.loadLabel(packageManager).toString();
+            return Util.getUserAgent(MainActivity.ourContext, appName);
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
+        return Util.getUserAgent(MainActivity.ourContext, "Snappily");
     }
 }

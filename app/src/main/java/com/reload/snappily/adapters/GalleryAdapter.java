@@ -28,38 +28,44 @@ import android.view.ViewGroup;
 import com.reload.snappily.MainActivity;
 import com.reload.snappily.R;
 import com.reload.snappily.configs.AppConfig;
+import com.reload.snappily.fragments.GalleryFragment;
 import com.reload.snappily.layouts.AllTypeOfViews;
 import com.reload.snappily.models.GalleryWishesPost;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public static GalleryAdapter ourInstance;
     private final MainActivity ourContext;
     private final String justName;
     private final FragmentActivity activity;
+    private final GalleryFragment fragment;
+    private final AtomicBoolean atomicBoolean;
 
     public ArrayList<GalleryWishesPost.Result> galleryPostArrayList;
 
     private OnBottomReachedListener onBottomReachedListener;
 
     @NonNull
-    public static GalleryAdapter getInstance(@NotNull MainActivity ourContext, @NotNull FragmentActivity activity, @NotNull String justName) {
+    public static GalleryAdapter getInstance(@NotNull MainActivity ourContext, @NotNull FragmentActivity activity, GalleryFragment fragment, @NotNull String justName) {
         /*if (ourInstance == null) {
             synchronized (GalleryAdapter.class) {
                 ourInstance = new GalleryAdapter(ourContext, activity, justName);
             }
         }
         return ourInstance;*/
-        return new GalleryAdapter(ourContext, activity, justName);
+        return new GalleryAdapter(ourContext, activity, fragment, justName);
     }
 
-    private GalleryAdapter(MainActivity ourContext, FragmentActivity activity, String justName) {
+    private GalleryAdapter(MainActivity ourContext, FragmentActivity activity, GalleryFragment fragment, String justName) {
         this.ourContext = ourContext;
         this.activity = activity;
+        this.fragment = fragment;
         this.justName = justName;
+        this.atomicBoolean = new AtomicBoolean();
     }
 
     @NonNull
@@ -107,7 +113,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 break;
 
             case AppConfig.gallery_post_description_with_single_video:
-                ((AllTypeOfViews.DescriptionWithSingleVideoPostGalleryHolder) viewHolder).onBindView(activity, galleryPostArrayList, galleryPost, position);
+                ((AllTypeOfViews.DescriptionWithSingleVideoPostGalleryHolder) viewHolder).onBindView(activity, fragment, atomicBoolean, galleryPostArrayList, galleryPost, position);
                 break;
 
             case AppConfig.gallery_post_description_with_single_native_ads_native_facebook:
@@ -135,7 +141,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 break;
 
             case AppConfig.gallery_post_description_with_single_mv:
-                ((AllTypeOfViews.DescriptionWithSingleMVPostGalleryHolder) viewHolder).onBindView(activity, galleryPostArrayList, galleryPost, position);
+                ((AllTypeOfViews.DescriptionWithSingleMVPostGalleryHolder) viewHolder).onBindView(activity, fragment, atomicBoolean, galleryPostArrayList, galleryPost, position);
                 break;
 
             default:

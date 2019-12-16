@@ -7,12 +7,14 @@ import android.os.AsyncTask
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.transition.TransitionInflater
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.content.res.AppCompatResources.getDrawable
+import androidx.core.app.SharedElementCallback
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.appbar.AppBarLayout
@@ -22,6 +24,7 @@ import com.reload.snappily.R
 import com.reload.snappily.adapters.GalleryAdapter
 import com.reload.snappily.call_backs.GalleryFragmentScrollCallBacks
 import com.reload.snappily.configs.ApiConfig
+import com.reload.snappily.configs.AppConfig
 import com.reload.snappily.connections.RetrofitConnection
 import com.reload.snappily.databases.DataProvider
 import com.reload.snappily.libs.recyclerview.AdvRecyclerView
@@ -76,15 +79,6 @@ class GalleryFragment : Fragment {
             return ourInstance!!*/
             return GalleryFragment(contactsName, contactsNumber, ourContext)
         }
-
-        /*@JvmStatic
-        fun onScrollToPosition(result: Int) {
-            if (result >= 5) {
-                uAppBarLayout.setExpanded(false, true)
-//                mRecyclerViewGallery.scrollToPosition(result)
-                mRecyclerViewGallery.smoothScrollToPosition(result)
-            }
-        }*/
     }
 
     constructor() {
@@ -101,7 +95,6 @@ class GalleryFragment : Fragment {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         retainInstance = true
-//        getWindow(activity).setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -115,12 +108,6 @@ class GalleryFragment : Fragment {
         super.onViewCreated(view, savedInstanceState)
         AsyncTask.execute {
             MainActivity.ourContext.runOnUiThread {
-
-                /* val mToolbar = view.findViewById<View>(R.id.toolbar) as Toolbar
-                 val toggle = ActionBarDrawerToggle(MainActivity.ourContext, MainActivity.drawer, mToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
-                 MainActivity.drawer.addDrawerListener(toggle)
-                 toggle.syncState()*/
-
                 uAppBarLayout = view.findViewById<View>(R.id.mAppBarLayout) as AppBarLayout
 
                 mImgUserProfilePicture = view.findViewById<View>(R.id.uImgUserProfilePicture) as CircleImageView
@@ -150,7 +137,6 @@ class GalleryFragment : Fragment {
 
                 mSwipeRefreshLayoutForGallery.setOnRefreshListener {
                     onSwipeRefreshLayoutForTileGallery()
-//            TestAsync().execute();
                 }
 
 
@@ -183,28 +169,21 @@ class GalleryFragment : Fragment {
                     }
                 })
 
-                GalleryFragmentScrollCallBacks.setOnScrollListener { position, expanded, animate, smoothScroll, message ->
-                    //                    uAppBarLayout.setExpanded(false, true)
+                GalleryFragmentScrollCallBacks.setOnScrollListener { position, expanded, animate, smoothScroll, _id, message ->
                     uAppBarLayout.setExpanded(expanded, animate)
-//                mRecyclerViewGallery.scrollToPosition(result)
                     if (smoothScroll) {
-                        mRecyclerViewGallery.smoothScrollToPosition(position)
+                        for (i in mGalleryAdapter.galleryPostArrayList.indices) {
+                            if (mGalleryAdapter.galleryPostArrayList[i]._id == _id) {
+                                mRecyclerViewGallery.smoothScrollToPosition(i)
+                            }
+                        }
                     } else {
-                        mRecyclerViewGallery.scrollToPosition(position)
-                    }
-
-                    /*uAppBarLayout.setExpanded(false, true)
-        //                mRecyclerViewGallery.scrollToPosition(result)
-                    mRecyclerViewGallery.smoothScrollToPosition(position)*/
-
-                    /*for (i in mGalleryAdapter.galleryPostArrayList.indices) {
-                        if (mGalleryAdapter.galleryPostArrayList.get(i).message != null) {
-                            if (mGalleryAdapter.galleryPostArrayList.get(i).message.equals(message)) {
-                                uAppBarLayout.setExpanded(false, true)
+                        for (i in mGalleryAdapter.galleryPostArrayList.indices) {
+                            if (mGalleryAdapter.galleryPostArrayList[i]._id == _id) {
                                 mRecyclerViewGallery.scrollToPosition(i)
                             }
                         }
-                    }*/
+                    }
                 }
             }
         }
@@ -213,63 +192,9 @@ class GalleryFragment : Fragment {
     @Synchronized
     private fun onSwipeRefreshLayoutForTileGallery() {
         mSwipeRefreshLayoutForGallery.isRefreshing = true
-
         Handler(Looper.getMainLooper()).post {
             requestForReloadStaggeredGridGalleryData(com.snappily.configs.ApiConfig.api_server_remote_url, "111")
-
-            //val queryAllPost = FirebaseDatabase.getInstance().reference.child("FullScreenStatus").orderByChild("orderBy")
-
-            /*queryAllPost.addListenerForSingleValueEvent(object : ValueEventListener {
-                override fun onDataChange(dataSnapshot: DataSnapshot) {
-                    mGalleryAdapter.galleryPostArrayList.clear()
-
-                    for (userSnapshot in dataSnapshot.children) {
-                        mGalleryAdapter.galleryPostArrayList.add(userSnapshot.getValue(GalleryWishesPost::class.java))
-                    }
-                    mRecyclerViewGallery.scrollToPosition(0)
-
-                    mGalleryAdapter.notifyDataSetChanged()
-                    mSwipeRefreshLayoutForGallery.isRefreshing = false
-
-                    mGalleryAdapter.NotifyDataSetChanged()
-                    mSwipeRefreshLayoutForGallery.isRefreshing = false
-                }
-
-                override fun onCancelled(databaseError: DatabaseError) {
-                    mSwipeRefreshLayoutForGallery.isRefreshing = false
-                }
-            })*/
-
-//        mGalleryAdapter.notifyDataSetChanged()
         }
-
-        /*Thread(Runnable {
-            mRecyclerViewGallery.postDelayed({
-                val queryAllPost = FirebaseDatabase.getInstance().reference.child("FullScreenStatus").orderByChild("orderBy")
-
-                queryAllPost.addListenerForSingleValueEvent(object : ValueEventListener {
-                    override fun onDataChange(dataSnapshot: DataSnapshot) {
-                       *//* mGalleryAdapter.galleryPostArrayList.clear()
-
-                        for (userSnapshot in dataSnapshot.children) {
-                            mGalleryAdapter.galleryPostArrayList.add(userSnapshot.getValue(GalleryWishesPost::class.java))
-                        }
-                        mRecyclerViewGallery.scrollToPosition(0)
-
-                        mGalleryAdapter.notifyDataSetChanged()
-                        mSwipeRefreshLayoutForGallery.isRefreshing = false*//*
-                    }
-
-                    override fun onCancelled(databaseError: DatabaseError) {
-                        mSwipeRefreshLayoutForGallery.isRefreshing = false
-                    }
-                })
-
-                mGalleryAdapter.notifyDataSetChanged()
-            }, 500)
-        }).start()*/
-
-//        mGalleryAdapter.notifyDataSetChanged()
     }
 
     @Synchronized
@@ -277,8 +202,8 @@ class GalleryFragment : Fragment {
         mSwipeRefreshLayoutForGallery.isRefreshing = true
         Thread(Runnable {
             mRecyclerViewGallery.post {
-                mGalleryAdapter = GalleryAdapter.getInstance(MainActivity.ourContext, activity!!, "justName")
-                mGalleryAdapter.setHasStableIds(true)
+                mGalleryAdapter = GalleryAdapter.getInstance(MainActivity.ourContext, activity!!, this, "justName");
+//                mGalleryAdapter.setHasStableIds(true)
                 mGalleryAdapter.galleryPostArrayList = ArrayList<GalleryWishesPost.Result>()
                 mGalleryAdapter.galleryPostArrayList.clear()
 
@@ -292,8 +217,6 @@ class GalleryFragment : Fragment {
 //                mRecyclerViewGallery.addItemDecoration(ItemDecoration(20))
                 mRecyclerViewGallery.isNestedScrollingEnabled = true
 
-//                mGalleryAdapter.setHasStableIds(true)
-
                 mGalleryAdapter.galleryPostArrayList.addAll(DataProvider.getInstance().getOnlyOneGalleryWishesPostDataRecordToDatabaseHelper())
 
                 mGalleryAdapter.notifyDataSetChanged()
@@ -302,56 +225,26 @@ class GalleryFragment : Fragment {
 
                 requestForReloadStaggeredGridGalleryData(com.snappily.configs.ApiConfig.api_server_remote_url, "100")
 
-                /*val queryAllPost = FirebaseDatabase.getInstance().reference.child("FullScreenStatus").orderByChild("orderBy")
-
-                queryAllPost.addListenerForSingleValueEvent(object : ValueEventListener {
-                    override fun onDataChange(dataSnapshot: DataSnapshot) {
-                        mGalleryAdapter.galleryPostArrayList.clear()
-
-                        for (userSnapshot in dataSnapshot.children) {
-                            mGalleryAdapter.galleryPostArrayList.add(userSnapshot.getValue(GalleryWishesPost::class.java))
-                        }
-
-                        mRecyclerViewGallery.scrollToPosition(0)
-
-                        mGalleryAdapter.notifyDataSetChanged()
-                        mSwipeRefreshLayoutForGallery.isRefreshing = false
-                    }
-
-                    override fun onCancelled(databaseError: DatabaseError) {
-                        mSwipeRefreshLayoutForGallery.isRefreshing = false
-                    }
-                })*/
-
-                /*val galleryPost = GalleryWishesPost()
-                galleryPost.type=AppConfig.gallery_post_description_with_single_native_ads_facebook
-                mGalleryAdapter.galleryPostArrayList.add(galleryPost)*/
-
-
-                /*val galleryPost1 = GalleryWishesPost()
-                galleryPost1.type=AppConfig.gallery_post_description_with_single_wide_skyscraper_ads_google*/
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost1)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost1)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost1)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost)
-
-
-                /* val galleryPost2 = GalleryWishesPost()
-                 galleryPost2.type=AppConfig.gallery_post_description_with_single_image_native_ads
-                 mGalleryAdapter.galleryPostArrayList.add(galleryPost2)*/
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost)
-
-
-                /*val galleryPost3 = GalleryWishesPost()
-                galleryPost3.type=AppConfig.gallery_post_description_with_single_medium_rectangle_ads_google*/
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost3)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost3)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost3)
-//                mGalleryAdapter.galleryPostArrayList.add(galleryPost3)
+                prepareTransitions()
+                postponeEnterTransition()
+//                scrollToPosition()
             }
         }).start()
+    }
+
+    private fun prepareTransitions() {
+        exitTransition = TransitionInflater.from(context).inflateTransition(R.transition.grid_exit_transition)
+
+        setExitSharedElementCallback(
+                object : SharedElementCallback() {
+                    override fun onMapSharedElements(names: List<String>, sharedElements: MutableMap<String, View>) {
+                        val selectedViewHolder: RecyclerView.ViewHolder? = mRecyclerViewGallery.findViewHolderForAdapterPosition(AppConfig.currentPosition)
+                        if (selectedViewHolder == null || selectedViewHolder.itemView == null) {
+                            return
+                        }
+                        sharedElements[names[0]] = selectedViewHolder.itemView.findViewById(R.id.uImgGalleryPostPicture)
+                    }
+                })
     }
 
     private fun requestForReloadStaggeredGridGalleryData(serverBasedUrl: String, serverPassParameter: String) {
@@ -398,6 +291,9 @@ class GalleryFragment : Fragment {
 
     private fun addLikesInDataModelOfGalleryAdapter() {
         for (j in mGalleryAdapter.galleryPostArrayList.indices) {
+
+            mGalleryAdapter.galleryPostArrayList[j]._id = j.toLong()
+
             if (returnHashMap.containsKey(mGalleryAdapter.galleryPostArrayList[j]._id)) {
                 if (returnHashMap[mGalleryAdapter.galleryPostArrayList[j]._id] == 1) {
                     mGalleryAdapter.galleryPostArrayList[j].is_liked = true
@@ -407,31 +303,6 @@ class GalleryFragment : Fragment {
             } else {
                 mGalleryAdapter.galleryPostArrayList[j].is_liked = false
             }
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == 1001 && resultCode == Activity.RESULT_OK) {
-//            val result = data!!.getIntExtra("result", 0)
-//            val _id = data.getLongExtra("_id", 0)
-//            if (result >= 0) {
-            /*for (i in mGalleryAdapter.galleryPostArrayList.indices) {
-                if (mGalleryAdapter.galleryPostArrayList.get(i)._id == _id) {
-                    mRecyclerViewGallery.postDelayed(Runnable {
-                        mAppBarLayout.setExpanded(false, true)
-                        mRecyclerViewGallery.smoothScrollToPosition(i)
-                    }, 200)
-                }
-            }*/
-
-            /*mRecyclerViewGallery.postDelayed(Runnable {
-                mAppBarLayout.setExpanded(false, true)
-                mRecyclerViewGallery.smoothScrollToPosition(result)
-            }, 200)*/
-//                mAppBarLayout.setExpanded(false, true)
-//            }
-        } else {
-            super.onActivityResult(requestCode, resultCode, data)
         }
     }
 }

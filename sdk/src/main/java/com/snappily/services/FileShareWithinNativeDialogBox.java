@@ -13,7 +13,7 @@ public class FileShareWithinNativeDialogBox {
         StrictMode.setVmPolicy(builder.build());
 
         Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-        sharingIntent.setType("image/jpeg");
+        sharingIntent.setType("video/*");
         sharingIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         sharingIntent.putExtra(Intent.EXTRA_TITLE, "Made with Snappily");
         sharingIntent.putExtra(Intent.EXTRA_SUBJECT, "Snappily pro video magic editor, Download from Google play store. https://play.google.com/store/apps/details?id=com.reload.snappily");

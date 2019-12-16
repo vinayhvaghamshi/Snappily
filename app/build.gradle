@@ -145,6 +145,9 @@ dependencies {
 
     implementation 'com.google.android.exoplayer:exoplayer:2.10.7'
     implementation 'com.google.android.exoplayer:extension-ima:2.10.7'
+    implementation 'com.google.android.exoplayer:exoplayer-core:2.10.7'
+    implementation 'com.google.android.exoplayer:exoplayer-dash:2.10.7'
+    implementation 'com.google.android.exoplayer:exoplayer-ui:2.10.7'
 
 //    implementation 'com.github.vinayhsorathiya:CoreOfSnappily:0.1.3'
 //    implementation 'com.github.vinayhsorathiya:CoreOfSnappily:2.1.1'

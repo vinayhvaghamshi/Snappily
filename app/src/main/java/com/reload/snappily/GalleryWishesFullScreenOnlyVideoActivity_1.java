@@ -16,7 +16,6 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,11 +30,9 @@ import com.google.android.exoplayer2.PlaybackParameters;
 import com.google.android.exoplayer2.Player;
 import com.google.android.exoplayer2.SimpleExoPlayer;
 import com.google.android.exoplayer2.Timeline;
-import com.google.android.exoplayer2.ext.ima.ImaAdsLoader;
 import com.google.android.exoplayer2.source.MediaSource;
 import com.google.android.exoplayer2.source.ProgressiveMediaSource;
 import com.google.android.exoplayer2.source.TrackGroupArray;
-import com.google.android.exoplayer2.source.ads.AdsMediaSource;
 import com.google.android.exoplayer2.source.dash.DashMediaSource;
 import com.google.android.exoplayer2.source.hls.HlsMediaSource;
 import com.google.android.exoplayer2.source.smoothstreaming.SsMediaSource;
@@ -164,11 +161,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity_1 extends AppCompatActivit
                 if (returnValue == 0) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position)._id, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 } else if (returnValue != position) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position)._id, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 }
             }
 

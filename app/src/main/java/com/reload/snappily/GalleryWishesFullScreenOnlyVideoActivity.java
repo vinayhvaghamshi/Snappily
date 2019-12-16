@@ -10,7 +10,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,16 +22,11 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.VideoView;
 
 import com.dingmouren.layoutmanagergroup.viewpager.OnViewPagerListener;
 import com.dingmouren.layoutmanagergroup.viewpager.ViewPagerLayoutManager;
-import com.google.android.exoplayer2.C;
-import com.google.android.exoplayer2.DefaultLoadControl;
-import com.google.android.exoplayer2.DefaultRenderersFactory;
 import com.google.android.exoplayer2.ExoPlaybackException;
 import com.google.android.exoplayer2.ExoPlayerFactory;
-import com.google.android.exoplayer2.LoadControl;
 import com.google.android.exoplayer2.PlaybackParameters;
 import com.google.android.exoplayer2.Player;
 import com.google.android.exoplayer2.SimpleExoPlayer;
@@ -40,21 +34,9 @@ import com.google.android.exoplayer2.Timeline;
 import com.google.android.exoplayer2.source.MediaSource;
 import com.google.android.exoplayer2.source.ProgressiveMediaSource;
 import com.google.android.exoplayer2.source.TrackGroupArray;
-import com.google.android.exoplayer2.source.ads.AdsMediaSource;
-import com.google.android.exoplayer2.source.dash.DashMediaSource;
-import com.google.android.exoplayer2.source.hls.HlsMediaSource;
-import com.google.android.exoplayer2.source.smoothstreaming.SsMediaSource;
-import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection;
-import com.google.android.exoplayer2.trackselection.DefaultTrackSelector;
-import com.google.android.exoplayer2.trackselection.TrackSelection;
 import com.google.android.exoplayer2.trackselection.TrackSelectionArray;
-import com.google.android.exoplayer2.trackselection.TrackSelector;
 import com.google.android.exoplayer2.ui.PlayerView;
-import com.google.android.exoplayer2.upstream.BandwidthMeter;
-import com.google.android.exoplayer2.upstream.DefaultAllocator;
-import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter;
 import com.google.android.exoplayer2.upstream.DefaultDataSourceFactory;
-import com.google.android.exoplayer2.util.RepeatModeUtil;
 import com.google.android.exoplayer2.util.Util;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -89,13 +71,11 @@ import com.reload.snappily.configs.ApiConfig;
 import com.reload.snappily.configs.AppConfig;
 import com.reload.snappily.configs.AppRegister;
 import com.reload.snappily.connections.RetrofitConnection;
-import com.reload.snappily.fragments.GalleryFragment;
 import com.reload.snappily.libs.AdvTextView;
 import com.reload.snappily.libs.OnTapListener;
 import com.reload.snappily.models.AppUser;
 import com.reload.snappily.services.Permissions;
 import com.reload.snappily.session.SessionManager;
-import com.snappily.utils.DateUtils;
 
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONException;
@@ -151,11 +131,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
     }
 
     private void initRecyclerViewAdapter() {
-        GalleryWishesFullScreenOnlyVideoAdapter galleryWishesFullScreenOnlyVideoAdapter = GalleryWishesFullScreenOnlyVideoAdapter.getInstance(GalleryWishesFullScreenOnlyVideoActivity.ourContext, AppConfig.appGalleryWishesFullScreenPosts, "justName");
+        GalleryWishesFullScreenOnlyVideoAdapter galleryWishesFullScreenOnlyVideoAdapter = GalleryWishesFullScreenOnlyVideoAdapter.getInstance(MainActivity.ourContext, AppConfig.appGalleryWishesFullScreenPosts, "justName");
         uRecycleViewGalleryWishesFullScreenOnlyVideo.setHasFixedSize(true);
         mLayoutManager = new ViewPagerLayoutManager(this, RecyclerView.VERTICAL);
         uRecycleViewGalleryWishesFullScreenOnlyVideo.setLayoutManager(mLayoutManager);
-        uRecycleViewGalleryWishesFullScreenOnlyVideo.setAdapter(galleryWishesFullScreenOnlyVideoAdapter);
+//        uRecycleViewGalleryWishesFullScreenOnlyVideo.setAdapter(galleryWishesFullScreenOnlyVideoAdapter);
         galleryWishesFullScreenOnlyVideoAdapter.notifyDataSetChanged();
         uRecycleViewGalleryWishesFullScreenOnlyVideo.setNestedScrollingEnabled(false);
         uRecycleViewGalleryWishesFullScreenOnlyVideo.scrollToPosition(getIntent().getIntExtra("position", 0));
@@ -177,11 +157,11 @@ public class GalleryWishesFullScreenOnlyVideoActivity extends AppCompatActivity 
                 if (returnValue == 0) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position)._id, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 } else if (returnValue != position) {
                     returnValue = position;
                     setUpExoPlayer(position);
-                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
+                    GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, false, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position)._id, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
                 }
             }
         });

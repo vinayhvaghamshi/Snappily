@@ -47,6 +47,7 @@ import com.reload.snappily.ads.BackgroundInterstitialAds;
 import com.reload.snappily.ads.BackgroundInterstitialAdsFacebook;
 import com.reload.snappily.ads.DownloadInterstitialAds;
 import com.reload.snappily.ads.DownloadInterstitialAdsFacebook;
+import com.reload.snappily.fragments.GalleryWishesFullScreenOnlyVideoFragment;
 import com.reload.snappily.libs.constraintlayout.IAdvRecyclerView;
 import com.videoplayer.*;
 
@@ -67,6 +68,7 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.view.animation.AnimationUtils;
 import android.widget.*;
 
@@ -165,6 +167,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 
 public class AllTypeOfViews {
@@ -2028,8 +2031,8 @@ public class AllTypeOfViews {
         }
 
         @SuppressLint({"SetTextI18n", "DefaultLocale"})
-        public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+        public void onBindView(FragmentActivity activity, GalleryFragment fragment, AtomicBoolean atomicBoolean, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
+            uConstraintLayoutGalleryPost.setBackgroundColor(galleryPost.color_code);
 
             uImgGalleryPostPicture.setScaleType(ImageView.ScaleType.FIT_XY);
 
@@ -2042,7 +2045,13 @@ public class AllTypeOfViews {
             set.setDimensionRatio(uImgGalleryPostPicture.getId(), posterRatio);
             set.applyTo(uConstraintLayoutGalleryPost);
 
-            uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
+            setAtomicBooleanListener(atomicBoolean, position, fragment);
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                uImgGalleryPostPicture.setTransitionName(position + "");
+            }
+
+            uCardViewMainForGalleryPost.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
 //                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
@@ -2065,68 +2074,42 @@ public class AllTypeOfViews {
 
                         if (i % 10 == 0) {
                             GalleryWishesPost.Result result = new GalleryWishesPost.Result();
+                            result._id = AppConfig.appGalleryWishesFullScreenPosts.size();
                             result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
                             AppConfig.appGalleryWishesFullScreenPosts.add(result);
                         }
                     }
 
-                    if (Build.VERSION.SDK_INT < 21) {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity_1.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        activity.startActivityForResult(intent, 1001);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                        MainActivity.ourContext.getSupportFragmentManager()
+                                .beginTransaction()
+                                .setReorderingAllowed(true) // Optimize for shared element transition
+                                .addSharedElement(uImgGalleryPostPicture, uImgGalleryPostPicture.getTransitionName())
+                                //                            .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
+                                //                            .replace(R.id.fragment_container, asds, ImagePagerFragment.class.getSimpleName())
+                                .replace(Window.ID_ANDROID_CONTENT, GalleryWishesFullScreenOnlyVideoFragment.newInstance(galleryPost._id, setPosition), GalleryWishesFullScreenOnlyVideoFragment.class.getSimpleName())
+                                .addToBackStack(null)
+                                .commit();
                     } else {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity_1.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, uCardViewMainForGalleryPost, activity.getString(R.string.transition_test));
-                        activity.startActivityForResult(intent, 1001, options.toBundle());
+                        MainActivity.ourContext.getSupportFragmentManager()
+                                .beginTransaction()
+                                .setReorderingAllowed(true)
+                                .replace(Window.ID_ANDROID_CONTENT, GalleryWishesFullScreenOnlyVideoFragment.newInstance(galleryPost._id, setPosition), GalleryWishesFullScreenOnlyVideoFragment.class.getSimpleName())
+                                .addToBackStack(null)
+                                .commit();
                     }
                 }
             });
+        }
 
-            uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
-                @Override
-                public void onTapClick(View v) {
-//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-
-                    AppConfig.appGalleryWishesFullScreenPosts.clear();
-
-                    for (int i = 0; i < galleryPostArrayList.size(); i++) {
-                        if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_video) {
-                            if (i == position) {
-                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
-                            }
-                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
-                        } else if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_mv) {
-                            if (i == position) {
-                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
-                            }
-                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
-                        }
-
-                        if (i % 10 == 0) {
-                            GalleryWishesPost.Result result = new GalleryWishesPost.Result();
-                            result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
-                            AppConfig.appGalleryWishesFullScreenPosts.add(result);
-                        }
-                    }
-
-                    if (Build.VERSION.SDK_INT < 21) {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        activity.startActivity(intent);
-                    } else {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, v, activity.getString(R.string.transition_test));
-                        activity.startActivityForResult(intent, 1001, options.toBundle());
-                    }
-                }
-            });
+        private void setAtomicBooleanListener(AtomicBoolean atomicBoolean, int position, Fragment fragment) {
+            if (AppConfig.currentPosition != position) {
+                return;
+            }
+            if (atomicBoolean.getAndSet(true)) {
+                return;
+            }
+            fragment.startPostponedEnterTransition();
         }
     }
 
@@ -4451,8 +4434,8 @@ public class AllTypeOfViews {
         }
 
         @SuppressLint({"SetTextI18n", "DefaultLocale"})
-        public void onBindView(FragmentActivity activity, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
-            uCardViewMainForGalleryPost.setCardBackgroundColor(galleryPost.color_code);
+        public void onBindView(FragmentActivity activity, GalleryFragment fragment, AtomicBoolean atomicBoolean, ArrayList<GalleryWishesPost.Result> galleryPostArrayList, GalleryWishesPost.Result galleryPost, int position) {
+            uConstraintLayoutGalleryPost.setBackgroundColor(galleryPost.color_code);
 
             uImgGalleryPostPicture.setScaleType(ImageView.ScaleType.FIT_XY);
 
@@ -4467,7 +4450,13 @@ public class AllTypeOfViews {
             set.setDimensionRatio(uImgGalleryPostPicture.getId(), posterRatio);
             set.applyTo(uConstraintLayoutGalleryPost);
 
-            uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
+            setAtomicBooleanListener(atomicBoolean, position, fragment);
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                uImgGalleryPostPicture.setTransitionName(position + "");
+            }
+
+            uCardViewMainForGalleryPost.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
 //                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
@@ -4490,126 +4479,42 @@ public class AllTypeOfViews {
 
                         if (i % 10 == 0) {
                             GalleryWishesPost.Result result = new GalleryWishesPost.Result();
+                            result._id = AppConfig.appGalleryWishesFullScreenPosts.size();
                             result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
                             AppConfig.appGalleryWishesFullScreenPosts.add(result);
                         }
                     }
 
-                    if (Build.VERSION.SDK_INT < 21) {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        activity.startActivityForResult(intent, 1001);
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                        MainActivity.ourContext.getSupportFragmentManager()
+                                .beginTransaction()
+                                .setReorderingAllowed(true) // Optimize for shared element transition
+                                .addSharedElement(uImgGalleryPostPicture, uImgGalleryPostPicture.getTransitionName())
+                                //                            .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
+                                //                            .replace(R.id.fragment_container, asds, ImagePagerFragment.class.getSimpleName())
+                                .replace(Window.ID_ANDROID_CONTENT, GalleryWishesFullScreenOnlyVideoFragment.newInstance(galleryPost._id, setPosition), GalleryWishesFullScreenOnlyVideoFragment.class.getSimpleName())
+                                .addToBackStack(null)
+                                .commit();
                     } else {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, uCardViewMainForGalleryPost, activity.getString(R.string.transition_test));
-                        activity.startActivityForResult(intent, 1001, options.toBundle());
+                        MainActivity.ourContext.getSupportFragmentManager()
+                                .beginTransaction()
+                                .setReorderingAllowed(true)
+                                .replace(Window.ID_ANDROID_CONTENT, GalleryWishesFullScreenOnlyVideoFragment.newInstance(galleryPost._id, setPosition), GalleryWishesFullScreenOnlyVideoFragment.class.getSimpleName())
+                                .addToBackStack(null)
+                                .commit();
                     }
                 }
             });
+        }
 
-            uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
-                @Override
-                public void onTapClick(View v) {
-//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-
-                    AppConfig.appGalleryWishesFullScreenPosts.clear();
-
-                    for (int i = 0; i < galleryPostArrayList.size(); i++) {
-                        if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_video) {
-                            if (i == position) {
-                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
-                            }
-                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
-                        } else if (galleryPostArrayList.get(i).type == AppConfig.gallery_post_description_with_single_mv) {
-                            if (i == position) {
-                                setPosition = AppConfig.appGalleryWishesFullScreenPosts.size();
-                            }
-                            AppConfig.appGalleryWishesFullScreenPosts.add(galleryPostArrayList.get(i));
-                        }
-
-                        if (i % 10 == 0) {
-                            GalleryWishesPost.Result result = new GalleryWishesPost.Result();
-                            result.type = AppConfig.gallery_post_description_with_single_native_ads_native_facebook;
-                            AppConfig.appGalleryWishesFullScreenPosts.add(result);
-                        }
-                    }
-
-                    if (Build.VERSION.SDK_INT < 21) {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        activity.startActivity(intent);
-                    } else {
-                        Intent intent = new Intent(activity, GalleryWishesFullScreenOnlyVideoActivity.class);
-                        intent.putExtra("_id", galleryPost._id);
-                        intent.putExtra("position", setPosition);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(activity, v, activity.getString(R.string.transition_test));
-                        activity.startActivityForResult(intent, 1001, options.toBundle());
-                    }
-                }
-            });
-
-            /*uImgGalleryPostPicture.setOnClickListener(new OnTapListener() {
-                @Override
-                public void onTapClick(View v) {
-//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-
-                    AETemplateInfo var17 = new AETemplateInfo();
-                    var17.I(galleryPost.media_file_base_url + galleryPost.media_file_short_url);
-                    var17.mine(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url);
-                    var17.acknowledge(galleryPost.message);
-                    var17.darkness("1569320358");
-                    var17.This((float) galleryPost.width / (float) galleryPost.height);
-                    var17.thing(galleryPost.media_base_url + galleryPost.media_short_url);
-                    var17.This(galleryPost.picture_need, galleryPost.text_need, galleryPost.video_need);
-//                    AEDetailActivity_1.This(MainActivity.ourContext, var17, 700);
-
-                    if (Build.VERSION.SDK_INT < 21) {
-                        Intent var3 = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
-                        var3.putExtra("param_ae_info", var17);
-                        MainActivity.ourContext.startActivityForResult(var3, 700);
-                    } else {
-                        Intent intent = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
-                        intent.putExtra("param_ae_info", var17);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, uCardViewMainForGalleryPost, MainActivity.ourContext.getString(R.string.transition_test));
-                        MainActivity.ourContext.startActivityForResult(intent, 700, options.toBundle());
-                    }
-                }
-            });
-
-            uConstraintLayoutGalleryPost.setOnClickListener(new OnTapListener() {
-                @Override
-                public void onTapClick(View v) {
-//                    uImgGalleryPostPicture.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-                    uCardViewMainForGalleryPost.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_click_for_gallery_item));
-
-                    AETemplateInfo var17 = new AETemplateInfo();
-                    var17.I(galleryPost.media_file_base_url + galleryPost.media_file_short_url);
-                    var17.mine(galleryPost.media_thumbnail_base_url + galleryPost.media_thumbnail_short_url);
-                    var17.acknowledge(galleryPost.message);
-                    var17.darkness("1569320358");
-                    var17.This((float) galleryPost.width / (float) galleryPost.height);
-                    var17.thing(galleryPost.media_base_url + galleryPost.media_short_url);
-                    var17.This(galleryPost.picture_need, galleryPost.text_need, galleryPost.video_need);
-//                    AEDetailActivity_1.This(MainActivity.ourContext, var17, 700);
-
-                    if (Build.VERSION.SDK_INT < 21) {
-                        Intent var3 = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
-                        var3.putExtra("param_ae_info", var17);
-                        MainActivity.ourContext.startActivityForResult(var3, 700);
-                    } else {
-                        Intent intent = new Intent(MainActivity.ourContext, AEDetailActivity_1.class);
-                        intent.putExtra("param_ae_info", var17);
-                        ActivityOptionsCompat options = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.ourContext, v, MainActivity.ourContext.getString(R.string.transition_test));
-                        MainActivity.ourContext.startActivityForResult(intent, 700, options.toBundle());
-                    }
-                }
-            });*/
+        private void setAtomicBooleanListener(AtomicBoolean atomicBoolean, int position, Fragment fragment) {
+            if (AppConfig.currentPosition != position) {
+                return;
+            }
+            if (atomicBoolean.getAndSet(true)) {
+                return;
+            }
+            fragment.startPostponedEnterTransition();
         }
     }
 

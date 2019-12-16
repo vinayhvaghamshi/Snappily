@@ -113,9 +113,9 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 //                mIndicator.translationX = (positionOffset * (mid_end.x + mid_end.width - convertDpToPixel(6f, context)))
                 mIndicator.x = mid_end.x + (mid_end.width / 8)
             }
-            4 -> {
+            /*4 -> {
                 mIndicator.x = end.x + (end.width / 8)
-            }
+            }*/
         }
         else if (position == expandedAt) {
 //            mIndicator.translationX = (positionOffset * (start.x +mid_end.width - convertDpToPixel(6f, context)))
@@ -213,7 +213,7 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
                 ?: defaultOffsetFromCenter.toFloat()
 
         start.translationX = endTranslation
-        end.translationX = -endTranslation
+//        end.translationX = -endTranslation
         mid_start.translationX = midTranslation
         mid_end.translationX = -midTranslation
     }
