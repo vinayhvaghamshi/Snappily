@@ -4,6 +4,7 @@ import android.animation.ArgbEvaluator
 import android.animation.FloatEvaluator
 import android.content.Context
 import android.util.AttributeSet
+import android.util.Log
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -20,6 +21,7 @@ import androidx.viewpager.widget.ViewPager
 import com.fridayof1995.tabanimation.convertDpToPixel
 import com.reload.snappily.MainActivity
 import com.reload.snappily.R
+import com.reload.snappily.configs.AppRegister
 import com.reload.snappily.libs.FullScreenViewPager
 import com.reload.snappily.libs.constraintlayout.AdvConstraintLayout
 import com.reload.snappily.services.Permissions
@@ -29,15 +31,11 @@ import kotlinx.android.synthetic.main.tab_layout_tab_view.view.*
 class SnapTabLayout
 @JvmOverloads
 constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : FrameLayout(context, attrs, defStyleAttr), ViewPager.OnPageChangeListener {
-    private var ableToClick: Boolean = false
     private lateinit var uAdvConstraintLayoutCameraDraggable_1: AdvConstraintLayout
     private lateinit var mainActivity: MainActivity
     private val mArgbEvaluator: ArgbEvaluator = ArgbEvaluator()
-    var mIsCenterMovable: Boolean = true
 
     private var defaultOffsetFromCenter: Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 80f, resources.displayMetrics).toInt()
-
-    private var expandedAt: Int = 0
         set(value) {
             field = value
             invalidate()
@@ -60,7 +58,6 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
             start.visibility = View.VISIBLE
             mid_start.visibility = View.VISIBLE
             mid_end.visibility = View.VISIBLE
-            expandedAt = 2
         } finally {
 
         }
@@ -85,41 +82,26 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
     }
 
     override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-        if (position == 0) {
-            setTabChangingColor(1 - positionOffset, position, false)
-        } else if (position == 1) {
-            setTabChangingColor(1 - positionOffset, position, true)
-        } else if (position == 2) {
-            setTabChangingColor(positionOffset, position, true)
-        }
-
         moveIndicatorWithFiveTabs(positionOffset, position)
-        ableToClick = true
     }
 
     private fun moveIndicatorWithFiveTabs(positionOffset: Float, position: Int) {
-        if (position < expandedAt) when (position) {
-            0 -> {
-                mIndicator.x = start.x + (start.width / 8)
-            }
-            1 -> {
-//                mIndicator.translationX = ((positionOffset - 1) * (start.x + start.width - convertDpToPixel(8f, context)))
-                mIndicator.x = mid_start.x + (mid_start.width / 8)
-            }
-        }
-        else if (position > expandedAt) when (position) {
-            3 -> {
-//                mIndicator.translationX = ((positionOffset - 1) * (start.x + start.width - convertDpToPixel(8f, context)))
-//                mIndicator.translationX = (positionOffset * (mid_end.x + mid_end.width - convertDpToPixel(6f, context)))
-                mIndicator.x = mid_end.x + (mid_end.width / 8)
-            }
-            /*4 -> {
-                mIndicator.x = end.x + (end.width / 8)
-            }*/
-        }
-        else if (position == expandedAt) {
-//            mIndicator.translationX = (positionOffset * (start.x +mid_end.width - convertDpToPixel(6f, context)))
-            mIndicator.x = mid_end.x + (mid_end.width / 8)
+        if (position == 0) {
+            mIndicator.x = start.x + (start.width / 8)
+        } else if (position == 1) {
+            val colorToLeft = mArgbEvaluator.evaluate(1 - positionOffset, mBgCenter, mBgLeft) as Int
+            vpager.setBackgroundColor(colorToLeft)
+            setMovingLayout(1 - positionOffset)
+//            mIndicator.translationX = ((positionOffset - 1) * (mid_start.x + mid_start.width - convertDpToPixel(20f, context)))
+//            mIndicator.x = mid_start.x + (mid_start.width / 8)
+            mIndicator.translationX = (positionOffset - 1) * mid_start.x
+        } else if (position == 2) {
+            val colorToRight = mArgbEvaluator.evaluate(positionOffset, mBgCenter, mBgRight) as Int
+            vpager.setBackgroundColor(colorToRight)
+            setMovingLayout(positionOffset)
+//            mIndicator.translationX = (positionOffset * (mid_start.x + mid_start.width - convertDpToPixel(20f, context)))
+//            mIndicator.x = mid_end.x + (mid_end.width / 8)
+            mIndicator.translationX = (positionOffset) * mid_start.x
         }
     }
 
@@ -128,59 +110,47 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
         this.uAdvConstraintLayoutCameraDraggable_1 = uAdvConstraintLayoutCameraDraggable_1
         vpager = viewPager
 
-        expandedAt = 2
-
         viewPager.addOnPageChangeListener(this)
 //        viewPager.setPageTransformer(true, StackTransformer())
         smallCenterButton.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
             override fun onGlobalLayout() {
                 defaultOffsetFromCenter = (center.width / 2)
-                if (expandedAt < 2) {
-                    mMidViewsTranslationX = (center.x - mid_start.x + defaultOffsetFromCenter - 40).toInt()
-                    mEndViewsTranslationX = (center.x - start.x - mid_start.width + defaultOffsetFromCenter - 40).toInt()
-                } else {
-                    mMidViewsTranslationX = (center.x - mid_start.x + defaultOffsetFromCenter - 40 * 6).toInt()
-                    mEndViewsTranslationX = (center.x - start.x - mid_start.width + defaultOffsetFromCenter - 40 * 6).toInt()
-                }
+                mMidViewsTranslationX = (center.x - mid_start.x + defaultOffsetFromCenter - 40 * 6).toInt()
+                mEndViewsTranslationX = (center.x - start.x - mid_start.width + defaultOffsetFromCenter - 40 * 6).toInt()
                 mCenterTranslationY = height - smallCenterButton.bottom
-
+                viewPager.currentItem = 2
                 smallCenterButton.viewTreeObserver.removeOnGlobalLayoutListener(this)
-                viewPager.currentItem = expandedAt
             }
         })
 
         uRelateTabDownload.setOnClickListener {
             if (viewPager.currentItem != 0) {
-                mIsCenterMovable = true
                 viewPager.currentItem = 0
             }
         }
 
         uRelateTabHome.setOnClickListener {
-            if (viewPager.currentItem != expandedAt - 1) {
-                mIsCenterMovable = true
-                viewPager.currentItem = expandedAt - 1
+            if (viewPager.currentItem != 1) {
+                viewPager.currentItem = 1
             }
         }
 
         uRelateTabCamera.setOnClickListener {
-            if (viewPager.currentItem != expandedAt) {
-                mIsCenterMovable = true
-                viewPager.currentItem = expandedAt
-            } else if (viewPager.currentItem == expandedAt) {
+            if (viewPager.currentItem != 2) {
+                viewPager.currentItem = 2
+            } else if (viewPager.currentItem == 2) {
                 if (Permissions().checkCameraAllPermission(MainActivity.ourContext)) {
-                    uRelateTabCamera.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click))
-                    mainActivity.startShooting()
+                    if (!AppRegister.isARMV8()) {
+                        uRelateTabCamera.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click))
+                        mainActivity.startShooting()
+                    }
                 }
             }
         }
 
         uRelateTabTileGrid.setOnClickListener {
-            if (ableToClick) {
-                if (viewPager.currentItem != expandedAt + 1) {
-                    mIsCenterMovable = true
-                    viewPager.currentItem = expandedAt + 1
-                }
+            if (viewPager.currentItem != 3) {
+                viewPager.currentItem = 3
             }
         }
     }
@@ -240,53 +210,19 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 
     private fun setTabChangingColor(fractionFromCenter: Float, position: Int, onChange: Boolean) {
         if (onChange) {
-            if (position < expandedAt) {
-                if (java.lang.Float.compare(fractionFromCenter, 0.0f) == 0) {
-                    val colorToLeft = mArgbEvaluator.evaluate(fractionFromCenter, mBgCenter, mBgLeft) as Int
-                    //MainCameraFragment.uConstraintLayoutMain.setBackgroundColor(context.resources.getColor(android.R.color.transparent))
-                    vpager.setBackgroundColor(colorToLeft)
-                } else {
-                    val colorToLeft = mArgbEvaluator.evaluate(fractionFromCenter, mBgCenter, mBgLeft) as Int
-                    //MainCameraFragment.uConstraintLayoutMain.setBackgroundColor(colorToLeft)
-                    vpager.setBackgroundColor(colorToLeft)
-                }
-            } else if (position == expandedAt) {
-                if (java.lang.Float.compare(fractionFromCenter, 0.0f) == 0) {
-                    val colorToRight = mArgbEvaluator.evaluate(fractionFromCenter, mBgCenter, mBgRight) as Int
-                    //MainCameraFragment.uConstraintLayoutMain.setBackgroundColor(context.resources.getColor(android.R.color.transparent))
-                    vpager.setBackgroundColor(colorToRight)
-                } else {
-                    val colorToRight = mArgbEvaluator.evaluate(fractionFromCenter, mBgCenter, mBgRight) as Int
-                    //MainCameraFragment.uConstraintLayoutMain.setBackgroundColor(colorToRight)
-                    vpager.setBackgroundColor(colorToRight)
-                }
-            }
-
-            mIndicator.alpha = fractionFromCenter
-            mIndicator.scaleX = fractionFromCenter
-
-            transitionBackground.alpha = fractionFromCenter
-            transitionBackground2.alpha = 1 - fractionFromCenter
-
-            moveViews(fractionFromCenter)
-            if (mIsCenterMovable) {
-                moveAndScaleCenter(fractionFromCenter)
-            }
-        } else {
-            if (java.lang.Float.compare(fractionFromCenter, 0.0f) == 0) {
-                val colorToLeft = mArgbEvaluator.evaluate(fractionFromCenter, mBgLeft, mBgRight) as Int
-                //MainCameraFragment.uConstraintLayoutMain.setBackgroundColor(context.resources.getColor(android.R.color.transparent))
-                vpager.setBackgroundColor(colorToLeft)
-            } else {
-                val colorToLeft = mArgbEvaluator.evaluate(fractionFromCenter, mBgLeft, mBgRight) as Int
-                //MainCameraFragment.uConstraintLayoutMain.setBackgroundColor(colorToLeft)
-                vpager.setBackgroundColor(colorToLeft)
-            }
+            setMovingLayout(fractionFromCenter)
         }
+    }
 
-        if (java.lang.Float.compare(fractionFromCenter, 0.0f) == 0) {
-            //MainCameraFragment.uConstraintLayoutMain.setBackgroundColor(context.resources.getColor(android.R.color.transparent))
-        }
+    private fun setMovingLayout(fractionFromCenter: Float) {
+        mIndicator.alpha = fractionFromCenter
+        mIndicator.scaleX = fractionFromCenter
+
+        transitionBackground.alpha = fractionFromCenter
+        transitionBackground2.alpha = 1 - fractionFromCenter
+
+        moveViews(fractionFromCenter)
+        moveAndScaleCenter(fractionFromCenter)
     }
 
     fun setVpTransitionBgColors(@ColorInt leftSideColor: Int, @ColorInt centerColor: Int, @ColorInt rightSideColor: Int) {
@@ -297,5 +233,28 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 
     fun setIndicatorColor(@ColorInt colorInt: Int) {
         mIndicator.setColorFilter(colorInt)
+    }
+
+    private fun setMovingLayout1(fractionFromCenter: Float) {
+        /*mIndicator.alpha = fractionFromCenter
+        mIndicator.scaleX = fractionFromCenter
+
+        transitionBackground.alpha = fractionFromCenter
+        transitionBackground2.alpha = 1 - fractionFromCenter
+
+        moveViews(fractionFromCenter)
+        moveAndScaleCenter(fractionFromCenter)*/
+
+        val start_translationX = start.getLayoutParams() as ConstraintLayout.LayoutParams
+        start_translationX.leftMargin = (fractionFromCenter * 20).toInt()
+        start.setLayoutParams(start_translationX)
+
+        val mid_start_translationX = mid_start.getLayoutParams() as ConstraintLayout.LayoutParams
+        mid_start_translationX.rightMargin = (fractionFromCenter * 100).toInt()
+        mid_start.setLayoutParams(mid_start_translationX)
+
+        val mid_end_translationX = mid_end.getLayoutParams() as ConstraintLayout.LayoutParams
+        mid_end_translationX.leftMargin = (fractionFromCenter * 100).toInt()
+        mid_end.setLayoutParams(mid_end_translationX)
     }
 }
