@@ -86,7 +86,6 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class GalleryWishesFullScreenOnlyVideoAdapter extends PagerAdapter {
-
     private final MainActivity ourContext;
     private final ArrayList<GalleryWishesPost.Result> appGalleryWishesFullScreenPosts;
     private View inflate;

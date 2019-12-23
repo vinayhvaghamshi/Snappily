@@ -26,27 +26,82 @@
         android:background="@drawable/tab_layout_tab_gradient_collapsed"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0">
 
-    <RelativeLayout
-        android:id="@+id/transitionBackground2"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@drawable/tab_layout_tab_gradient_expanded"
+        <RelativeLayout
+            android:id="@+id/transitionBackground2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@drawable/tab_layout_tab_gradient_expanded" />
+    </RelativeLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/start"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toStartOf="@+id/mid_start"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <RelativeLayout
+            android:id="@+id/uRelateTabDownload"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/uImgTabDownload"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/img_main_download_in_active"
+                tools:ignore="ContentDescription" />
+
+        </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/mid_start"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/center"
+        app:layout_constraintStart_toEndOf="@+id/start">
+
+        <RelativeLayout
+            android:id="@+id/uRelateTabHome"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/uImgTabHome"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/img_home_in_active"
+                tools:ignore="ContentDescription" />
+        </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/center"
         android:layout_width="80dp"
         android:layout_height="80dp"
-        android:layout_marginStart="60dp"
-        app:layout_constraintBottom_toTopOf="@id/bottom_center"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/mid_end"
+        app:layout_constraintStart_toEndOf="@+id/mid_start"
         app:layout_constraintTop_toTopOf="parent">
 
         <RelativeLayout
@@ -83,83 +138,13 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <ImageButton
-        android:id="@+id/bottom_center"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="@id/mid_end"
-        app:layout_constraintEnd_toStartOf="@id/mid_end"
-        app:layout_constraintStart_toEndOf="@id/mid_start"
-        app:layout_constraintTop_toTopOf="@id/mid_start"
-        tools:ignore="ContentDescription" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/start"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/center">
-
-        <RelativeLayout
-            android:id="@+id/uRelateTabDownload"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/uImgTabDownload"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerInParent="true"
-                android:layout_marginStart="2dp"
-                android:background="@drawable/img_main_download_in_active"
-                tools:ignore="ContentDescription" />
-
-        </RelativeLayout>
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/mid_start"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/bottom_center"
-        app:layout_constraintStart_toEndOf="@id/start"
-        app:layout_constraintTop_toBottomOf="@id/center">
-
-        <RelativeLayout
-            android:id="@+id/uRelateTabHome"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/uImgTabHome"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerInParent="true"
-                android:layout_marginStart="2dp"
-                android:background="@drawable/img_home_in_active"
-                tools:ignore="ContentDescription" />
-        </RelativeLayout>
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/mid_end"
         android:layout_width="60dp"
         android:layout_height="60dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/bottom_center"
-        app:layout_constraintTop_toBottomOf="@id/center">
+        app:layout_constraintStart_toEndOf="@+id/center">
 
         <RelativeLayout
             android:id="@+id/uRelateTabTileGrid"
@@ -185,13 +170,11 @@
         android:id="@+id/mIndicator"
         android:layout_width="45dp"
         android:layout_height="4dp"
-        android:layout_marginStart="60dp"
+        android:layout_marginBottom="5dp"
         android:background="@drawable/tab_layout_tab_indicator"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/bottom_center"
         tools:ignore="ContentDescription" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

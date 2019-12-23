@@ -295,6 +295,9 @@ public class AppConfig {
     @Nullable
     public static FullScreenViewPager viewPager;
 
+    @Nullable
+    public static boolean GalleryWishesFullScreenOnlyVideoFragment = false;
+
     public static int currentPosition = 0;
 
     private static com.google.android.exoplayer2.upstream.cache.Cache cache;

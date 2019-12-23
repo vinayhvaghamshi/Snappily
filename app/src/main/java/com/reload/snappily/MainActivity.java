@@ -3387,9 +3387,12 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 if (AppConfig.viewPager != null) {
-                    if (AppConfig.viewPager.getCurrentItem() != 1) {
-//                        AppConfig.viewPager.setCurrentItem(1);
+                    if (AppConfig.GalleryWishesFullScreenOnlyVideoFragment) {
+                        AppConfig.GalleryWishesFullScreenOnlyVideoFragment = false;
                         super.onBackPressed();
+                    } else if (AppConfig.viewPager.getCurrentItem() != 1) {
+                        AppConfig.viewPager.setCurrentItem(1);
+
                     } else {
                         new AlertDialog
                                 .Builder(MainActivity.this)

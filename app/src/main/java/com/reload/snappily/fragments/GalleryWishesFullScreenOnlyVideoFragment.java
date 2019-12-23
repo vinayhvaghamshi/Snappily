@@ -155,6 +155,7 @@ public class GalleryWishesFullScreenOnlyVideoFragment extends Fragment {
 
     @Override
     public void onAttach(@NonNull Context context) {
+        AppConfig.GalleryWishesFullScreenOnlyVideoFragment = true;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             MainActivity.ourContext.getWindow().setNavigationBarColor(MainActivity.ourContext.getResources().getColor(R.color.colorNavigationBar));
             MainActivity.ourContext.getWindow().setStatusBarColor(MainActivity.ourContext.getResources().getColor(R.color.transparent));
@@ -214,7 +215,6 @@ public class GalleryWishesFullScreenOnlyVideoFragment extends Fragment {
 
             @Override
             public void onPageSelected(int position) {
-                Log.d("MYddejin", AppConfig.appGalleryWishesFullScreenPosts.get(position)._id + "");
                 if (position <= 2) {
                     setUpExoPlayer(position);
                     GalleryFragmentScrollCallBacks.onScrollListener.onScroll(position, true, true, true, AppConfig.appGalleryWishesFullScreenPosts.get(position)._id, AppConfig.appGalleryWishesFullScreenPosts.get(position).message);
@@ -689,10 +689,8 @@ public class GalleryWishesFullScreenOnlyVideoFragment extends Fragment {
             var2.I(this.mine.From());
             var2.darkness(this.mine.mine());
             return var2;
-        } catch (JSONException var4) {
+        } catch (JSONException | IOException var4) {
             var4.printStackTrace();
-        } catch (IOException var5) {
-            var5.printStackTrace();
         }
 
         return null;
@@ -725,6 +723,10 @@ public class GalleryWishesFullScreenOnlyVideoFragment extends Fragment {
 
     @Override
     public void onDetach() {
+        AppConfig.GalleryWishesFullScreenOnlyVideoFragment = false;
+        if (AppConfig.viewPager != null) {
+            AppConfig.viewPager.setCurrentItem(3);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             MainActivity.ourContext.getWindow().setNavigationBarColor(MainActivity.ourContext.getResources().getColor(R.color.colorNavigationBar));
             MainActivity.ourContext.getWindow().setStatusBarColor(MainActivity.ourContext.getResources().getColor(R.color.colorStatusBar));
