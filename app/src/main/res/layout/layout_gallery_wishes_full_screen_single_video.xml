@@ -166,7 +166,7 @@
             android:layout_marginTop="15dp"
             android:gravity="center"
             android:orientation="vertical"
-            app:layout_constraintBottom_toTopOf="@+id/constraintLayout21"
+            app:layout_constraintBottom_toTopOf="@+id/uLinearLayoutGalleryPostDownload"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/constraintLayout2">
@@ -191,13 +191,13 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/constraintLayout21"
+            android:id="@+id/uLinearLayoutGalleryPostDownload"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
             android:orientation="vertical"
-            app:layout_constraintBottom_toTopOf="@+id/constraintLayout20"
+            app:layout_constraintBottom_toTopOf="@+id/uLinearLayoutGalleryPostShare"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/constraintLayout12">
@@ -222,7 +222,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/constraintLayout20"
+            android:id="@+id/uLinearLayoutGalleryPostShare"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
@@ -231,7 +231,7 @@
             app:layout_constraintBottom_toTopOf="@+id/constraintLayout211"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/constraintLayout21">
+            app:layout_constraintTop_toBottomOf="@+id/uLinearLayoutGalleryPostDownload">
 
             <ImageView
                 android:id="@+id/uImgGalleryPostShare"
@@ -260,7 +260,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/constraintLayout20">
+            app:layout_constraintTop_toBottomOf="@+id/uLinearLayoutGalleryPostShare">
 
             <ImageView
                 android:id="@+id/uImgMusic"

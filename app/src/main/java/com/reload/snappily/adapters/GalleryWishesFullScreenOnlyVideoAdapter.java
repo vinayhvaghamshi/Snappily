@@ -22,6 +22,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewpager.widget.PagerAdapter;
 
 import com.bumptech.glide.Glide;
@@ -116,9 +117,11 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends PagerAdapter {
             AdvTextView uTxtPostMessage = (AdvTextView) inflate.findViewById(R.id.uTxtPostMessage);
             ShineButton uImgGalleryPostLike = (ShineButton) inflate.findViewById(R.id.uImgGalleryPostLike);
             AdvTextView uTxtGalleryPostLike = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostLike);
+            LinearLayout uLinearLayoutGalleryPostDownload = (LinearLayout) inflate.findViewById(R.id.uLinearLayoutGalleryPostDownload);
             ImageView uImgGalleryPostDownload = (ImageView) inflate.findViewById(R.id.uImgGalleryPostDownload);
             AdvTextView uTxtGalleryPostDownload = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostDownload);
             ImageView uImgGalleryPostShare = (ImageView) inflate.findViewById(R.id.uImgGalleryPostShare);
+            LinearLayout uLinearLayoutGalleryPostShare = (LinearLayout) inflate.findViewById(R.id.uLinearLayoutGalleryPostShare);
             AdvTextView uTxtGalleryPostShare = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostShare);
             AdvTextView uTxtGalleryPostComment = (AdvTextView) inflate.findViewById(R.id.uTxtGalleryPostComment);
             PlayerView playerView = (PlayerView) inflate.findViewById(R.id.playerView);
@@ -193,7 +196,7 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends PagerAdapter {
             uImgGalleryPostDownload.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
-                    uImgGalleryPostDownload.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+                    uLinearLayoutGalleryPostDownload.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
 
                     if (new Permissions().onlyCheckWriteExternalStorage(MainActivity.ourContext)) {
                         if (!result.is_download_updated) {
@@ -259,7 +262,7 @@ public class GalleryWishesFullScreenOnlyVideoAdapter extends PagerAdapter {
             uImgGalleryPostShare.setOnClickListener(new OnTapListener() {
                 @Override
                 public void onTapClick(View v) {
-                    uImgGalleryPostShare.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
+                    uLinearLayoutGalleryPostShare.startAnimation(AnimationUtils.loadAnimation(MainActivity.ourContext, R.anim.anim_for_all_click));
 
                     if (new Permissions().onlyCheckWriteExternalStorage(MainActivity.ourContext)) {
                         if (!result.is_share_updated) {

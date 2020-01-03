@@ -1,12 +1,10 @@
 package com.reload.snappily.libs.tablayout
 
 import android.animation.ArgbEvaluator
-import android.animation.FloatEvaluator
 import android.content.Context
 import android.util.AttributeSet
-import android.util.TypedValue
+import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -49,51 +47,29 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 
     override fun onPageSelected(position: Int) {
         if (position == 0) {
-            vpager.currentItem = 0
-            mIndicator.x = start.x + (start.width / 8)
             vpager.setPagingEnabled(true)
 
         } else if (position == 1) {
-            vpager.currentItem = 1
-            mIndicator.x = mid_start.x + (mid_start.width / 8)
-            setMovingLayout(1F)
             vpager.setPagingEnabled(true)
 
         } else if (position == 2) {
-            vpager.currentItem = 2
             vpager.setPagingEnabled(false)
 
         } else if (position == 3) {
-            vpager.currentItem = 3
-            mIndicator.x = mid_end.x + (mid_end.width / 8)
-            setMovingLayout(1F)
             vpager.setPagingEnabled(true)
         }
         Jzvd.releaseAllVideos()
     }
 
     override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-        moveIndicatorWithFiveTabs(positionOffset, position)
-    }
-
-    private fun moveIndicatorWithFiveTabs(positionOffset: Float, position: Int) {
-        if (position == 0) {
-            mIndicator.x = start.x + (start.width / 8)
+        if (position == 0 && positionOffset <= 0.5) {
+            setMovingLayout_1(position)
         } else if (position == 1) {
-            val colorToLeft = mArgbEvaluator.evaluate(1 - positionOffset, mBgCenter, mBgLeft) as Int
-            vpager.setBackgroundColor(colorToLeft)
-            setMovingLayout(1 - positionOffset)
-//            setMovingLayout(1 - positionOffset)
-//            mIndicator.translationX = ((positionOffset - 1) * (mid_start.x + mid_start.width - convertDpToPixel(20f, context)))
-            mIndicator.x = mid_start.x + (mid_start.width / 8)
-//            mIndicator.translationX = (positionOffset - 1) * mid_start.x
+            setMovingLayout(position, 1 - positionOffset)
         } else if (position == 2) {
-            val colorToRight = mArgbEvaluator.evaluate(positionOffset, mBgCenter, mBgRight) as Int
-            vpager.setBackgroundColor(colorToRight)
-            setMovingLayout(positionOffset)
-//            mIndicator.translationX = (positionOffset * (mid_start.x + mid_start.width - convertDpToPixel(20f, context)))
-            mIndicator.x = mid_end.x + (mid_end.width / 8)
-//            mIndicator.translationX = (positionOffset) * mid_start.x
+            setMovingLayout(position, positionOffset)
+        } else if (position == 3) {
+            setMovingLayout_1(position)
         }
     }
 
@@ -167,25 +143,89 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
         mIndicator.setColorFilter(colorInt)
     }
 
-    private fun setMovingLayout(fractionFromCenter: Float) {
-        mIndicator.alpha = fractionFromCenter
-        mIndicator.scaleX = fractionFromCenter
-
+    private fun setMovingLayout_1(position: Int) {
         val center_translationX = center.getLayoutParams() as ConstraintLayout.LayoutParams
-        center.setPadding((fractionFromCenter * 5).toInt(), (fractionFromCenter * 5).toInt(), (fractionFromCenter * 5).toInt(), (fractionFromCenter * 5).toInt())
-        center_translationX.topMargin = (fractionFromCenter * 80).toInt()
+        center.setPadding((1f * 5).toInt(), (1f * 5).toInt(), (1f * 5).toInt(), (1f * 5).toInt())
+        center_translationX.topMargin = (1f * 45).toInt()
         center.setLayoutParams(center_translationX)
 
         val start_translationX = start.getLayoutParams() as ConstraintLayout.LayoutParams
-        start_translationX.leftMargin = (fractionFromCenter * 20).toInt()
+        start_translationX.leftMargin = (1f * 20).toInt()
         start.setLayoutParams(start_translationX)
 
         val mid_start_translationX = mid_start.getLayoutParams() as ConstraintLayout.LayoutParams
-        mid_start_translationX.rightMargin = (fractionFromCenter * 100).toInt()
+        mid_start_translationX.rightMargin = (1f * 100).toInt()
         mid_start.setLayoutParams(mid_start_translationX)
 
         val mid_end_translationX = mid_end.getLayoutParams() as ConstraintLayout.LayoutParams
-        mid_end_translationX.leftMargin = (fractionFromCenter * 80).toInt()
+        mid_end_translationX.leftMargin = (1f * 80).toInt()
         mid_end.setLayoutParams(mid_end_translationX)
+
+        if (position == 0) {
+            mIndicator.x = start.x + (start.width / 8)
+            start.postDelayed(Runnable {
+                mIndicator.x = start.x + (start.width / 8)
+            }, 10)
+        } else if (position == 3) {
+            val colorToRight = mArgbEvaluator.evaluate(1f, mBgCenter, mBgRight) as Int
+            vpager.setBackgroundColor(colorToRight)
+            mIndicator.x = mid_end.x + (mid_end.width / 8)
+            mid_end.postDelayed(Runnable {
+                mIndicator.x = mid_end.x + (mid_end.width / 8)
+            }, 10)
+        }
+
+        mIndicator.alpha = 1f
+        mIndicator.scaleX = 1f
+    }
+
+    private fun setMovingLayout(position: Int, positionOffset: Float) {
+        val center_translationX = center.getLayoutParams() as ConstraintLayout.LayoutParams
+        center.setPadding((positionOffset * 5).toInt(), (positionOffset * 5).toInt(), (positionOffset * 5).toInt(), (positionOffset * 5).toInt())
+        center_translationX.topMargin = (positionOffset * 45).toInt()
+        center.setLayoutParams(center_translationX)
+
+        val start_translationX = start.getLayoutParams() as ConstraintLayout.LayoutParams
+        start_translationX.leftMargin = (positionOffset * 20).toInt()
+        start.setLayoutParams(start_translationX)
+
+        val mid_start_translationX = mid_start.getLayoutParams() as ConstraintLayout.LayoutParams
+        mid_start_translationX.rightMargin = (positionOffset * 100).toInt()
+        mid_start.setLayoutParams(mid_start_translationX)
+
+        val mid_end_translationX = mid_end.getLayoutParams() as ConstraintLayout.LayoutParams
+        mid_end_translationX.leftMargin = (positionOffset * 80).toInt()
+        mid_end.setLayoutParams(mid_end_translationX)
+
+        mIndicator.alpha = positionOffset
+        mIndicator.scaleX = positionOffset
+
+        /*if (position == 0 && positionOffset <= 0.5) {
+            mIndicator.x = start.x + (start.width / 8)
+            mIndicator.alpha = 1f
+            mIndicator.scaleX = 1f
+        } else */
+
+        if (position == 1) {
+            val colorToLeft = mArgbEvaluator.evaluate(positionOffset, mBgCenter, mBgLeft) as Int
+            vpager.setBackgroundColor(colorToLeft)
+//            setMovingLayout(1 - positionOffset)
+//            mIndicator.translationX = ((positionOffset - 1) * (mid_start.x + mid_start.width - convertDpToPixel(20f, context)))
+            mIndicator.x = mid_start.x + (mid_start.width / 8)
+//            mIndicator.translationX = (positionOffset - 1) * mid_start.x
+        } else if (position == 2) {
+            val colorToRight = mArgbEvaluator.evaluate(positionOffset, mBgCenter, mBgRight) as Int
+            vpager.setBackgroundColor(colorToRight)
+//            mIndicator.translationX = (positionOffset * (mid_start.x + mid_start.width - convertDpToPixel(20f, context)))
+            mIndicator.x = mid_end.x + (mid_end.width / 8)
+//            mIndicator.translationX = (positionOffset) * mid_start.x
+        }
+        /*else if (position == 3) {
+            val colorToRight = mArgbEvaluator.evaluate(1f, mBgCenter, mBgRight) as Int
+            vpager.setBackgroundColor(colorToRight)
+            mIndicator.x = mid_end.x + (mid_end.width / 8)
+            mIndicator.alpha = 1f
+            mIndicator.scaleX = 1f
+        }*/
     }
 }
